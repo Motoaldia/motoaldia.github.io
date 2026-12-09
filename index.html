@@ -11,7 +11,10 @@
 <meta property="og:url" content="https://motoaldia.es/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#1B2023">
-<meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, e incluye el modelo de negocio con una calculadora de ingresos. Parecida a una agenda de mantenimiento o a un libro de taller digital.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, incluye una guía de uso paso a paso y estima el año de la moto y su próxima ITV a partir de la matrícula. Parecida a una agenda de mantenimiento o a un libro de taller digital.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,12 +28,13 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:20px 16px 40px}
 h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;margin:0;line-height:1.05}
-h1{font-size:34px}h1 span{background:var(--sign);color:#1B2023;padding:0 8px;border-radius:4px;margin-left:2px}
+h1{font-size:34px}h1 .mark{width:34px;height:34px;vertical-align:-5px;margin-right:8px;flex:none}h1 span{background:var(--sign);color:#1B2023;padding:0 8px;border-radius:4px;margin-left:2px}
 h2{font-size:24px;margin-bottom:8px}h3{font-size:20px}
 button,input,select{font:inherit;font-size:16px;color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mute{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){#intro .arc,#intro .chk{stroke-dashoffset:0!important}#intro .name,#intro .tag{opacity:1!important}}
 </style>
 </head>
 <body>
@@ -43,7 +47,7 @@ button,input,select{font:inherit;font-size:16px;color:var(--ink)}
 #intro .chk{stroke-dasharray:420;stroke-dashoffset:420;animation:fill 0.45s 1.05s ease-out forwards}
 #intro .name{font:700 clamp(40px,10vw,56px)/1 "Barlow Condensed","Arial Narrow",sans-serif;opacity:0;animation:up .5s 1.2s forwards}
 #intro .name span{background:var(--sign);color:#1B2023;padding:0 8px;border-radius:4px;margin-left:2px}
-#intro .tag{color:#C9CFCB;opacity:0;animation:up .5s 1.4s forwards;margin:0}
+#intro .tag{color:#C9CFCB;opacity:0;animation:up .5s 1.4s forwards;margin:0;background:none;padding:0;border-radius:0;font-size:inherit;font-weight:400;white-space:normal}
 @keyframes fill{to{stroke-dashoffset:0}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #intro .onb{display:none;width:min(100%,440px);gap:18px}
@@ -155,9 +159,66 @@ table.spec{width:100%;border-collapse:collapse}
 .pp{font:700 28px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
 .guide summary{cursor:pointer;font-weight:600;min-height:32px}
 .guide ul{margin:6px 0 0;padding-left:18px}
+/* Asistente «¿Qué le pasa?» */
+.diag{display:grid;gap:10px}
+.diag .alert{margin:0}
+.dsym{flex-wrap:wrap;overflow:visible;margin:0}
+.dsym .chip{white-space:normal;text-align:left;line-height:1.25;padding:8px 14px;border-radius:22px;flex:1 1 15em}
+.dres{display:grid;gap:8px}
+.dres h3{outline-offset:4px}
+.dres h4{font:600 17px/1.3 Barlow,system-ui,sans-serif;margin:6px 0 0}
+.dres ul,.dres ol{margin:0;padding-left:22px}.dres li{padding:2px 0}
+.dhint .link{min-height:44px}
+.dhint{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:8px 12px;margin:0}
+/* Pasaporte digital (maqueta de demostración) */
+.pass{display:grid;gap:12px}
+.pass .alert{margin:0}
+.pcard{background:var(--card);border:2px solid var(--ink);border-radius:12px;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ph{background:var(--ink);color:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:10px 16px}
+.ph b{font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.05em;text-transform:uppercase}
+.ph .demo{background:var(--sign);color:#1B2023;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:5px;white-space:nowrap}
+.pbody{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 20px;padding:16px}
+@media(max-width:600px){.pbody{grid-template-columns:minmax(0,1fr)}}
+.pinfo{display:grid;gap:10px;align-content:start}
+.pinfo h2{margin:0}.pinfo p{margin:0}
+.plate.pst span{color:var(--plateink);font:700 36px/1.1 "Barlow Condensed",sans-serif;letter-spacing:.12em;padding:2px 12px;white-space:nowrap}
+.plate.pst span.nd{font-size:22px;letter-spacing:.02em;color:#586165;display:flex;align-items:center}
+.pdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px 14px;margin:0}
+.pdl div{border-top:1px solid var(--line);padding-top:6px}
+.pdl dt{font-size:13px;color:var(--mute)}
+.pdl dd{margin:0;font:700 22px/1.15 "Barlow Condensed","Arial Narrow",sans-serif;white-space:nowrap}
+.pdl dd small{display:block;font:500 13px/1.3 Barlow,sans-serif}
+.pdl dd.nd{color:var(--mute);font-weight:500}
+.qr{margin:0;display:grid;gap:6px;justify-items:center;align-content:start;text-align:center}
+.qr svg{width:min(100%,260px);height:auto;display:block;border:1px solid var(--line);border-radius:6px}
+.qr figcaption{max-width:260px}
+.pf{border-top:1px solid var(--line);padding:10px 16px;font-size:13px}
+.pact{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.qtxt summary{cursor:pointer;font-weight:600;min-height:32px}
+.qtxt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.45 ui-monospace,Menlo,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:6px 0 0}
+@media print{
+ :root,:root[data-theme]{color-scheme:light!important}
+ body{background:#fff}
+ body>*:not(.wrap),.wrap>*:not(#app),#app>*:not(.pass),.pass .noprint{display:none!important}
+ .wrap{max-width:none;padding:0}
+ .pcard{break-inside:avoid}
+ .pass .alert{border:1px solid #9A5B00;border-left-width:6px}
+}
+</style>
+<style>
+.helpb{margin-left:auto;background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer}
+.pest{display:grid;gap:6px;border-top:1px solid var(--line);padding-top:10px}
+#tour{position:fixed;inset:0;z-index:60}
+#tour .hl{position:fixed;border-radius:12px;box-shadow:0 0 0 9999px rgba(10,12,14,.72);outline:3px solid var(--sign);transition:all .25s;pointer-events:none}
+#tour .tip{position:fixed;left:12px;right:12px;max-width:420px;margin:0 auto;background:var(--card);color:var(--ink);border-radius:12px;padding:16px;box-shadow:0 10px 30px rgba(0,0,0,.35);display:grid;gap:10px}
+#tour .tip h3{margin:0;font-size:22px}#tour .tip p{margin:0}
+#tour .tacts{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#tour .tn{font-size:13px;color:var(--mute)}
+#tour .tb{display:flex;gap:8px}
+@media (prefers-reduced-motion:reduce){#tour .hl{transition:none}}
 </style>
 <div class="wrap">
-  <div class="top"><h1>Moto<span>AlDía</span></h1><span class="mute">Tu moto, siempre en regla y a punto</span></div>
+  <div class="top"><h1><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1B2023"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#2E363B" stroke-width="120" stroke-linecap="round"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#F2C200" stroke-width="120" stroke-linecap="round" stroke-dasharray="1290 2000"/><polyline points="387,567 483,663 679,448" fill="none" stroke="#F2C200" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>Moto<span>AlDía</span></h1><span class="mute">Tu moto, siempre en regla y a punto</span><button class="helpb" id="helpBtn" type="button">¿Cómo funciona?</button></div>
   <div class="card search"><label for="q" class="ql">Busca cualquier moto</label>
    <div class="sbox"><input id="q" type="search" placeholder="Marca o modelo: MT-07, PCX, R 1250 GS…" autocomplete="off"><select id="qb" aria-label="Marca"></select></div>
    <div id="sres" class="sres"></div></div>
@@ -166,37 +227,20 @@ table.spec{width:100%;border-collapse:collapse}
   <p class="mute">Tus datos se guardan solo en este navegador. Los intervalos de mantenimiento son orientativos: manda el manual de tu moto. Consulta en tu comunidad autónoma cada cuánto toca la ITV.</p>
 </div>
 
+
 <style>
-.biz{background:var(--ink);color:var(--bg);padding:36px 16px}
-.biz .in{max-width:760px;margin:0 auto}
-.biz h2{font-size:clamp(30px,5vw,42px)}
-.biz p{opacity:.85;max-width:65ch}
-.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:18px 0 28px}
-.plan{border:1.5px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:10px;padding:14px;display:grid;gap:6px;align-content:start}
-.plan.hot{border-color:var(--sign)}
-.plan .pr{font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}.plan .pr small{font-size:15px;opacity:.7}
-.plan ul{margin:0;padding-left:18px;font-size:15px;opacity:.88}
-.sl{display:grid;gap:2px;margin-bottom:12px}
-.sl div{display:flex;justify-content:space-between;gap:10px;font-weight:600;color:var(--bg)}
-.sl output{white-space:nowrap;font-variant-numeric:tabular-nums}
-.sl input{accent-color:var(--sign);background:transparent;border:0;padding:0;min-height:32px}
-.res b{display:block;font:700 clamp(46px,9vw,76px)/1 "Barlow Condensed",sans-serif;color:var(--sign);white-space:nowrap}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:center}
-@media(max-width:640px){.calc{grid-template-columns:minmax(0,1fr)}}
-.bars{display:grid;gap:8px;margin-top:14px}
-.br{display:grid;grid-template-columns:8.5em minmax(0,1fr) 6em;gap:8px;align-items:center;font-size:14px}
-.br i{display:block;height:12px;background:var(--sign);border-radius:3px}
-.br span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.biz .note{font-size:13px;opacity:.7}
+.legal{background:var(--bg);color:var(--mute);font-size:14px;padding:12px 16px 20px}
+.legal ul{max-width:760px;margin:0 auto;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:0 18px}
+.legal a{color:var(--mute);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:3px}
+.legal a:hover{color:var(--ink)}
 </style>
-<section class="biz"><div class="in">
-  <h2>Cómo gana dinero MotoAlDía</h2>
-  <p>La app es gratis para tener muchos usuarios. Pagan quienes ganan con ellos (talleres, tiendas, aseguradoras y flotas) y los moteros que quieren funciones extra.</p>
-  <div class="plans" id="plans"></div>
-  <h3>Calculadora de ingresos</h3>
-  <p class="note">Estimación orientativa con supuestos que tú ajustas; no es una previsión.</p>
-  <div class="calc"><div id="sliders"></div><div class="res"><span class="note">Ingresos estimados al mes</span><b id="total">0 €</b><span class="note" id="yearly"></span><div class="bars" id="bars"></div></div></div>
-</div></section>
+<footer class="legal"><nav aria-label="Información legal"><ul>
+ <li><a href="legal.html#aviso-legal">Aviso legal</a></li>
+ <li><a href="legal.html#privacidad">Privacidad</a></li>
+ <li><a href="legal.html#cookies">Cookies</a></li>
+ <li><a href="legal.html#afiliacion">Afiliación</a></li>
+ <li><a href="legal.html#condiciones">Condiciones de uso</a></li>
+</ul></nav></footer>
 
 <script>
 {
@@ -228,7 +272,7 @@ const TASKS=[
  {id:'bateria',n:'Batería',mo:12}];
 const OLD={'Aceite y filtros':'aceite','Neumáticos':'neum','Frenos':'frenos','Cadena y transmisión':'kit','Batería':'bateria'};
 const DL=[['itv','ITV'],['seg','Seguro'],['rev','Revisión']];
-const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial']];
+const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial'],['q','Pasaporte']];
 let S={sel:null,tab:'v',motos:[]};
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.motos))S=Object.assign(S,p)}}catch(e){}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -239,7 +283,7 @@ const days=s=>{if(!s)return null;return Math.round((pd(s)-pd(today()))/864e5)};
 const fmt=s=>{const [y,m,d]=s.split('-');return d+'/'+m+'/'+y};
 const eur=n=>n.toLocaleString('es-ES',{style:'currency',currency:'EUR'});
 const nf=n=>Math.round(n).toLocaleString('es-ES');
-function fix(m){m.type=m.type||'naked';m.use=m.use||'mixto';m.dates=m.dates||{};m.checks=m.checks||{};m.log=(m.log||[]).map(x=>({...x,tk:x.tk||OLD[x.t]||TASKS.find(t=>t.n===x.t)?.id||''}));return m}
+function fix(m){m.type=m.type||'naked';m.use=m.use||'mixto';m.dates=m.dates||{};m.checks=m.checks||{};m.log=(m.log||[]).filter(Boolean).map(x=>({...x,tk:x.tk||OLD[x.t]||TASKS.find(t=>t.n===x.t)?.id||''}));return m}
 S.motos=S.motos.map(fix);
 function demo(){const ad=(n)=>{const d=pd(today());d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  return fix({id:'demo',name:'Yamaha MT-07 (ejemplo)',model:'yamaha-mt07',plate:'1234 KLM',km:'23450',type:'naked',use:'rutas',dates:{itv:ad(21),seg:ad(140),rev:ad(-6)},checks:{},log:[
@@ -282,14 +326,14 @@ const CATS=[['aceite','Aceite'],['neum','Neumáticos'],['cadena','Cadena y trans
 const TASK_CAT={aceite:'aceite',cadena:'cadena',kit:'cadena',neum:'neum',frenos:'frenos',liquido:'frenos',bateria:'bateria'};
 const PADS={scooter:'Orgánicas o semimetálicas',naked:'Sinterizadas, delante y detrás',trail:'Sinterizadas, delante y detrás',custom:'Orgánicas o sinterizadas según el disco'};
 const MODELS=[
- {id:'honda-pcx125',b:'Honda',n:'PCX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2010–hoy',tf:'110/70-14',tr:'130/70-13',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Tirones o ruidos al arrancar: rodillos, correa o embrague del variador','Que funcione la parada automática al ralentí','Plásticos y baúl: muchas se usan a diario en ciudad']},
- {id:'yamaha-nmax125',b:'Yamaha',n:'NMAX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2015–hoy',tf:'110/70-13',tr:'130/70-13',oil:'10W-40, JASO MB',tx:'Automática por correa (variador)',used:['Variador y correa: pregunta cuándo se cambiaron','Holgura en la dirección al frenar','Desgaste de los discos de freno']},
- {id:'honda-forza125',b:'Honda',n:'Forza 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2015–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Pantalla eléctrica: que suba y baje sin ruidos','Variador y correa','Llave inteligente: que vengan las dos']},
- {id:'yamaha-xmax125',b:'Yamaha',n:'XMAX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2006–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-40, JASO MB',tx:'Automática por correa (variador)',used:['Variador y correa','Rodamientos de la rueda trasera','Llave inteligente: que vengan las dos']},
+ {id:'honda-pcx125',dgt:['PCX 125 (WW125A)','PCX 125 (WW125S)','PCX 125 (WW125EX2)'],b:'Honda',n:'PCX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2010–hoy',tf:'110/70-14',tr:'130/70-13',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Tirones o ruidos al arrancar: rodillos, correa o embrague del variador','Que funcione la parada automática al ralentí','Plásticos y baúl: muchas se usan a diario en ciudad']},
+ {id:'yamaha-nmax125',dgt:['NMAX 125 (GPD125-A)','NMAX 125 (GPD125D-A)','NMAX 125 (GPD125A)','NMAX 125 (GPD125 A NMAX)'],b:'Yamaha',n:'NMAX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2015–hoy',tf:'110/70-13',tr:'130/70-13',oil:'10W-40, JASO MB',tx:'Automática por correa (variador)',used:['Variador y correa: pregunta cuándo se cambiaron','Holgura en la dirección al frenar','Desgaste de los discos de freno']},
+ {id:'honda-forza125',dgt:['Forza 125 (NSS125AD)'],b:'Honda',n:'Forza 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2015–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Pantalla eléctrica: que suba y baje sin ruidos','Variador y correa','Llave inteligente: que vengan las dos']},
+ {id:'yamaha-xmax125',dgt:['XMAX 125 (YP125RA)','XMAX 125 (YP125R-DA)','XMAX 125 (YP125R)','XMAX 125 (YP125RA SP)'],b:'Yamaha',n:'XMAX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2006–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-40, JASO MB',tx:'Automática por correa (variador)',used:['Variador y correa','Rodamientos de la rueda trasera','Llave inteligente: que vengan las dos']},
  {id:'vespa-primavera125',b:'Vespa',n:'Primavera 125',t:'scooter',k:'Scooter clásico',cc:125,lic:'B con 3 años de carné, o A1',y:'2013–hoy',tf:'110/70-12',tr:'120/70-12',oil:'5W-40, JASO MB',tx:'Automática por correa (variador)',used:['Óxido en la carrocería de acero, sobre todo bajo el piso','Silentblocks del motor','Pintura y golpes: la reparación de chapa es cara']},
- {id:'yamaha-mt07',b:'Yamaha',n:'MT-07',t:'naked',k:'Naked',cc:689,lic:'A, o A2 con versión limitada',y:'2014–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Si se vende como A2, la limitación debe constar en la ficha técnica','Kit de transmisión: suele usarse con alegría','Fugas en la horquilla, sencilla en las primeras versiones','Escape u otras piezas no originales: deben estar homologados']},
+ {id:'yamaha-mt07',dgt:['MT-07 (MTN690-U)','MT-07 (MTN690)','MT-07 (MTN690-SU)','MT-07 (MTN690-S)','MT-07','MT07A (MT07-ABS)'],b:'Yamaha',n:'MT-07',t:'naked',k:'Naked',cc:689,lic:'A, o A2 con versión limitada',y:'2014–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Si se vende como A2, la limitación debe constar en la ficha técnica','Kit de transmisión: suele usarse con alegría','Fugas en la horquilla, sencilla en las primeras versiones','Escape u otras piezas no originales: deben estar homologados']},
  {id:'kawasaki-z650',b:'Kawasaki',n:'Z650',t:'naked',k:'Naked',cc:649,lic:'A2',y:'2017–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Muy usada en autoescuelas: busca roces de caídas en estriberas y manetas','Kit de transmisión','Historial de revisiones']},
- {id:'kawasaki-z900',b:'Kawasaki',n:'Z900',t:'naked',k:'Naked',cc:948,lic:'A, o A2 con versión limitada a 35 kW',y:'2017–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Versión A2 (limitada a 35 kW): la limitación debe constar en la ficha técnica','Señales de caídas: estriberas, manetas, extremos del manillar','Neumático trasero: el desgaste revela el tipo de conducción']},
+ {id:'kawasaki-z900',dgt:['Z900','Z900 ABS'],b:'Kawasaki',n:'Z900',t:'naked',k:'Naked',cc:948,lic:'A, o A2 con versión limitada a 35 kW',y:'2017–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Versión A2 (limitada a 35 kW): la limitación debe constar en la ficha técnica','Señales de caídas: estriberas, manetas, extremos del manillar','Neumático trasero: el desgaste revela el tipo de conducción']},
  {id:'honda-cb500',b:'Honda',n:'CB500F / CB500 Hornet',t:'naked',k:'Naked',cc:471,lic:'A2',y:'2013–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-30, JASO MA',tx:'Cadena',used:['Muy usada para aprender: busca señales de caídas','Kit de transmisión','Ruidos de válvulas en frío']},
  {id:'honda-cb750hornet',b:'Honda',n:'CB750 Hornet',t:'naked',k:'Naked',cc:755,lic:'A, o A2 con versión limitada',y:'2023–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-30, JASO MA',tx:'Cadena',used:['Aún en garantía en muchos casos: pide el libro de revisiones del concesionario','Versión A2: limitación en la ficha técnica','Accesorios no originales homologados']},
  {id:'triumph-trident660',b:'Triumph',n:'Trident 660',t:'naked',k:'Naked',cc:660,lic:'A, o A2 con versión limitada',y:'2021–hoy',tf:'120/70 R17',tr:'180/55 R17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Revisiones en concesionario para mantener la garantía','Versión A2: limitación en la ficha técnica','Kit de transmisión']},
@@ -297,7 +341,29 @@ const MODELS=[
  {id:'suzuki-vstrom650',b:'Suzuki',n:'V-Strom 650',t:'trail',k:'Trail',cc:645,lic:'A, o A2 con versión limitada',y:'2004–hoy',tf:'110/80 R19',tr:'150/70 R17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Motor muy duradero, pero mira el historial de mantenimiento','Regulador de voltaje en unidades antiguas','Kit de transmisión']},
  {id:'benelli-trk502',b:'Benelli',n:'TRK 502',t:'trail',k:'Trail',cc:500,lic:'A2',y:'2017–hoy',tf:'120/70 R17',tr:'160/60 R17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Conexiones eléctricas y testigos del cuadro','Óxido en tornillería','Kit de transmisión']},
  {id:'bmw-r1250gs',b:'BMW',n:'R 1250 GS',t:'trail',k:'Trail',cc:1254,lic:'A',y:'2019–2023',tf:'120/70 R19',tr:'170/60 R17',oil:'5W-40, JASO MA2',tx:'Cardán',used:['Grupo final del cardán: holgura en la rueda y fugas','Libro de revisiones del concesionario','Suspensión electrónica y avisos en el cuadro','Maletas y defensas: indican uso de viaje']},
- {id:'honda-xadv750',b:'Honda',n:'X-ADV 750',t:'trail',k:'Scooter crossover',cc:745,lic:'A, o A2 con versión limitada',y:'2017–hoy',tf:'120/70 R17',tr:'160/60 R15',oil:'10W-30, JASO MA',tx:'Cambio automático DCT y cadena',used:['Que el cambio DCT pase de marcha sin tirones','Kit de transmisión','Versión A2: limitación en la ficha técnica']},
+ {id:'honda-xadv750',dgt:['X-ADV 750 (ADV750)'],b:'Honda',n:'X-ADV 750',t:'trail',k:'Scooter crossover',cc:745,lic:'A, o A2 con versión limitada',y:'2017–hoy',tf:'120/70 R17',tr:'160/60 R15',oil:'10W-30, JASO MA',tx:'Cambio automático DCT y cadena',used:['Que el cambio DCT pase de marcha sin tirones','Kit de transmisión','Versión A2: limitación en la ficha técnica']},
+ {id:'honda-sh125i',dgt:['SH125i (SH125AD)','SH125i (SH125)','SH 125I','SH125I Special','SH125I Sporty'],b:'Honda',n:'SH125i',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2020–hoy',tf:'100/80-16',tr:'120/80-16',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Unidades 2020–2025: que la llave inteligente arranque y abra asiento y depósito, y que vengan las dos','Que la parada al ralentí (Idling Stop) pare y rearranque el motor','Que el control de tracción y el ABS no dejen testigos encendidos; pregunta cuándo se cambió la correa']},
+ {id:'honda-adv350',dgt:['ADV350 (ADV350A)','Adv350'],b:'Honda',n:'ADV350',t:'scooter',k:'Scooter crossover',cc:330,lic:'A2',y:'2022–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-30, JASO MB',tx:'Automática por correa (variador)',used:['Llave inteligente: que arranque, abra asiento y depósito, y que vengan las dos','Que la pantalla regulable suba, baje y se bloquee en cada posición','Facturas de correa, rodillos y aceite de la transmisión final']},
+ {id:'kymco-agilitys125',dgt:['AGILITY S','AGILITY S 125'],b:'Kymco',n:'Agility S 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2022–hoy',tf:'100/80-16',tr:'120/70-14',oil:'10W-40, JASO MA2',tx:'Automática por correa (variador)',used:['Qué frenos lleva (combinados CBS o ABS) y que coincida con la ficha técnica','Facturas del aceite de motor y del de la transmisión final','Que funcionen las tomas USB y de 12 V y que el tapón de gasolina abra bien']},
+ {id:'zontes-368g',dgt:['368G'],b:'Zontes',n:'368G',t:'scooter',k:'Scooter crossover',cc:368,lic:'A2',y:'2025–hoy',tf:'110/70-17',tr:'150/70-14',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Llantas de radios: radios flojos o doblados y golpes en el aro','Sistema sin llave y cierre centralizado (asiento, guantera y depósito), y control de tracción','Que graben las cámaras delantera y trasera y que la pantalla se regule']},
+ {id:'zontes-125x',dgt:['125X'],b:'Zontes',n:'125X',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2026–hoy',tf:'110/70-14',tr:'130/70-13',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Sistema sin llave: que arranque y cierre bien y que vengan todos los mandos','Que el Start&Stop pare y arranque el motor y que el control de tracción se active','Que el ABS no deje testigos encendidos y que la pantalla TFT funcione sin fallos']},
+ {id:'voge-ds800xrally',dgt:['DS800X RALLY'],b:'Voge',n:'DS800X Rally',t:'trail',k:'Trail',cc:798,lic:'A',y:'2025–hoy',tf:'90/90-21',tr:'150/70 R18',oil:'10W-40, API SL o superior',tx:'Cadena',used:['Llantas de radios sin cámara: radios, aros y que no pierdan presión','Cadena, piñón y corona; reglajes de la suspensión y del amortiguador de dirección','En la ficha técnica, si es la versión completa (70 kW) o limitada para A2']},
+ {id:'voge-ds900x',dgt:['DS900X'],b:'Voge',n:'DS900X (900DSX)',t:'trail',k:'Trail',cc:895,lic:'A, o A2 con versión limitada',y:'2024–hoy',tf:'90/90-21',tr:'150/70 R17',oil:'5W-40 o superior, API SN (manual del fabricante); norma JASO pendiente',tx:'Cadena',used:['Llantas de radios sin cámara: radios, estanqueidad y que funcionen los sensores de presión','Llave inteligente: que vengan las dos','Que funcionen el cambio rápido (por encima de 2.000 rpm), el control de tracción, el radar de ángulo muerto y los puños y asiento calefactables']},
+ {id:'voge-625dsx',dgt:['625DSX'],b:'Voge',n:'625DSX',t:'trail',k:'Trail',cc:581,lic:'A, o A2 con versión limitada',y:'2025–hoy',tf:'110/80 R19',tr:'150/70 R17',oil:'10W-40, JASO MA2, API SL/SM (manual del fabricante)',tx:'Cadena',used:['Llantas de radios sin cámara: radios y que no pierdan presión','Que funcionen la pantalla de 7" con navegación, los sensores de presión de neumáticos y la cámara frontal','Control de tracción, ABS y puños y asiento calefactables; si es versión A2, que la limitación conste en la ficha técnica']},
+ {id:'zontes-125v',dgt:['125V'],b:'Zontes',n:'125V',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1 (pendiente de confirmar la potencia homologada)',y:'2026–hoy',tf:'110/70-14',tr:'130/70-13',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Sistema sin llave: que vengan todos los mandos y que arranque y abra bien','Que funcionen la pantalla TFT con conexión al móvil y los sensores de presión de neumáticos','Que el control de tracción, el ABS y el Start&Stop no dejen testigos encendidos']},
+ {id:'honda-vision110',dgt:['Vision 110 (NSC110)','Vision 110 (NSC110MPD)','Vision 110 (NSC110WH)'],b:'Honda',n:'Vision 110',t:'scooter',k:'Scooter',cc:109,lic:'B con 3 años de carné, o A1',y:'2021–hoy',tf:'80/90-16',tr:'90/90-14',oil:'10W-30, JASO MB (según el manual del propietario 2022; compruébalo en el tuyo)',tx:'Automática por correa (variador)',used:['Llave inteligente: que vengan las llaves y que la pila del mando funcione','Que la parada al ralentí (Idling Stop) pare y rearranque el motor','Frenada combinada (CBS): tacto de la maneta y estado del tambor trasero']},
+ {id:'sym-symphonysr125',dgt:['SYMPHONY NEW 125 SR C','SYMPHONY NEW 125 SR AB'],b:'SYM',n:'Symphony SR 125',t:'scooter',k:'Scooter de rueda alta',cc:125,lic:'B con 3 años de carné, o A1',y:'2026–hoy',tf:'110/70-16',tr:'110/70-16',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Versión ABS o de frenada combinada (CBS): que coincida con la ficha técnica','Estado de los frenos delantero y trasero','Que funcionen el cuadro digital, la toma USB y las luces LED']},
+ {id:'kymco-dtx125',dgt:['DTX','DTX 125'],b:'Kymco',n:'DTX 125',t:'scooter',k:'Scooter crossover',cc:124,lic:'B con 3 años de carné, o A1',y:'2022–hoy',tf:'120/80-14',tr:'150/70-13',oil:'10W-40, JASO MA2, API SL/SM (manual del fabricante)',tx:'Automática por correa (variador)',used:['Llave inteligente: que arranque, bloquee la dirección y abra el asiento, y que vengan las dos llaves','Control de tracción: de serie desde el modelo 2025; en unidades de 2022–2024, comprueba si lo lleva y que el testigo funcione','Que el testigo del ABS se apague al arrancar; desgaste del neumático trasero y facturas de aceite']},
+ {id:'piaggio-liberty125',dgt:['LIBERTY 125 ABS','LIBERTY 125ABS'],b:'Piaggio',n:'Liberty 125 ABS',t:'scooter',k:'Scooter de rueda alta',cc:124,lic:'B con 3 años de carné, o A1',y:'2025–hoy (generación actual)',tf:'90/80-16',tr:'100/80-14',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Que el testigo del ABS se apague al arrancar: el ABS actúa solo en la rueda delantera','Tambor trasero: desgaste y ajuste del freno','Que la pantalla digital de 5" se vea entera y que funcione la toma USB']},
+ {id:'kymco-skytown125',dgt:['SKYTOWN 125'],b:'Kymco',n:'Skytown 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2024–hoy',tf:'110/70-14',tr:'130/70-13',oil:'15W-40, API SL o superior (manual del fabricante); norma JASO no indicada',tx:'Automática por correa (variador)',used:['Que sea la versión con ABS (testigo al arrancar) y que coincida con la ficha técnica','Que funcionen las tomas USB-A y USB-C y que el baúl venga con sus llaves','Facturas del aceite de motor y del aceite de la transmisión final, que suele olvidarse']},
+ {id:'rieju-rally307',dgt:['RALLY 307'],b:'Rieju',n:'Aventura Rally 307',t:'trail',k:'Trail',cc:292,lic:'A2',y:'2025–hoy',tf:'90/90-21',tr:'120/80-18',oil:'10W-40 (manual del fabricante); norma JASO pendiente',tx:'Cadena, cambio de 6 marchas',used:['Que el ABS se pueda desconectar (modo campo) y vuelva a activarse al quitar y volver a dar el contacto','Que la pantalla TFT de 7" funcione y se empareje con el móvil por Bluetooth','Cadena y piñones, y golpes en el cubrecárter y las llantas por uso fuera del asfalto']},
+ {id:'aprilia-srgt125',dgt:['SR GT 125'],b:'Aprilia',n:'SR GT 125',t:'scooter',k:'Scooter crossover',cc:125,lic:'B con 3 años de carné, o A1',y:'2022–hoy',tf:'110/80-14',tr:'130/70-13',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Si lleva ABS o frenada combinada (CBS): en unidades de 2022–2024 depende de la versión, y debe coincidir con la ficha técnica','Que el Start&Stop pare y rearranque el motor en caliente, y el estado de la batería','Desgaste de los neumáticos de dibujo mixto si se ha usado por pistas']},
+ {id:'yamaha-rayzr125',dgt:['LCG125'],b:'Yamaha',n:'RayZR 125',t:'scooter',k:'Scooter híbrido ligero',cc:125,lic:'B con 3 años de carné, o A1',y:'2024–hoy',tf:'90/90-12',tr:'110/90-10',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Que funcione la asistencia eléctrica al arrancar (motor-generador del sistema híbrido ligero)','Que el Start&Stop pare y rearranque el motor','Frenada combinada (UBS) con tambor trasero: tacto y desgaste; y, si la pantalla tiene conexión Bluetooth (según año), que se empareje con el móvil']},
+ {id:'honda-shmode125',dgt:['FSH125'],b:'Honda',n:'SH Mode 125',t:'scooter',k:'Scooter de rueda alta',cc:125,lic:'B con 3 años de carné, o A1',y:'2021–hoy',tf:'80/90-16',tr:'100/90-14',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Frenada combinada (CBS) con disco delante y tambor detrás: tacto de las manetas y desgaste','Que el sistema de parada al ralentí (Idling Stop) apague y vuelva a arrancar el motor','Si lleva llave inteligente y pantalla TFT (según año y versión), que vengan las dos llaves y que la pantalla funcione entera']},
+ {id:'honda-forza350',dgt:['Forza 350 (NSS350A)'],b:'Honda',n:'Forza 350',t:'scooter',k:'Scooter',cc:330,lic:'A2',y:'2021–hoy',tf:'120/70-15',tr:'140/70-14',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Llave inteligente: que arranque y abra el asiento, y que vengan las dos','Que la pantalla eléctrica suba y baje en todo su recorrido','Que el control de par (HSTC) y el ABS no dejen testigos encendidos; desde 2025, que la pantalla TFT y la conexión al móvil funcionen']},
+ {id:'zontes-125e',dgt:['125E'],b:'Zontes',n:'125E (E125)',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2024–hoy',tf:'100/80-14',tr:'120/70-14',oil:'Pendiente de verificar: consulta el manual',tx:'Automática por correa (variador)',used:['Llave de proximidad tipo pulsera (sin llave): que arranque y que vengan todos los mandos','Que la pantalla eléctrica regulable suba y baje','Que el sensor de presión de neumáticos y el ABS no marquen errores en la pantalla; si lleva cámaras (opcionales), que graben']},
+ {id:'cfmoto-450mt',dgt:['450MT'],b:'CFMOTO',n:'450MT',t:'trail',k:'Trail',cc:449,lic:'A2',y:'2024–hoy',tf:'90/90-21',tr:'140/70 R18',oil:'Pendiente de verificar: consulta el manual',tx:'Cadena, cambio de 6 marchas',used:['Que el ABS trasero se pueda desconectar y vuelva a activarse','Que el control de tracción se pueda desconectar y vuelva a activarse','Que la pantalla TFT de 5" funcione y se empareje con el móvil por Bluetooth; cadena, piñón y corona']},
+ {id:'bmw-r1300gs',dgt:['R 1300 GS','R1300GS'],b:'BMW',n:'R 1300 GS',t:'trail',k:'Trail',cc:1300,lic:'A',y:'2023–hoy',tf:'120/70 R19',tr:'170/60 R17',oil:'5W-40, JASO MA2, API SL (manual del propietario)',tx:'Cardán, cambio de 6 marchas',used:['Llave sin contacto (Keyless Ride, de serie u opcional según la versión): que arranque y que vengan las dos','Si lleva suspensión DSA o asistente con radar (opcionales), que funcionen sin avisos de fallo en el cuadro','Que el control de presión de neumáticos (RDC) dé lectura de las dos ruedas; grupo final del cardán sin holgura ni fugas']},
  {id:'re-classic350',b:'Royal Enfield',n:'Classic 350',t:'custom',k:'Clásica',cc:349,lic:'A2',y:'2021–hoy',tf:'100/90-19',tr:'120/80-18',oil:'Según el manual, JASO MA2',tx:'Cadena',used:['Óxido en cromados y radios','Tensión de la cadena','Conexiones eléctricas']}];
 const USED=['Que el número de bastidor coincida con el permiso de circulación','Pide un informe del vehículo a la DGT: cargas, embargos y kilómetros anotados en cada ITV','ITV en vigor y sin defectos pendientes','Señales de caídas: estriberas, manetas, puños, depósito y carenados','Arranque en frío, sin humo ni ruidos raros','Neumáticos: dibujo y fecha de fabricación (código DOT)','Facturas o libro de mantenimiento','Que el vendedor sea el titular que aparece en la documentación'];
 const guessType=(b,n,tp)=>{const s=(b+' '+n).toUpperCase();
@@ -312,12 +378,175 @@ const SVC=[['Cambio de aceite y filtro',85],['Kit de transmisión',260],['Montaj
 const SHOPS=[['Taller Motos Norte','A 2,1 km · cita mañana',1],['MotoCentro Express','A 4,8 km · cita hoy por la tarde',.9],['Garaje Dos Ruedas','A 6,3 km · cita en 3 días',.95]];
 let svc=0;
 
+/* Generador de QR mínimo (ISO/IEC 18004): modo byte con ECI UTF-8, corrección M (o L), versiones 1–20, máscara con penalización. Sin librerías ni red. */
+const QR_T={L:[[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28],[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8]],
+ M:[[0,10,16,26,18,24,16,18,22,22,26,30,22,22,24,24,28,28,26,26,26],[0,1,1,1,2,2,4,4,4,5,5,5,8,9,9,10,10,11,13,14,16]]};
+function qrMake(bytes,lvl){
+ const [EC,NB]=QR_T[lvl],FB=lvl==='L'?1:0;
+ const raw=v=>{let r=(16*v+128)*v+64;if(v>=2){const n=Math.floor(v/7)+2;r-=(25*n-10)*n-55;if(v>=7)r-=36}return r};
+ const cap=v=>Math.floor(raw(v)/8)-EC[v]*NB[v];
+ let ver=1;for(;ver<=20;ver++)if(12+4+(ver<10?8:16)+bytes.length*8<=cap(ver)*8)break;
+ if(ver>20)return null;
+ const bb=[],put=(v,n)=>{for(let i=n-1;i>=0;i--)bb.push(v>>>i&1)};
+ put(7,4);put(26,8);put(4,4);put(bytes.length,ver<10?8:16);bytes.forEach(b=>put(b,8));
+ const cb=cap(ver)*8;put(0,Math.min(4,cb-bb.length));put(0,(8-bb.length%8)%8);
+ for(let p=0xEC;bb.length<cb;p^=0xEC^0x11)put(p,8);
+ const data=[];for(let i=0;i<bb.length;i+=8){let b=0;for(let j=0;j<8;j++)b=b<<1|bb[i+j];data.push(b)}
+ const mul=(x,y)=>{let z=0;for(let i=7;i>=0;i--){z=(z<<1)^((z>>>7)*0x11D);z^=((y>>>i)&1)*x}return z};
+ const ne=EC[ver],nb=NB[ver],rc=Math.floor(raw(ver)/8),ns=nb-rc%nb,sl=Math.floor(rc/nb);
+ const dv=new Array(ne).fill(0);dv[ne-1]=1;
+ for(let i=0,r=1;i<ne;i++){for(let j=0;j<ne;j++){dv[j]=mul(dv[j],r);if(j+1<ne)dv[j]^=dv[j+1]}r=mul(r,2)}
+ const rem=d=>{const r=new Array(ne).fill(0);d.forEach(b=>{const f=b^r.shift();r.push(0);dv.forEach((c,i)=>{r[i]^=mul(c,f)})});return r};
+ const bl=[];for(let i=0,k=0;i<nb;i++){const len=sl-ne+(i<ns?0:1),d=data.slice(k,k+len);k+=len;const e=rem(d);if(i<ns)d.push(0);bl.push(d.concat(e))}
+ const cw=[];for(let i=0;i<bl[0].length;i++)bl.forEach((b,j)=>{if(i!==sl-ne||j>=ns)cw.push(b[i])});
+ const N=ver*4+17,M=[...Array(N)].map(()=>new Array(N).fill(false)),F=[...Array(N)].map(()=>new Array(N).fill(false));
+ const set=(x,y,d)=>{M[y][x]=d;F[y][x]=true};
+ for(let i=0;i<N;i++){set(6,i,i%2===0);set(i,6,i%2===0)}
+ [[3,3],[N-4,3],[3,N-4]].forEach(([cx,cy])=>{for(let dy=-4;dy<=4;dy++)for(let dx=-4;dx<=4;dx++){const d=Math.max(Math.abs(dx),Math.abs(dy)),x=cx+dx,y=cy+dy;if(x>=0&&x<N&&y>=0&&y<N)set(x,y,d!==2&&d!==4)}});
+ if(ver>1){const n=Math.floor(ver/7)+2,step=Math.ceil((ver*4+4)/(n*2-2))*2,pos=[6];for(let p=N-7;pos.length<n;p-=step)pos.splice(1,0,p);
+  pos.forEach((a,i)=>pos.forEach((b,j)=>{if((!i&&!j)||(!i&&j===n-1)||(i===n-1&&!j))return;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)set(a+dx,b+dy,Math.max(Math.abs(dx),Math.abs(dy))!==1)}))}
+ const fmtB=mask=>{const d=FB<<3|mask;let r=d;for(let i=0;i<10;i++)r=(r<<1)^((r>>>9)*0x537);const b=(d<<10|r)^0x5412,g=i=>(b>>>i&1)===1;
+  for(let i=0;i<=5;i++)set(8,i,g(i));set(8,7,g(6));set(8,8,g(7));set(7,8,g(8));for(let i=9;i<15;i++)set(14-i,8,g(i));
+  for(let i=0;i<8;i++)set(N-1-i,8,g(i));for(let i=8;i<15;i++)set(8,N-15+i,g(i));set(8,N-8,true)};
+ fmtB(0);
+ if(ver>=7){let r=ver;for(let i=0;i<12;i++)r=(r<<1)^((r>>>11)*0x1F25);const b=ver<<12|r;for(let i=0;i<18;i++){const t=(b>>>i&1)===1,a=N-11+i%3,c=Math.floor(i/3);set(a,c,t);set(c,a,t)}}
+ for(let r=N-1,i=0;r>=1;r-=2){if(r===6)r=5;for(let v=0;v<N;v++)for(let j=0;j<2;j++){const x=r-j,y=((r+1)&2)===0?N-1-v:v;if(!F[y][x]&&i<cw.length*8){M[y][x]=(cw[i>>>3]>>>(7-(i&7))&1)===1;i++}}}
+ const MK=[(x,y)=>(x+y)%2===0,(x,y)=>y%2===0,x=>x%3===0,(x,y)=>(x+y)%3===0,(x,y)=>(Math.floor(x/3)+Math.floor(y/2))%2===0,(x,y)=>x*y%2+x*y%3===0,(x,y)=>(x*y%2+x*y%3)%2===0,(x,y)=>((x+y)%2+x*y%3)%2===0];
+ const apply=k=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(!F[y][x]&&MK[k](x,y))M[y][x]=!M[y][x]};
+ const pen=()=>{let p=0,dk=0;const ln=[];for(let y=0;y<N;y++)ln.push(M[y].map(b=>b?1:0).join(''));for(let x=0;x<N;x++)ln.push(M.map(r=>r[x]?1:0).join(''));
+  ln.forEach(s=>{(s.match(/0{5,}|1{5,}/g)||[]).forEach(r=>{p+=r.length-2});p+=40*(('0000'+s+'0000').match(/(?=10111010000|00001011101)/g)||[]).length});
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(M[y][x])dk++;if(x<N-1&&y<N-1){const c=M[y][x];if(c===M[y][x+1]&&c===M[y+1][x]&&c===M[y+1][x+1])p+=3}}
+  return p+Math.max(0,Math.ceil(Math.abs(dk*20-N*N*10)/(N*N))-1)*10};
+ let best=0,bp=Infinity;for(let k=0;k<8;k++){apply(k);fmtB(k);const p=pen();if(p<bp){bp=p;best=k}apply(k)}
+ apply(best);fmtB(best);
+ return {N,M,ver,mask:best};
+}
+function qrSVG(text,label){
+ const q=qrMake([...new TextEncoder().encode(text)],'M');if(!q)return '';
+ const Z=4,W=q.N+Z*2;let d='';
+ for(let y=0;y<q.N;y++)for(let x=0;x<q.N;x++)if(q.M[y][x])d+=`M${x+Z} ${y+Z}h1v1h-1z`;
+ return `<svg viewBox="0 0 ${W} ${W}" role="img" aria-label="${esc(label)}" data-ver="${q.ver}" shape-rendering="crispEdges"><rect width="${W}" height="${W}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+}
+/* Datos del pasaporte: solo lee la moto; no cambia nada de lo guardado */
+function passData(m){
+ const SD='sin dato',md=modelById(m.model),one=s=>String(s??'').replace(/\s+/g,' ').trim(),cut=(s,n)=>{s=[...one(s)];return s.length>n?s.slice(0,n-1).join('')+'…':s.join('')};
+ const L=[...(m.log||[])].filter(x=>x&&typeof x.f==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.f)).sort((a,b)=>b.f.localeCompare(a.f)),last=L[0],sum=L.reduce((a,x)=>a+(+x.c||0),0);
+ const km=+m.km>0?nf(+m.km)+' km':SD,dt=k=>/^\d{4}-\d\d-\d\d$/.test(m.dates[k]||'')?fmt(m.dates[k]):SD;
+ const o={plate:cut(m.plate,12),name:cut(m.name,40)||'Moto sin nombre',model:md?cut(md.b+' '+md.n,40):SD,km,itv:dt('itv'),seg:dt('seg'),rev:dt('rev'),n:L.length,sum:L.length?eur(sum).replace(/\s/g,' '):SD,
+  last:last?fmt(last.f)+', '+cut(last.t||'Arreglo',30)+(+last.k>0?', '+nf(+last.k)+' km':''):SD,gen:fmt(today())};
+ const lines=['Pasaporte de la moto (DEMO, no oficial)','Matrícula: '+(o.plate||SD),...(m.id!=='demo'&&md&&one(m.name).toLowerCase().includes(md.n.toLowerCase())?[]:['Moto: '+o.name]),'Modelo: '+o.model,'Km: '+o.km,'ITV: '+o.itv,'Seguro: '+o.seg,'Revisión: '+o.rev,'Arreglos: '+o.n+' · Gasto: '+o.sum,'Último: '+o.last,'Fecha: '+o.gen,'Generado con MotoAlDía — https://motoaldia.es — demostración'];
+ const MAX=400,size=a=>new TextEncoder().encode(a.join('\n')).length;
+ const drop=p=>{const i=lines.findIndex(x=>x.startsWith(p));if(i>=0&&size(lines)>MAX)lines.splice(i,1)};drop('Último: ');drop('Moto: ');
+ o.text=lines.join('\n');return o;
+}
+/* Asistente «¿Qué le pasa?»: textos generales y orientativos, sin precios ni marcas. El síntoma elegido solo se guarda en memoria (no en localStorage) */
+let dsym='';
+const dkind=m=>{const md=modelById(m.model),tx=md&&!md.generic&&md.tx?md.tx:'',ty=md&&!md.generic&&md.t?md.t:(TYPE_N[m.type]?m.type:(md&&md.t)||'naked');
+ return {ty,dct:/DCT/i.test(tx),tr:/card[aá]n/i.test(tx)?'cardan':/variador|correa/i.test(tx)?'variador':/cadena/i.test(tx)?'cadena':ty==='scooter'?'variador':'cadena',known:!!tx}};
+function diagList({ty,tr,dct}){
+ const sc=ty==='scooter',trl=ty==='trail',ch=tr==='cadena',V=tr==='variador',CD=tr==='cardan',I=(c,a)=>c?a:[];
+ return [
+ {id:'arranque',n:'No arranca o hace clic al arrancar',cat:'bateria',tk:['bateria','aire'],
+  c:['Batería descargada o débil, sobre todo tras días parada o con frío: el motor de arranque hace clic o gira muy despacio',
+   sc?'Algún seguro de arranque: interruptor de parada en OFF, caballete lateral bajado o no apretar una maneta de freno al pulsar el arranque':dct?'Algún seguro de arranque: interruptor de parada en OFF, caballete lateral bajado o cambio sin poner en punto muerto (N)':'Algún seguro de arranque: interruptor de parada en OFF, caballete lateral bajado con una marcha metida o embrague sin apretar',
+   'Bornes de la batería flojos o sulfatados','Si tiene llave inteligente: pila del mando gastada o mando demasiado lejos','Depósito casi vacío o gasolina vieja tras mucho tiempo parada','Bujía sucia o gastada','Relé o motor de arranque, bomba de gasolina o fallo eléctrico: necesita taller'],
+  u:[sc?'Repasa con calma el interruptor de parada, el caballete y la maneta de freno':dct?'Repasa con calma el interruptor de parada, el caballete y que el cambio esté en punto muerto (N)':'Repasa con calma el interruptor de parada, el caballete, el punto muerto y el embrague','Fíjate si el cuadro y las luces bajan o se apagan al pulsar el arranque: suele indicar batería','Con el contacto quitado, mira si los bornes están flojos o con polvo blanco o verdoso','Si la moto lleva tiempo parada, carga la batería con un cargador o mantenedor para motos siguiendo sus instrucciones','No insistas con el arranque más de unos segundos seguidos; deja descansar entre intentos','Antes de usar pinzas de arranque, mira en el manual si tu moto lo admite y cómo'],
+  s:['Huele a gasolina o ves gasolina goteando','Sale humo o huele a cable quemado al pulsar el arranque','Se oye un golpe fuerte en el motor al intentar arrancar']},
+ {id:'ralenti',n:'Se cala o el ralentí es irregular',cat:'',tk:['aire'],
+  c:['Motor frío: algunas motos necesitan unos segundos de calentamiento (normal si desaparece en caliente)','Filtro de aire sucio','Bujía sucia o gastada, o capuchón de la bujía mal encajado','Gasolina vieja o con agua tras mucho tiempo parada',...I(sc,['Batería débil: en scooters con parada al ralentí (Start&Stop) puede impedir que rearranque']),...I(!sc&&!dct,['Embrague que arrastra: se cala al meter la primera']),'Manguito de admisión suelto o agrietado (entra aire)','Inyección o carburador sucios, o fallo de un sensor: requiere diagnosis en taller'],
+  u:['Apunta si pasa solo en frío o también en caliente: es lo primero que te preguntarán en el taller','Mira si se enciende algún testigo de avería en el cuadro','Con el motor frío, comprueba a la vista que los manguitos de admisión no estén sueltos ni agrietados'],
+  s:['Se cala en marcha de forma repentina, sobre todo en curvas o cruces','Huele a gasolina','El acelerador se queda enganchado o no vuelve solo a su sitio']},
+ {id:'ruido',n:'Ruido metálico o golpeteo del motor',cat:'aceite',tk:['aceite'],
+  c:['Algo suelto fuera del motor: protector del escape, tornillo de un carenado'+(trl?', cubrecárter':''),'Nivel de aceite bajo o aceite muy gastado','Holgura de válvulas desajustada: tic-tac rítmico, más claro en frío','Tensor de la cadena de distribución gastado: ruido de cadena al arrancar',...I(V,['En scooters, un ruido metálico al salir desde parado puede venir del variador o del embrague y no del motor']),'Picado (detonación) por usar gasolina de menos octanos que la recomendada','Desgaste interno, como cojinetes o biela: golpeteo grave que aumenta con las vueltas'],
+  u:['Comprueba el nivel de aceite con la moto recta y como indique el manual','Con el motor apagado y frío, mueve con la mano el escape, los protectores y los carenados buscando algo suelto','Anota cuándo suena: en frío, en caliente, al acelerar o a velocidad constante','Graba un vídeo con sonido para enseñarlo en el taller'],
+  s:['Se enciende el testigo de presión de aceite','Golpeteo fuerte y grave que aumenta al acelerar, o ruido repentino con pérdida de potencia','Humo u olor a quemado junto con el ruido']},
+ {id:'humo',n:'Sale humo del escape',cat:'aceite',tk:['aceite','aire'],
+  col:[['Blanco y fino que desaparece al calentar','vapor de agua por condensación; normal en días fríos o húmedos'],['Blanco, denso y continuo, con olor dulzón','posible paso de refrigerante al motor (por ejemplo, junta de culata) en motos refrigeradas por líquido'],['Azul o gris azulado','el motor quema aceite (exceso de aceite, segmentos o retenes de válvula gastados)'],['Negro','mezcla con demasiada gasolina: filtro de aire muy sucio o fallo de inyección o carburación']],
+  c:['Condensación al arrancar en frío (blanco fino): normal','Aceite por encima del máximo tras un cambio (azulado)','Filtro de aire muy sucio (negro)','Retenes de válvula o segmentos gastados (azul persistente)','Fallo de inyección, carburación o de un sensor (negro persistente)','Junta de culata en motos refrigeradas por líquido (blanco denso y pérdida de refrigerante)'],
+  u:['Fíjate en el color y en si desaparece cuando el motor se calienta','Comprueba que el nivel de aceite esté entre el mínimo y el máximo','Si es de refrigeración líquida, mira el nivel del vaso de expansión con el motor frío. No abras nunca el tapón del radiador en caliente'],
+  s:['Humo blanco denso y continuo, sobre todo si baja el refrigerante o sube la temperatura','Humo que sale del motor o de debajo del asiento y no del escape, u olor a quemado','Mucho humo azul con el testigo de aceite encendido']},
+ {id:'frenos',n:'Frenos que chirrían, frenan poco o maneta esponjosa',cat:'frenos',tk:['frenos','liquido'],
+  c:['Discos o pastillas sucios, mojados o con polvo: chirrido leve que se va tras unas frenadas','Pastillas recién cambiadas que aún no han asentado','Pastillas gastadas: chirrido metálico o roce',...I(sc,['Freno de tambor trasero desajustado o con las zapatas gastadas, si lo lleva']),'Líquido de frenos viejo o aire en el circuito: maneta o pedal esponjoso que llega lejos','Disco alabeado: pulsaciones en la maneta al frenar','Pinza agarrotada: un freno que roza o se calienta mucho','Disco o pastillas manchados de aceite o grasa'+(ch?' (por ejemplo, al engrasar la cadena)':'')],
+  u:['Con la moto parada, mira por la pinza cuánto material queda en las pastillas: si apenas queda o no se ve la ranura de desgaste, toca cambiarlas','Mira el nivel y el color del líquido en el depósito: por debajo del mínimo, no circules y que busquen la fuga o el desgaste; si está oscuro, cámbialo pronto','Busca líquido, aceite o grasa en discos, pinzas y latiguillos','No limpies los discos con aceites ni espráis lubricantes'],
+  s:['La maneta o el pedal llegan al fondo o están esponjosos','Hay líquido de frenos, aceite o grasa en el disco, la pinza o la rueda','Roce metálico constante: las pastillas pueden haberse quedado sin material','La moto tira hacia un lado o un freno se queda bloqueado o muy caliente']},
+ {id:'vibra',n:'Vibraciones o la dirección «flanea»',cat:'neum',tk:['neum'],
+  c:['Presión de los neumáticos incorrecta','Neumático gastado de forma irregular, deformado o con algo clavado','Rueda desequilibrada, por ejemplo tras perder un contrapeso','Carga mal repartida: baúl o maletas pesados atrás',...I(ch,['Cadena mal tensada o con eslabones agarrotados']),...I(V,['Embrague o rodillos del variador gastados: vibración al salir desde parado']),'Cojinetes de dirección gastados o mal apretados','Rodamientos de rueda gastados',trl?'Llanta golpeada o radios flojos':'Llanta golpeada o doblada','Horquilla o amortiguador gastados o mal reglados'],
+  u:['Mide la presión en frío con un manómetro y ajústala a la del manual','Revisa el dibujo y busca chichones, cortes o algo clavado','Si tiene caballete central, gira cada rueda a mano: debe girar suave, recta y sin roces',...I(trl,['Pasa la mano por los radios: ninguno debe estar suelto']),'Comprueba que el equipaje vaya bien sujeto, bajo y centrado'],
+  s:['El manillar oscila solo de lado a lado: cierra gas con suavidad, sin frenar de golpe ni soltar el manillar, y para en cuanto sea seguro','Neumático con chichón, corte profundo, lonas a la vista o que pierde aire','Holgura o ruido en una rueda']},
+ CD?{id:'trans',n:'Ruido o tirones en la transmisión (cardán)',cat:'',tk:[],
+  c:['Algo de holgura al dar y cortar gas: es propio de la transmisión por cardán si no va a más','Nivel o estado del aceite del grupo final','Embrague mal ajustado o gastado','Rodamiento del grupo final o de la rueda trasera con holgura','Crucetas o estrías del cardán gastadas: golpe metálico al dar y cortar gas'],
+  u:['Busca aceite en la llanta trasera y alrededor del grupo final','Con la moto en el caballete central y el motor apagado, mueve la rueda trasera arriba y abajo: no debe tener holgura','Apunta cuándo aparece el ruido o el tirón'],
+  s:['Aceite en la llanta, el neumático o el disco trasero','Holgura clara en la rueda trasera o ruido metálico que va a más','Golpe seco o bloqueo de la transmisión']}
+ :V?{id:'trans',n:'Ruido o tirones en la transmisión (variador y correa)',cat:'',tk:['correa'],
+  c:['Rodillos o deslizadores del variador gastados: tirones o vibración al salir desde parado','Correa gastada, cristalizada o agrietada: patina, acelera peor o hace ruido','Embrague centrífugo o campana gastados o sucios: temblor al arrancar','Muelles del embrague o del variador cansados','Aceite de la transmisión final viejo o bajo, en los modelos que lo llevan: zumbido','Rodamientos de la rueda trasera'],
+  u:['Anota cuándo aparece: al salir desde parado, a velocidad constante o al cortar gas','Mira bajo la tapa de la transmisión si hay polvo negro de correa o goteo de aceite','No abras la tapa del variador sin herramientas ni experiencia: correa y rodillos se cambian en el taller'],
+  s:['Chasquido seguido de pérdida de tracción, o roce metálico fuerte: posible rotura de correa','La moto no avanza al acelerar o la rueda trasera se bloquea','Olor continuo a goma quemada']}
+ :{id:'trans',n:'Ruido o tirones en la transmisión (cadena)',cat:'cadena',tk:['cadena','kit'],
+  c:['Cadena seca o sucia: necesita limpieza y engrase','Cadena destensada (golpea o da tirones al dar y cortar gas) o demasiado tensa','Eslabones agarrotados que no doblan bien','Kit gastado: dientes de la corona en punta o en forma de gancho','Embrague mal ajustado o gastado: sube de vueltas sin ganar velocidad, o arrastra','Tacos del cubo trasero o rodamientos de rueda gastados'],
+  u:['Con el motor apagado y en punto muerto, mide la holgura de la cadena en el centro del tramo inferior y compárala con la del manual o la pegatina del basculante','Gira la rueda a mano con el motor apagado y busca eslabones rígidos','Mira los dientes de la corona: si están afilados o en gancho, el kit está gastado','Nunca toques ni engrases la cadena con el motor en marcha'],
+  s:['La cadena se sale, salta o golpea con fuerza el basculante','Eslabón roto, grapa de cierre suelta o dientes rotos en la corona o el piñón','Ruido metálico fuerte y repentino o bloqueo de la rueda trasera']},
+ {id:'testigo',n:'Testigo de avería o de ABS encendido',cat:'',tk:['bateria'],
+  c:['Autocomprobación: es normal que se encienda al dar el contacto y se apague al arrancar o, el del ABS, al empezar a moverte','Batería con poca tensión: puede encender testigos sin que haya otra avería','Sensor de rueda del ABS sucio o golpeado (barro, tras desmontar una rueda)','Neumáticos de medida distinta a la original, o haber levantado una rueda',...I(trl,['ABS desconectado para pista (modo off-road) y no reactivado']),'Fallo de un sensor del motor: necesita lectura con máquina de diagnosis','Conexión eléctrica floja o fusible'],
+  u:['Busca en el manual qué indica ese testigo exacto: en general, ámbar es aviso y rojo es parar','Si el testigo es ámbar: quita el contacto, espera unos segundos, arranca y avanza despacio unos metros para ver si se apaga','Si ves barro en el sensor o la corona del ABS, límpialo con cuidado','Haz una foto del cuadro con el testigo y apunta cuándo aparece'],
+  s:['Testigo rojo, de presión de aceite o de temperatura del motor: para en cuanto sea seguro y apaga el motor','Testigo que parpadea junto con pérdida de potencia, tirones o ruidos','Testigo del ABS o de frenos encendido y además frenada extraña: el ABS puede no estar funcionando']},
+ {id:'fuga',n:'Pierde aceite u otro líquido',cat:'aceite',tk:['aceite','liquido'],
+  c:['Gotas de agua transparentes del escape al arrancar en frío: condensación, normal',...I(ch,['Exceso de grasa de cadena que gotea']),'Aceite derramado tras un cambio, o tapón de vaciado o filtro mal apretados','Retenes de la horquilla: aceite en las barras','Juntas de las tapas del motor',...I(V,['Aceite de la transmisión final, en los modelos que lo llevan']),...I(CD,['Retén del grupo final del cardán']),'Refrigerante (de color vivo y olor dulzón) por un manguito o la bomba de agua','Líquido de frenos por la pinza, un latiguillo o la bomba','Gasolina por un tubo o una junta'],
+  u:['Pon un cartón claro bajo la moto parada toda la noche y mira el color y el sitio: aceite de motor (marrón o negro), refrigerante (verde, rosa, azul o naranja), líquido de frenos (amarillento y aceitoso, cerca de ruedas o manetas), gasolina (olor fuerte, se evapora), agua (transparente, sin olor)','Comprueba los niveles de aceite, de refrigerante (en frío) y de líquido de frenos','Mira las barras de la horquilla: un anillo de aceite tras comprimirla indica retén','Limpia la zona con un trapo y vuelve a mirar al día siguiente para localizar el origen'],
+  s:['Aceite o líquido sobre la rueda, el neumático, los discos o las pastillas: riesgo de caída','Olor a gasolina o gasolina goteando: no arranques el motor, aléjala de llamas y chispas y ventila','Pérdida de líquido de frenos o nivel por debajo del mínimo','El nivel de aceite baja a la vista de un día para otro o se enciende el testigo de aceite']},
+ {id:'bateria',n:'La batería se descarga',cat:'bateria',tk:['bateria'],
+  c:['Muchos días parada: alarma, llave inteligente y centralita consumen algo aunque esté apagada','Trayectos muy cortos: no da tiempo a recargar lo que gasta el arranque','Batería vieja o sulfatada que ha perdido capacidad','Bornes flojos o sulfatados','Accesorios conectados a la batería: alarma, USB, puños calefactables, luces extra o localizador','Algo que se queda encendido: luz del baúl o contacto mal quitado','Regulador o alternador averiado: la batería no carga en marcha'],
+  u:['Comprueba que los bornes estén limpios y bien apretados','Con un polímetro y la moto parada varias horas, una batería de plomo de 12 V cargada marca alrededor de 12,6 V (las de litio, algo más); con el motor en marcha y algo acelerado, suele subir a entre 13 y 14,5 V. Consulta el manual de tu moto','Si va a estar parada semanas, usa un mantenedor de carga','Desconecta los accesorios uno a uno para ver si alguno consume'],
+  s:['Batería hinchada, que huele a huevo podrido o pierde líquido: no la cargues ni la arranques','Testigo de carga encendido en marcha o luces que bajan de intensidad: la moto puede pararse','En marcha el polímetro marca bastante más de 15 V: el regulador puede dañar la batería y la instalación']}]}
+function dhint(m,ids){
+ const T=tasks(m);
+ return ids.map(id=>T.find(t=>t.id===id)).filter(Boolean).map(t=>{
+  const L=(m.log||[]).filter(x=>x&&x.tk===t.id&&typeof x.f==='string'&&/^\d{4}-\d\d-\d\d$/.test(x.f)).sort((a,b)=>b.f.localeCompare(a.f)),l=L[0];
+  if(!l)return `No hay registro de «${esc(t.n)}» en el historial.`;
+  const ago=-days(l.f),km=+l.k>0&&+m.km>=+l.k?(+m.km)-(+l.k):null;
+  const when=ago>0?'hace '+nf(ago)+(ago===1?' día':' días'):ago===0?'hoy':'';
+  return `Último registro de «${esc(t.n)}»: ${fmt(l.f)}${when||km!==null?' ('+[when,km!==null?(when?'':'hace ')+nf(km)+' km':''].filter(Boolean).join(' y ')+')':''}.`})}
+
+
+/* Matrícula → fecha aproximada (series de letras orientativas; fuente: tablas publicadas en prensa del motor) */
+const PL_L='BCDFGHJKLMNPRSTVWXYZ';
+const PL_Y=[[2000,'BBB',8],[2001,'BFJ'],[2002,'BSL'],[2003,'CDV'],[2004,'CRV'],[2005,'DFZ'],[2006,'DVW'],[2007,'FKY'],[2008,'FZR'],[2009,'GKS'],[2010,'GTC'],[2011,'HBP'],[2012,'HJC'],[2013,'HNT'],[2014,'HVN'],[2015,'JCK'],[2016,'JLN'],[2017,'JWN'],[2018,'KHG'],[2019,'KTH'],[2020,'LFH'],[2021,'LMK'],[2022,'LWD'],[2023,'MDR'],[2024,'MNC'],[2025,'MYC'],[2026,'NKF']];
+const plV=t=>[...t].reduce((a,c)=>a*20+PL_L.indexOf(c),0);
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function plateDate(p){
+ const q=String(p||'').toUpperCase().replace(/[\s-]/g,'');
+ if(/^C\d{4}[A-Z]{3}$/.test(q))return{moped:true};
+ const r=q.match(/^(\d{4})([BCDFGHJKLMNPRSTVWXYZ]{3})$/);if(!r)return null;
+ const v=plV(r[2]);let i=-1;for(let k=0;k<PL_Y.length;k++)if(plV(PL_Y[k][1])<=v)i=k;
+ if(i<0)return null;
+ const [y,ser,m0]=PL_Y[i],start=plV(ser),next=i+1<PL_Y.length?plV(PL_Y[i+1][1]):null;
+ const m1=m0||0;let mo=m1;
+ if(next!==null){mo=Math.min(11,m1+Math.floor((v-start)/(next-start)*(12-m1)))}
+ else{const now=new Date();if(y===now.getFullYear())mo=Math.min(now.getMonth(),Math.floor((v-start)/Math.max(1,(plV('NZZ')-start))*12));}
+ return{y,mo};
+}
+function itvFrom(pd){
+ const t=new Date();t.setHours(0,0,0,0);let d=new Date(pd.y+4,pd.mo,1);
+ while(d<t)d=new Date(d.getFullYear()+2,pd.mo,1);
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-01';
+}
+function plateHTML(m){
+ if(!m.plate||m.id==='demo')return '';
+ const pd=plateDate(m.plate);
+ if(!pd)return '<p class="mute" style="margin:0">Escribe la matrícula como 1234 BCD para estimar el año de la moto.</p>';
+ if(pd.moped)return '<p class="mute" style="margin:0">Matrícula de ciclomotor: con ella no podemos estimar la fecha. Mira la fecha en el permiso de circulación.</p>';
+ const itv=itvFrom(pd);
+ return `<div class="pest"><p style="margin:0"><b>Matriculada hacia ${MESES[pd.mo]} de ${pd.y}</b> <span class="mute">(estimado por las letras de la matrícula)</span></p>
+ <p class="mute" style="margin:0">Las motos pasan la primera ITV a los 4 años y después cada 2. La tuya tocaría hacia <b>${MESES[+itv.slice(5,7)-1]} de ${itv.slice(0,4)}</b>.</p>
+ <div class="row" style="gap:8px;align-items:center">${m.dates.itv?'':`<button class="btn sm pri" data-a="useitv" data-id="${itv}">Usar como fecha de ITV</button>`}<a class="link" href="https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/index.html" target="_blank" rel="noopener">Fecha exacta: informe gratuito de la DGT</a></div></div>`;
+}
+
 function render(){
  const app=document.getElementById('app');
  if(!S.motos.length){app.innerHTML='<div class="empty"><h2>Añade tu primera moto</h2><p>Guarda las fechas de ITV y seguro, controla el mantenimiento y apunta cada arreglo.</p><button class="btn pri" data-a="add">Añadir moto</button></div>';return}
  const m=cur();S.sel=m.id;
  let h='<div class="chips">'+S.motos.map(x=>`<button class="chip" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${x.id===m.id}">${esc(x.name||'Moto')}</button>`).join('')+'<button class="chip" data-a="add">+ Añadir</button></div>';
  h+=`<div class="card moto"><div class="plate"><i>E</i><input data-f="plate" value="${esc(m.plate)}" maxlength="9" placeholder="0000 BBB" aria-label="Matrícula"></div>
+ ${plateHTML(m)}
  <div class="row"><label>Nombre<input data-f="name" value="${esc(m.name)}"></label><label>Kilómetros<input data-f="km" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label></div>
  <div class="row"><label>Tipo<select data-f="type">${Object.entries(TYPE_N).map(([k,v])=>`<option value="${k}"${m.type===k?' selected':''}>${v}</option>`).join('')}</select></label><label>Uso principal<select data-f="use">${Object.entries(USE_N).map(([k,v])=>`<option value="${k}"${m.use===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
  ${modelById(m.model)?`<p style="margin:0"><b>Modelo:</b> ${esc(modelById(m.model).b+' '+modelById(m.model).n)} · <button class="link" data-a="tab" data-id="f">Ver ficha</button></p>`:'<p class="mute" style="margin:0">Busca tu modelo arriba para ver su ficha y productos exactos.</p>'}
@@ -374,6 +603,47 @@ function render(){
   if(!L.length)h+='<div class="empty">Apunta cada cambio de aceite o de neumáticos. Te servirá para vender la moto y para tus reclamaciones.</div>';
   L.forEach(x=>{h+=`<div class="log"><b>${fmt(x.f)}</b><span>${esc(x.t)}${x.k?' · '+esc(x.k)+' km':''}<br><span class="mute">${esc(x.n)}</span></span><span style="text-align:right"><b>${x.c?eur(+x.c):''}</b><br><button class="link" data-a="rm" data-id="${esc(x.i)}">Borrar</button></span></div>`});
  }
+ if(S.tab==='q'){
+  const o=passData(m),sv=k=>{const d=days(m.dates[k]);if(d===null||!/^\d{4}-\d\d-\d\d$/.test(m.dates[k]||''))return '';const s=st(d);return `<small class="${s.c}">${s.t}</small>`};
+  const dd=(t,v,x='')=>`<div><dt>${t}</dt><dd${v==='sin dato'?' class="nd"':''}>${esc(v)}${x}</dd></div>`;
+  h+=`<section class="pass" aria-labelledby="pass-h">
+  <div class="alert warn" role="note"><b>Demostración:</b> este pasaporte no es un documento oficial ni se puede verificar. El QR solo resume los datos guardados en este dispositivo (o los de la moto de ejemplo).</div>
+  <article class="pcard">
+   <header class="ph"><b id="pass-h">Pasaporte de la moto</b><span class="demo">Demostración</span></header>
+   <div class="pbody">
+    <div class="pinfo">
+     <div class="plate pst"><i>E</i><span${o.plate?'':' class="nd"'}>${esc(o.plate||'sin dato')}</span></div>
+     <div><h2>${esc(o.name)}</h2><p class="mute">Modelo: ${esc(o.model)}</p></div>
+     <dl class="pdl">${dd('Kilómetros',o.km)}${dd('ITV',o.itv,sv('itv'))}${dd('Seguro',o.seg,sv('seg'))}${dd('Revisión',o.rev,sv('rev'))}${dd('Arreglos apuntados',String(o.n))}${dd('Gasto total',o.sum)}</dl>
+     <p><b>Último mantenimiento:</b> ${esc(o.last)}</p>
+    </div>
+    <figure class="qr">${qrSVG(o.text,'Código QR con el resumen de la moto '+(o.plate||o.name)+'. Su texto está debajo, en «Ver el texto que contiene el QR».')}<figcaption class="mute">Escanéalo con la cámara para leer el resumen en texto.</figcaption></figure>
+   </div>
+   <footer class="pf mute">Generado con MotoAlDía el ${o.gen} · motoaldia.es · Maqueta sin validez oficial: los datos los ha escrito el propietario.</footer>
+  </article>
+  <div class="pact noprint"><button class="btn pri" data-a="print">Imprimir o guardar como PDF</button><button class="btn" data-a="copy">Copiar resumen</button><span id="pmsg" class="mute" role="status"></span></div>
+  <details class="qtxt noprint"><summary>Ver el texto que contiene el QR</summary><pre>${esc(o.text)}</pre></details>
+  </section>`;
+ }
+ if(S.tab==='d'){
+  const k=dkind(m),D=diagList(k),x=D.find(d=>d.id===dsym),cn=x&&x.cat&&CATS.find(c=>c[0]===x.cat);
+  const trn={cadena:'cadena',variador:'variador y correa',cardan:'cardán'}[k.tr];
+  h+=`<section class="diag" aria-labelledby="dg-h">
+  <div class="alert warn" role="note"><b>Orientativo:</b> no sustituye el diagnóstico de un mecánico.</div>
+  <h2 id="dg-h" style="margin:0">¿Qué notas en tu moto?</h2>
+  <p class="mute" style="margin:0">Elige un síntoma. Consejos para ${esc(TYPE_N[k.ty].toLowerCase())} con transmisión por ${trn}${k.known?'':' (deducido del tipo; si tu moto lleva otra transmisión, tenlo en cuenta al leer los consejos o elige tu modelo en el buscador)'}.</p>
+  <div class="chips dsym" role="group" aria-label="Síntomas">${D.map(d=>`<button class="chip" data-a="diag" data-id="${d.id}" aria-pressed="${d.id===dsym}">${esc(d.n)}</button>`).join('')}</div>`;
+  if(x){const hi=dhint(m,x.tk);
+   h+=`<article class="card dres" aria-labelledby="dg-r"><h3 id="dg-r" tabindex="-1">${esc(x.n)}</h3>
+   ${hi.length?`<div class="dhint"><b>Según tu historial:</b> ${hi.join(' ')}${hi.some(t=>t.startsWith('No hay'))?' <button class="link" data-a="tab" data-id="h">Apuntar un arreglo</button>':''}</div>`:''}
+   <div class="alert" role="note"><b>No sigas circulando: para en cuanto sea seguro y pide asistencia en carretera o grúa, sin volver a usarla hasta que la revise un taller, si:</b><ul>${x.s.map(t=>`<li>${t}</li>`).join('')}</ul></div>
+   ${x.col?`<h4>Qué indica cada color</h4><ul>${x.col.map(([a,b])=>`<li><b>${a}:</b> ${b}.</li>`).join('')}</ul>`:''}
+   <h4>Causas posibles, de la más habitual o sencilla a la menos</h4><ol>${x.c.map(t=>`<li>${t}</li>`).join('')}</ol>
+   <h4>Qué puedes comprobar tú</h4><p class="mute" style="margin:0">Con la moto estable y, salvo que el paso diga otra cosa, con el motor apagado y frío. No desmontes nada que no sepas volver a montar.</p><ul>${x.u.map(t=>`<li>${t}</li>`).join('')}</ul>
+   <div class="row" style="gap:8px;margin-top:6px"><button class="btn pri" data-a="tab" data-id="t">Buscar taller</button>${cn?`<button class="btn" data-a="shop" data-id="${cn[0]}">Qué buscar: ${esc(cn[1].toLowerCase())}</button>`:''}</div>
+   </article>`}
+  h+='</section>';
+ }
  app.innerHTML=h;
 }
 const app=document.getElementById('app');
@@ -384,13 +654,21 @@ function handle(b){
  else if(a==='sel')S.sel=b.dataset.id;
  else if(a==='tab')S.tab=b.dataset.id;
  else if(a==='reset')m.checks={};
+ else if(a==='useitv'){m.dates.itv=b.dataset.id;S.tab='v'}
  else if(a==='rm')m.log=m.log.filter(x=>x.i!==b.dataset.id);
  else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''})}
  else if(a==='shop'){S.tab='p';cat=b.dataset.id;render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='cat'){cat=b.dataset.id;render();return}
+ else if(a==='diag'){dsym=b.dataset.id;render();const r=document.getElementById('dg-r');if(r)r.focus();return}
  else if(a==='mine'&&m.id==='demo'){b.dataset.a='garage';handle(b);return}
  else if(a==='mine'){const md=modelById(b.dataset.id);m.model=md.id;if(md.t)m.type=md.t;if(!m.name||m.name==='Mi moto'||m.id==='demo')m.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();return}
  else if(a==='garage'){const md=modelById(b.dataset.id);newMoto();const n=cur();n.model=md.id;if(md.t)n.type=md.t;n.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
+ else if(a==='print'||a==='copy'){
+  const msg=t=>{const e=document.getElementById('pmsg');if(e)e.textContent=t};
+  if(a==='print'){try{window.print()}catch(e){msg('Tu navegador no deja imprimir desde aquí. Ábrelo en motoaldia.es.')}return}
+  const ko=()=>msg('No se pudo copiar. Abre «Ver el texto que contiene el QR» y cópialo a mano.');
+  try{navigator.clipboard.writeText(passData(m).text).then(()=>msg('Resumen copiado.'),ko)}catch(e){ko()}
+  return}
  else if(a==='book'){b.outerHTML='<span class="done">Reserva de prueba hecha</span>';return}
  else if(a==='del'){if(b.dataset.sure){S.motos=S.motos.filter(x=>x.id!==m.id);S.sel=null}else{b.dataset.sure=1;b.textContent='Pulsa otra vez para eliminar «'+(m.name||'Moto')+'»';return}}
  else if(a==='log'){
@@ -404,7 +682,7 @@ function handle(b){
 app.addEventListener('change',e=>{
  const t=e.target,m=cur();if(!m)return;
  if(t.id==='svc'){svc=+t.value;render();return}
- if(t.dataset.f){m[t.dataset.f]=t.dataset.f==='plate'?t.value.toUpperCase():t.value;save();if(t.dataset.f!=='plate')render()}
+ if(t.dataset.f){m[t.dataset.f]=t.dataset.f==='plate'?t.value.toUpperCase():t.value;save();render()}
  else if(t.dataset.d){m.dates[t.dataset.d]=t.value;save();render()}
  else if(t.dataset.c){m.checks[t.dataset.c]=t.checked;save();render()}
 });
@@ -418,6 +696,7 @@ function fichaHTML(md,withActions){
  const m=cur(),rows=[['Neumático delantero',md.tf,'neum'],['Neumático trasero',md.tr,'neum'],['Aceite',md.oil,'aceite'],['Transmisión',md.tx,md.tx.includes('Cadena')||md.tx.includes('cadena')?'cadena':''],['Pastillas de freno',PADS[md.t]+'. Referencia exacta según el año: la daría el catálogo de la tienda asociada','frenos'],['Batería','12 V; modelo según año y versión','bateria']];
  return `<div class="card fic"><div class="fh"><div><span class="mute">${esc(md.b)}</span><h2 style="font-size:34px">${esc(md.n)}</h2></div>${withActions?'<button class="link" data-a="close">Cerrar</button>':''}</div>
  <div class="badges"><span class="bd">${md.k}</span><span class="bd">${md.cc} cc</span><span class="bd">Carné ${md.lic}</span><span class="bd">${md.y}</span></div>
+ ${(()=>{if(!md.dgt||!ALL)return '';const L=ALL.filter(x=>x[0]===md.b&&md.dgt.includes(x[1])&&x[3]),c=L.reduce((a,x)=>a+x[3],0);return c?`<p style="margin:0"><b>${fmtN(c)}</b> matriculadas en España de ${PER}, según la DGT${L.length>1?' (suma de sus versiones)':''}.</p>`:''})()}
  ${withActions?`<div class="row" style="gap:8px"><button class="btn pri" data-a="garage" data-id="${md.id}">Añadir a mi garaje</button>${m?`<button class="btn" data-a="mine" data-id="${md.id}">Es mi moto (${esc(m.name)})</button>`:''}</div>`:''}
  <h3>Piezas y consumibles</h3><table class="spec">${rows.map(r=>`<tr><th>${r[0]}</th><td>${esc(r[1])}</td><td>${r[2]?`<button class="link" data-a="shop" data-id="${r[2]}">Productos</button>`:''}</td></tr>`).join('')}</table>
  <h3>Si la compras de segunda mano</h3><p class="mute" style="margin:0">Lo propio de este modelo:</p><ul>${md.used.map(x=>`<li>${x}</li>`).join('')}</ul>
@@ -437,8 +716,8 @@ function renderSearch(){
  if(openId){box.innerHTML='';fi.innerHTML=fichaHTML(modelById(openId),true);return}
  fi.innerHTML='';
  if(!q&&!br){box.innerHTML=`<div class="qbr">${POP.slice(0,12).map(b=>`<button class="chip" data-brand="${esc(b)}">${esc(b)}</button>`).join('')}</div><p class="mute" style="margin:6px 0 0">${ALL?`Más de ${fmtN(Math.floor(ALL.length/1000)*1000)} modelos y versiones de ${fmtN(BR.length)} marcas, incluidos los matriculados en España en el último año según la DGT. ${MODELS.length} tienen ya la ficha completa.`:'Cargando el listado de motos…'}</p>${TOP.length?`<details class="rank"><summary>Las 10 motos más matriculadas en España (${PER})</summary><ol>${TOP.map(x=>`<li><button class="link" data-q="${esc(x[0]+' '+x[1])}">${esc(x[0])} ${esc(x[1])}</button> <span class="mute">${fmtN(x[2])}</span></li>`).join('')}</ol><p class="mute" style="margin:0">Fuente: microdatos de matriculaciones de la DGT. Motocicletas de 2 ruedas; suma las versiones de cada modelo.</p></details>`:''}`;return}
- const D=MODELS.filter(x=>(!br||x.b===br)&&(!q||norm(x.b+x.n).includes(q)||norm(x.n).includes(q)));
- const dk=new Set(D.map(x=>norm(x.b+x.n)));
+ const D=MODELS.filter(x=>(!br||x.b===br)&&(!q||norm(x.b+x.n).includes(q)||norm(x.n).includes(q)||(x.dgt||[]).some(v=>v.split(/[()]/).some(p=>norm(p).startsWith(q)))));
+ const dk=new Set(D.flatMap(x=>[norm(x.b+x.n),...(x.dgt||[]).map(v=>norm(x.b+v))]));
  const G=(ALL||[]).filter(x=>(!br||x[0]===br)&&(!q||x[2].includes(q))&&!dk.has(norm(x[0]+x[1])));G.sort((a,b)=>b[3]-a[3]);
  const LIM=60,shown=G.slice(0,Math.max(0,LIM-D.length));
  let h=D.map(x=>`<button class="sr" data-open="${x.id}"><b>${esc(x.b)} ${esc(x.n)} <span class="tag">Ficha completa</span></b><span>${x.k} · ${x.cc} cc · ${esc(x.lic)}</span></button>`).join('');
@@ -459,29 +738,6 @@ document.getElementById('ficha').addEventListener('click',e=>{const b=e.target.c
 renderSearch();
 render();
 
-const PLANS=[
- {n:'Gratis',p:'0 €',u:'',hot:0,f:['Una moto','Vencimientos y mantenimiento','Lista de la ITV','Qué usar']},
- {n:'Premium',p:'24 €',u:'/año',hot:1,f:['Varias motos','Avisos al móvil y por correo','Historial con fotos de facturas para vender la moto','Descuentos en talleres asociados']},
- {n:'Talleres e ITV',p:'4 €',u:' por cita',hot:0,f:['Comisión por reserva','Clientes que llegan sabiendo qué necesitan']},
- {n:'Tiendas y seguros',p:'5–8 %',u:' por venta',hot:0,f:['Afiliación en recambios y equipamiento','Comisión por póliza de aseguradoras']},
- {n:'Flotas',p:'desde 99 €',u:'/mes',hot:0,f:['Reparto y alquiler de motos','Panel de toda la flota y alertas']}];
-document.getElementById('plans').innerHTML=PLANS.map(p=>`<div class="plan${p.hot?' hot':''}"><h3>${p.n}</h3><div class="pr">${p.p}<small>${p.u}</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
-const SL=[
- {id:'users',l:'Usuarios activos',min:1000,max:300000,step:1000,v:30000,f:v=>nf(v)},
- {id:'conv',l:'Pasan a Premium',min:1,max:15,step:.5,v:4,f:v=>v.toLocaleString('es-ES')+' %'},
- {id:'book',l:'Reservan cita al mes',min:0,max:10,step:.5,v:2,f:v=>v.toLocaleString('es-ES')+' %'},
- {id:'buy',l:'Compran por la app al mes',min:0,max:15,step:.5,v:4,f:v=>v.toLocaleString('es-ES')+' %'},
- {id:'fleet',l:'Flotas clientes',min:0,max:100,step:1,v:5,f:v=>v}];
-document.getElementById('sliders').innerHTML=SL.map(s=>`<label class="sl"><div><span>${s.l}</span><output id="o-${s.id}"></output></div><input type="range" id="r-${s.id}" min="${s.min}" max="${s.max}" step="${s.step}" value="${s.v}"></label>`).join('');
-function calc(){
- const g={};SL.forEach(s=>{g[s.id]=+document.getElementById('r-'+s.id).value;document.getElementById('o-'+s.id).textContent=s.f(g[s.id])});
- const parts=[['Premium',g.users*g.conv/100*2],['Citas',g.users*g.book/100*4],['Afiliación',g.users*g.buy/100*70*.065],['Flotas',g.fleet*99]];
- const tot=parts.reduce((s,p)=>s+p[1],0),mx=Math.max(...parts.map(p=>p[1]),1);
- document.getElementById('total').textContent=nf(tot)+' €';document.getElementById('yearly').textContent='Unos '+nf(tot*12)+' € al año';
- document.getElementById('bars').innerHTML=parts.map(p=>`<div class="br"><span>${p[0]}</span><i style="width:${(p[1]/mx*100).toFixed(1)}%"></i><span>${nf(p[1])} €</span></div>`).join('');
-}
-document.getElementById('sliders').addEventListener('input',calc);calc();
-document.getElementById('sliders').insertAdjacentHTML('beforeend','<p class="note">Supuestos: Premium 24 €/año, 4 € por cita, compra media de 70 € con un 6,5 % de comisión, flota a 99 €/mes.</p>');
 }
 
 /* Intro: splash en cada visita; presentación solo la primera vez */
@@ -498,6 +754,46 @@ document.getElementById('skip').addEventListener('click',close);
 el.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'&&seen===false)nx.click()});
 setTimeout(()=>{if(seen){close()}else{el.classList.add('step');nx.focus()}},quick?300:2100);
 el.querySelector('.splash').addEventListener('click',()=>{if(seen)close()});
+}
+
+/* Guía de uso: la primera vez tras la bienvenida, y desde «¿Cómo funciona?» */
+{
+const STEPS=[
+ ['.search','Busca cualquier moto','Escribe la marca o el modelo, o pulsa una marca. Al abrir una moto ves sus neumáticos, aceite, pastillas y qué revisar si la compras usada.'],
+ ['#app .moto','Tu moto','Aquí guardas tu moto: la matrícula, el nombre, los kilómetros y el tipo. Con la matrícula calculamos de qué año es y cuándo le toca la ITV.'],
+ ['#app .chips','Varias motos','Si tienes más de una, cambia entre ellas aquí o añade otra con «+ Añadir».'],
+ ['#app .tabs','Todo lo de tu moto, por pestañas','Vencimientos (ITV, seguro y revisión), mantenimiento por kilómetros, ayuda con averías, lista para pasar la ITV, qué comprar, talleres, historial de arreglos y el pasaporte para vender tu moto.'],
+ ['#app .card.dl','Te avisamos a tiempo','Pon la fecha de la ITV y del seguro: cuando falten 30 días o menos verás un aviso arriba al abrir la app.'],
+ ['#helpBtn','Siempre a mano','Si tienes dudas, vuelve a ver esta guía desde aquí.']];
+let i=0,box=null;
+const sel=k=>{const e=document.querySelector(STEPS[k][0]);return e&&e.offsetParent!==null?e:null};
+function place(){
+ if(!box)return;const e=sel(i);const hl=box.querySelector('.hl'),tip=box.querySelector('.tip');
+ if(!e){hl.style.cssText='left:50%;top:50%;width:0;height:0';tip.style.top='30%';return}
+ const r=e.getBoundingClientRect(),p=6;
+ hl.style.left=(r.left-p)+'px';hl.style.top=(r.top-p)+'px';hl.style.width=(r.width+2*p)+'px';hl.style.height=(r.height+2*p)+'px';
+ const th=tip.offsetHeight,vh=innerHeight;
+ tip.style.top=(r.bottom+p+12+th<vh?r.bottom+p+12:Math.max(12,r.top-p-12-th))+'px';
+}
+function show(){
+ while(i<STEPS.length&&!sel(i))i++;
+ if(i>=STEPS.length){end();return}
+ const [,t,d]=STEPS[i];
+ box.querySelector('.tip').innerHTML=`<h3 id="tourT">${t}</h3><p>${d}</p><div class="tacts"><span class="tn">${i+1} de ${STEPS.length}</span><span class="tb"><button class="btn sm" data-t="skip" type="button">Salir</button>${i>0?'<button class="btn sm" data-t="prev" type="button">Atrás</button>':''}<button class="btn sm pri" data-t="next" type="button">${i===STEPS.length-1?'Entendido':'Siguiente'}</button></span></div>`;
+ const e=sel(i);if(e)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ setTimeout(place,350);place();box.querySelector('[data-t=next]').focus();
+}
+function end(){try{localStorage.setItem('motoaldia:tour','1')}catch(e){}if(box){box.remove();box=null}removeEventListener('resize',place);removeEventListener('scroll',place,true)}
+function start(){
+ if(box)return;i=0;box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','tourT');
+ box.innerHTML='<div class="hl"></div><div class="tip"></div>';document.body.appendChild(box);
+ box.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t==='skip')end();else if(t==='prev'){i=Math.max(0,i-1);show()}else{i++;if(i>=STEPS.length)end();else show()}});
+ box.addEventListener('keydown',e=>{if(e.key==='Escape')end()});
+ addEventListener('resize',place);addEventListener('scroll',place,true);show();
+}
+document.getElementById('helpBtn').addEventListener('click',start);
+let seenT=false;try{seenT=localStorage.getItem('motoaldia:tour')==='1'}catch(e){}
+if(!seenT){const w=setInterval(()=>{if(!document.getElementById('intro')){clearInterval(w);setTimeout(start,400)}},300)}
 }
 </script>
 </body>
