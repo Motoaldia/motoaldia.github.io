@@ -68,6 +68,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:80;transition:transform .3s;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 .pcta{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcta p{margin:0;flex:1}
+.ws{display:grid;gap:10px}.wsc{display:grid;gap:10px;margin:0}.wsc .row a{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -414,9 +415,74 @@ const guessType=(b,n,tp)=>{const s=(b+' '+n).toUpperCase();
  return 'naked'};
 const modelById=id=>{if(!id)return null;if(id.startsWith('x:')){const [b,n]=id.slice(2).split('|');const r=(typeof ALL!=='undefined'&&ALL||[]).find(x=>x[0]===b&&x[1]===n);const tp=r?r[5]:'';return {id,b,n,generic:true,c:r?r[3]:0,cc:r?r[4]:0,tp,t:guessType(b,n,tp),guessed:true}}return MODELS.find(x=>x.id===id)||null};
 let cat='aceite';
-const SVC=[['Cambio de aceite y filtro',85],['Kit de transmisión',260],['Montaje de neumáticos',45],['Pastillas y líquido de frenos',95],['Revisión previa a la ITV',40],['Cita en estación ITV',38]];
-const SHOPS=[['Taller Motos Norte','A 2,1 km · cita mañana',1],['MotoCentro Express','A 4,8 km · cita hoy por la tarde',.9],['Garaje Dos Ruedas','A 6,3 km · cita en 3 días',.95]];
+const SVC=[['Cambio de aceite y filtro'],['Kit de transmisión'],['Montaje de neumáticos'],['Pastillas y líquido de frenos'],['Revisión general'],['Revisión previa a la ITV'],['Pasar la ITV (estación)']];
 let svc=0;
+/* Talleres y estaciones ITV reales cerca del usuario: datos de OpenStreetMap (Overpass) y búsqueda por código postal o ciudad (Nominatim). Solo se consulta cuando el usuario lo pide. */
+const WS={st:'idle',list:[],where:'',msg:'',q:'',pos:null};
+const isITV=()=>svc===6;
+function kmDist(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+async function wsFind(pos,where){
+ WS.st='busy';WS.msg='';WS.pos=pos;WS.where=where;render();
+ const q=(R)=>isITV()?`[out:json][timeout:20];nwr["amenity"="vehicle_inspection"](around:${R},${pos.lat},${pos.lon});out center tags 40;`
+  :`[out:json][timeout:20];(nwr["shop"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="motorcycle"](around:${R},${pos.lat},${pos.lon});nwr["craft"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="car_repair"]["service:vehicle:motorcycle"="yes"](around:${R},${pos.lat},${pos.lon}););out center tags 60;`;
+ try{
+  let L=[];
+  for(const R of [8000,20000,40000]){
+   const res=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q(R)),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+   if(!res.ok)throw new Error('http');const j=await res.json();
+   L=(j.elements||[]).map(e=>{const t=e.tags||{},c=e.center||e;return{n:t.name||t.brand||'',lat:c.lat,lon:c.lon,
+    dir:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ')+(t['addr:city']?', '+t['addr:city']:''),
+    tel:(t.phone||t['contact:phone']||'').split(';')[0].trim(),web:(t.website||t['contact:website']||'').split(';')[0].trim(),
+    hor:t.opening_hours||'',tipo:t.shop==='motorcycle'?'Tienda y taller de motos':t.amenity==='vehicle_inspection'?'Estación ITV':'Taller de motos'}}).filter(x=>x.n&&x.lat);
+   L.forEach(x=>x.d=kmDist(pos,x));L.sort((a,b)=>a.d-b.d);
+   const seen=new Set();L=L.filter(x=>{const k=x.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+   if(L.length>=3)break;
+  }
+  WS.list=L.slice(0,15);WS.st='ok';trk('taller-buscado',{servicio:SVC[svc][0],resultados:WS.list.length});
+ }catch(e){WS.st='err';WS.msg=location.hostname.endsWith('motoaldia.es')?'No hemos podido conectar con el buscador de talleres. Prueba otra vez en un momento.':'Desde aquí no se puede buscar: abre motoaldia.es para ver los talleres cercanos.'}
+ render();
+}
+function wsGeo(){
+ if(!navigator.geolocation){WS.st='err';WS.msg='Tu navegador no da la ubicación. Escribe tu código postal o tu ciudad.';render();return}
+ WS.st='busy';WS.msg='';render();
+ navigator.geolocation.getCurrentPosition(p=>wsFind({lat:p.coords.latitude,lon:p.coords.longitude},'tu ubicación'),
+  ()=>{WS.st='err';WS.msg='No nos has dado permiso para la ubicación. Escribe tu código postal o tu ciudad.';render()},{timeout:12000,maximumAge:600000});
+}
+async function wsPlace(q){
+ q=String(q||'').trim();if(!q){const e=document.getElementById('wsq');if(e)e.focus();return}
+ WS.q=q;WS.st='busy';WS.msg='';render();
+ try{const r=await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=es&accept-language=es&q='+encodeURIComponent(q));const j=await r.json();
+  if(!j.length){WS.st='err';WS.msg='No encontramos «'+q+'». Prueba con el código postal (por ejemplo 28001) o el nombre de tu ciudad.';render();return}
+  wsFind({lat:+j[0].lat,lon:+j[0].lon},j[0].display_name.split(',').slice(0,2).join(','));
+ }catch(e){WS.st='err';WS.msg=location.hostname.endsWith('motoaldia.es')?'No hemos podido buscar ese lugar. Prueba otra vez.':'Desde aquí no se puede buscar: abre motoaldia.es para ver los talleres cercanos.';render()}
+}
+function wsMsg(m){const md=modelById(m.model),moto=md?md.b+' '+md.n:(m.name||'moto');
+ return isITV()?`Hola, quería pedir cita para pasar la ITV de mi moto ${moto}${m.plate?' ('+m.plate+')':''}. ¿Qué días tenéis disponibles? Gracias.`
+  :`Hola, quería pedir cita para ${SVC[svc][0].toLowerCase()} de mi ${moto}${+m.km>0?' ('+nf(+m.km)+' km)':''}. ¿Qué día podría llevarla y cuánto costaría más o menos? Gracias.`}
+function wsHTML(m){
+ let h=`<section class="ws" aria-labelledby="ws-h"><h2 id="ws-h" style="margin:0">${isITV()?'Estaciones ITV cerca de ti':'Talleres de motos cerca de ti'}</h2>
+ <p class="mute" style="margin:0">Elige qué necesitas, busca los más cercanos y pide cita llamando o por WhatsApp con un mensaje ya escrito con los datos de tu moto.</p>
+ <label>Qué necesitas<select id="svc">${SVC.map((x,i)=>`<option value="${i}"${i===svc?' selected':''}>${x[0]}</option>`).join('')}</select></label>
+ <div class="row" style="gap:8px;align-items:end"><button class="btn pri" data-a="wsgeo" type="button">📍 Usar mi ubicación</button><span class="mute" style="align-self:center">o</span>
+ <label style="flex:1 1 180px">Código postal o ciudad<input id="wsq" value="${esc(WS.q)}" placeholder="Ej.: 28001 o Valencia" enterkeyhint="search"></label><button class="btn" data-a="wsq" type="button">Buscar</button></div>`;
+ if(WS.st==='busy')h+='<p class="mute" role="status">Buscando…</p>';
+ if(WS.st==='err')h+=`<div class="alert warn" role="status">${esc(WS.msg)}</div>`;
+ if(WS.st==='ok'){
+  if(!WS.list.length)h+=`<div class="alert warn" role="status">No hemos encontrado ${isITV()?'estaciones ITV':'talleres de motos'} registrados cerca de ${esc(WS.where)}. Prueba con otra ciudad cercana.</div>`;
+  else{h+=`<p class="mute" role="status" style="margin:0">${WS.list.length} ${isITV()?'estaciones':'talleres'} cerca de ${esc(WS.where)}, del más cercano al más lejano.</p>`;
+   const msg=wsMsg(m);
+   WS.list.forEach((x,i)=>{const tel=x.tel.replace(/[^\d+]/g,''),mob=/^(\+?34)?[67]\d{8}$/.test(tel),wa=mob?'34'+tel.replace(/^\+?34/,''):'';
+    h+=`<div class="card wsc"><div><h3 style="margin:0">${esc(x.n)}</h3><span class="mute">${esc(x.tipo)} · a ${x.d<1?Math.round(x.d*1000)+' m':x.d.toFixed(1).replace('.',',')+' km'}${x.dir?' · '+esc(x.dir):''}</span>${x.hor?`<br><span class="mute" style="font-size:13px">Horario: ${esc(x.hor)}</span>`:''}</div>
+    <div class="row" style="gap:8px">${tel?`<a class="btn sm pri" href="tel:${esc(tel)}" data-wc="llamar">📞 Llamar</a>`:''}${wa?`<a class="btn sm" href="https://wa.me/${wa}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" data-wc="whatsapp">💬 WhatsApp</a>`:''}
+    <a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener" data-wc="mapa">🗺️ Cómo llegar</a>${x.web?`<a class="btn sm" href="${esc(/^https?:/.test(x.web)?x.web:'https://'+x.web)}" target="_blank" rel="noopener" data-wc="web">Web</a>`:''}
+    ${!tel?`<a class="btn sm" href="https://www.google.com/search?q=${encodeURIComponent(x.n+' '+(x.dir||WS.where)+' teléfono')}" target="_blank" rel="noopener" data-wc="buscar-tel">Buscar teléfono</a>`:''}</div></div>`});
+   h+=`<details class="card"><summary><b>Mensaje para pedir cita</b> (cópialo si llamas o escribes)</summary><p style="margin:8px 0">${esc(msg)}</p><button class="btn sm" data-a="wscopy" type="button">Copiar mensaje</button> <span id="wsmsg" class="mute" role="status"></span></details>`;
+   if(isITV())h+='<p class="mute" style="margin:0">Muchas estaciones dan cita por su web o su teléfono. En algunas comunidades se pide en la web de la comunidad autónoma.</p>';
+  }
+  h+='<p class="mute" style="margin:0;font-size:13px">Talleres y estaciones de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>. No son talleres asociados ni recomendados por MotoAlDía: confirma precio y plazo con ellos. ¿Falta tu taller? Se puede añadir gratis en OpenStreetMap.</p>';
+ }
+ return h+'</section>';
+}
 
 /* Generador de QR mínimo (ISO/IEC 18004): modo byte con ECI UTF-8, corrección M (o L), versiones 1–20, máscara con penalización. Sin librerías ni red. */
 const QR_T={L:[[0,7,10,15,20,26,18,20,24,30,18,20,24,26,30,22,24,28,30,28,28],[0,1,1,1,1,1,2,2,2,2,4,4,4,4,4,6,6,6,6,7,8]],
@@ -920,11 +986,7 @@ function render(){
   h+=md&&md.guessed?`<div class="alert warn">Hemos deducido que es tipo «${TYPE_N[m.type]}». Si no es correcto, cámbialo arriba en «Tipo»: de eso dependen el mantenimiento y la lista de la ITV.</div>`:'';
   h+=md?fichaHTML(md,false):'<div class="empty"><h2>Aún no has elegido el modelo</h2><p>Busca tu moto en la barra de arriba, ábrela y pulsa «Es mi moto». Verás aquí sus neumáticos, aceite, pastillas y qué revisar.</p></div>';
  }
- if(S.tab==='t'){
-  h+=`<label style="margin-bottom:12px">Servicio<select id="svc">${SVC.map((s,i)=>`<option value="${i}"${i===svc?' selected':''}>${s[0]}</option>`).join('')}</select></label>`;
-  SHOPS.forEach((x,i)=>{h+=`<div class="card shop"><div><h3>${svc===5?'Estación ITV '+['Norte','Centro','Sur'][i]:x[0]}</h3><span class="mute">${x[1]}</span></div><div class="row" style="align-items:center;flex:none"><b class="price">${nf(SVC[svc][1]*x[2])} € precio cerrado</b><button class="btn sm pri" data-a="book">Reservar</button></div></div>`});
-  h+='<p class="mute">Talleres, estaciones y precios de ejemplo para la demostración.</p>';
- }
+ if(S.tab==='t')h+=wsHTML(m);
  if(S.tab==='h'){
   h+=`<div class="card moto"><div class="row"><label>Fecha<input type="date" id="lf" value="${today()}"></label><label>Tipo<select id="lt">${[...tasks(m).map(t=>t.n),'Revisión general','ITV','Otro'].map(t=>`<option>${t}</option>`).join('')}</select></label></div>
   <div class="row"><label>Kilómetros<input id="lk" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label><label>Coste (€)<input id="lc" type="number" min="0" step="0.01" inputmode="decimal"></label></div>
@@ -979,7 +1041,8 @@ function render(){
  app.innerHTML=h;
 }
 const app=document.getElementById('app');
-app.addEventListener('click',e=>{const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
+app.addEventListener('keydown',e=>{if(e.target.id==='wsq'&&e.key==='Enter'){e.preventDefault();wsPlace(e.target.value)}});
+app.addEventListener('click',e=>{const wc=e.target.closest('[data-wc]');if(wc){trk('taller-contacto',{via:wc.dataset.wc});return}const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
 function handle(b){
  const a=b.dataset.a,m=cur();
  if(a==='add'){newMoto();S.tab='v'}
@@ -1009,7 +1072,9 @@ function handle(b){
   const ko=()=>msg('No se pudo copiar. Abre «Ver el texto que contiene el QR» y cópialo a mano.');
   try{navigator.clipboard.writeText(passData(m).text).then(()=>msg('Resumen copiado.'),ko)}catch(e){ko()}
   return}
- else if(a==='book'){b.outerHTML='<span class="done">Reserva de prueba hecha</span>';return}
+ else if(a==='wsgeo'){wsGeo();return}
+ else if(a==='wsq'){wsPlace((document.getElementById('wsq')||{}).value);return}
+ else if(a==='wscopy'){const t=wsMsg(m),o=document.getElementById('wsmsg');try{navigator.clipboard.writeText(t).then(()=>{if(o)o.textContent='Copiado.';trk('taller-contacto',{via:'copiar'})},()=>{if(o)o.textContent='Selecciónalo y cópialo a mano.'})}catch(e){if(o)o.textContent='Selecciónalo y cópialo a mano.'}return}
  else if(a==='del'){if(b.dataset.sure){S.motos=S.motos.filter(x=>x.id!==m.id);S.sel=null}else{b.dataset.sure=1;b.textContent='Pulsa otra vez para eliminar «'+(m.name||'Moto')+'»';return}}
  else if(a==='log'){
   const f=document.getElementById('lf').value;if(!f){document.getElementById('lf').focus();return}
@@ -1022,7 +1087,7 @@ function handle(b){
 }
 app.addEventListener('change',e=>{
  const t=e.target,m=cur();if(!m)return;
- if(t.id==='svc'){svc=+t.value;render();return}
+ if(t.id==='svc'){const was=isITV();svc=+t.value;if(was!==isITV()&&WS.pos&&WS.st==='ok'){wsFind(WS.pos,WS.where);return}render();return}
  if(t.dataset.f==='plate'&&plateDate(t.value))trk('matricula-puesta');
  if(t.dataset.f){m[t.dataset.f]=t.dataset.f==='plate'?t.value.toUpperCase():t.value;save();render()}
  else if(t.dataset.d){if(t.value)trk('fecha-puesta',{tipo:t.dataset.d});m.dates[t.dataset.d]=t.value;save();render()}
