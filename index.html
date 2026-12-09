@@ -40,7 +40,7 @@ button,input,select{font:inherit;font-size:16px;color:var(--ink)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .mute{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (prefers-reduced-motion:reduce){#intro .arc,#intro .chk{stroke-dashoffset:0!important}#intro .name,#intro .tag{opacity:1!important}}
+@media (prefers-reduced-motion:reduce){#intro .arc,#intro .chk{stroke-dashoffset:0!important;animation:none!important}#intro .arc{stroke:#F2C200!important}#intro .gauge{display:none}#intro .logo{animation:none!important}#intro .name,#intro .tag{opacity:1!important}}
 
 .mebtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:2px 12px 2px 3px;font:inherit;font-weight:600;cursor:pointer;margin-left:8px;color:inherit;max-width:44vw}
 .mebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mebtn svg{border-radius:50%}
@@ -245,11 +245,20 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 #intro.out{opacity:0;pointer-events:none}
 #intro .splash{display:grid;justify-items:center;gap:14px;text-align:center}
 #intro .logo{width:min(46vw,200px);height:auto}
-#intro .arc{stroke-dasharray:1180 2000;stroke-dashoffset:1180;animation:fill 1.1s .15s cubic-bezier(.3,.7,.2,1) forwards}
-#intro .chk{stroke-dasharray:420;stroke-dashoffset:420;animation:fill 0.45s 1.05s ease-out forwards}
-#intro .name{font:700 clamp(40px,10vw,56px)/1 "Barlow Condensed","Arial Narrow",sans-serif;opacity:0;animation:up .5s 1.2s forwards}
+#intro .arc{stroke-dasharray:100 200;stroke-dashoffset:100;animation:rev 1.6s .15s linear forwards,toyel .35s 1.75s ease-out forwards}
+#intro .needle{transform-box:view-box;transform-origin:512px 560px;transform:rotate(-135deg);animation:revn 1.6s .15s linear forwards}
+#intro .gauge{transform-box:view-box;transform-origin:512px 560px;animation:gout .35s 1.75s ease-in forwards}
+#intro .logo{animation:shake .08s .2s linear 17}
+@keyframes rev{0%{stroke-dashoffset:100}22%{stroke-dashoffset:55;animation-timing-function:ease-in}31%{stroke-dashoffset:68}53%{stroke-dashoffset:25;animation-timing-function:ease-in}62%{stroke-dashoffset:38}84%{stroke-dashoffset:0}90%{stroke-dashoffset:3}95%{stroke-dashoffset:0}100%{stroke-dashoffset:0}}
+@keyframes revn{0%{transform:rotate(-135deg)}22%{transform:rotate(-13.5deg)}31%{transform:rotate(-48.6deg)}53%{transform:rotate(67.5deg)}62%{transform:rotate(32.4deg)}84%{transform:rotate(135deg)}90%{transform:rotate(126.9deg)}95%,100%{transform:rotate(135deg)}}
+@keyframes toyel{to{stroke:#F2C200}}
+@keyframes gout{to{transform:scale(.2);opacity:0}}
+@keyframes shake{0%,100%{transform:translate(0,0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-2px,1px)}75%{transform:translate(1px,1px)}}
+#intro .chk{stroke-dasharray:420;stroke-dashoffset:420;animation:fill .4s 1.95s cubic-bezier(.3,1.4,.5,1) forwards}
+
+#intro .name{font:700 clamp(40px,10vw,56px)/1 "Barlow Condensed","Arial Narrow",sans-serif;opacity:0;animation:up .5s 2.15s forwards}
 #intro .name span{background:var(--sign);color:#1B2023;padding:0 8px;border-radius:4px;margin-left:2px}
-#intro .tag{color:#C9CFCB;opacity:0;animation:up .5s 1.4s forwards;margin:0;background:none;padding:0;border-radius:0;font-size:inherit;font-weight:400;white-space:normal}
+#intro .tag{color:#C9CFCB;opacity:0;animation:up .5s 2.35s forwards;margin:0;background:none;padding:0;border-radius:0;font-size:inherit;font-weight:400;white-space:normal}
 @keyframes fill{to{stroke-dashoffset:0}}
 @keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 #intro .onb{display:none;width:min(100%,440px);gap:18px}
@@ -265,13 +274,13 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 </style>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a MotoAlDía">
  <div class="splash">
-  <svg class="logo" viewBox="160 200 704 680" aria-hidden="true"><path d="M 300 772 A 300 300 0 1 1 724 772" fill="none" stroke="#2E363B" stroke-width="88" stroke-linecap="round"></path><path class="arc" d="M 300 772 A 300 300 0 1 1 724 772" fill="none" stroke="#F2C200" stroke-width="88" stroke-linecap="round"></path><polyline class="chk" points="398,566 486,654 664,458" fill="none" stroke="#F2C200" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"></polyline><rect x="402" y="780" width="220" height="64" rx="12" fill="#fff" stroke="#14181A" stroke-width="8"></rect><rect x="402" y="780" width="40" height="64" rx="8" fill="#1F4FA8"></rect><rect x="470" y="806" width="128" height="12" rx="6" fill="#14181A"></rect></svg>
+  <svg class="logo" viewBox="160 200 704 680" aria-hidden="true"><path d="M 300 772 A 300 300 0 1 1 724 772" fill="none" stroke="#2E363B" stroke-width="88" stroke-linecap="round"></path><path class="arc" pathLength="100" d="M 300 772 A 300 300 0 1 1 724 772" fill="none" stroke="#E8392F" stroke-width="88" stroke-linecap="round"></path><g class="gauge"><g class="ticks" stroke="#C9CFCB" stroke-width="10" stroke-linecap="round"><line x1="367" y1="705" x2="385" y2="687"/><line x1="317" y1="623" x2="329" y2="619"/><line x1="310" y1="528" x2="334" y2="532"/><line x1="346" y1="440" x2="357" y2="447"/><line x1="419" y1="377" x2="430" y2="400"/><line x1="512" y1="355" x2="512" y2="368"/><line x1="605" y1="377" x2="594" y2="400"/><line x1="678" y1="440" x2="667" y2="447"/><line x1="714" y1="528" x2="690" y2="532"/><line x1="707" y1="623" x2="695" y2="619"/><line x1="657" y1="705" x2="639" y2="687"/></g><line class="needle" x1="512" y1="590" x2="512" y2="330" stroke="#E8392F" stroke-width="22" stroke-linecap="round"></line><circle class="hub" cx="512" cy="560" r="34" fill="#E8392F" stroke="#1B2023" stroke-width="10"></circle></g><polyline class="chk" points="398,566 486,654 664,458" fill="none" stroke="#F2C200" stroke-width="80" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
   <div class="name">Moto<span>AlDía</span></div>
   <p class="tag">Tu moto, siempre en regla y a punto</p>
  </div>
  <div class="onb">
   <div class="slides" id="slides">
-   <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><rect x="10" y="38" width="100" height="44" rx="8" fill="#fff" stroke="#F2C200" stroke-width="5"></rect><rect x="10" y="38" width="18" height="44" rx="6" fill="#1F4FA8"></rect><path d="M44 60h50" stroke="#1B2023" stroke-width="8" stroke-linecap="round"></path></svg><h2>Tu moto, al día</h2><p>Guarda la ITV, el seguro y las revisiones. Te avisamos antes de que caduquen.</p></div>
+   <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M33 92A38 38 0 1 1 87 92" fill="none" stroke="#2E363B" stroke-width="11" stroke-linecap="round"/><path d="M33 92A38 38 0 1 1 87 92" fill="none" stroke="#F2C200" stroke-width="11" stroke-linecap="round"/><path d="M45 64l11 11l22-24" fill="none" stroke="#F2C200" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Tu moto, al día</h2><p>Guarda la ITV, el seguro y las revisiones. Te avisamos antes de que caduquen.</p></div>
    <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="52" cy="52" r="30" fill="none" stroke="#F2C200" stroke-width="9"></circle><path d="M74 74l26 26" stroke="#F2C200" stroke-width="11" stroke-linecap="round"></path></svg><h2>Busca cualquier moto</h2><p>Miles de modelos con los datos de la DGT. Mira qué neumáticos, aceite y pastillas lleva y qué revisar si la compras usada.</p></div>
    <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16a44 44 0 1 0 0.1 0" fill="none" stroke="#2E363B" stroke-width="10"></path><path d="M60 16a44 44 0 0 1 38 66" fill="none" stroke="#F2C200" stroke-width="10" stroke-linecap="round"></path><path d="M60 60l18-16" stroke="#F7F8F6" stroke-width="7" stroke-linecap="round"></path></svg><h2>Mantenimiento sin olvidos</h2><p>Aceite, cadena, frenos y neumáticos según tus kilómetros, y el historial de cada arreglo.</p></div>
   </div>
@@ -1690,7 +1699,7 @@ sl.addEventListener('scroll',sync,{passive:true});
 nx.addEventListener('click',()=>{const i=idx();if(i>=2)close();else sl.scrollTo({left:(i+1)*sl.clientWidth,behavior:'smooth'})});
 document.getElementById('skip').addEventListener('click',close);
 el.addEventListener('keydown',e=>{if(e.key==='Escape')close();if(e.key==='ArrowRight'&&seen===false)nx.click()});
-setTimeout(()=>{if(seen){close()}else{el.classList.add('step');nx.focus()}},quick?300:2100);
+setTimeout(()=>{if(seen){close()}else{el.classList.add('step');nx.focus()}},quick?300:3000);
 el.querySelector('.splash').addEventListener('click',()=>{if(seen)close()});
 }
 
