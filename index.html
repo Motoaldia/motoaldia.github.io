@@ -15,6 +15,7 @@
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, incluye una guía de uso paso a paso y estima el año de la moto y su próxima ITV a partir de la matrícula. Parecida a una agenda de mantenimiento o a un libro de taller digital. Incluye una barra de salud por pieza (verde, amarillo o rojo), la sección «Hazlo tú mismo» con guías básicas y vídeos de YouTube de cada modelo, un perfil de piloto con avatar personalizable, medallas que se desbloquean al hacer mantenimientos, invitaciones a amigos y copia de seguridad de los datos.">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="dfd2fe87-68e6-46e8-a160-28e0de2b4a8f" data-domains="motoaldia.es,www.motoaldia.es"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -307,6 +308,7 @@ const DL=[['itv','ITV'],['seg','Seguro'],['rev','Revisión']];
 const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['y','Hazlo tú mismo'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial'],['q','Pasaporte']];
 let S={sel:null,tab:'v',motos:[]};
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.motos))S=Object.assign(S,p)}}catch(e){}
+var trk=(n,d)=>{try{if(window.umami&&umami.track)d?umami.track(n,d):umami.track(n)}catch(e){}};
 function save(){S.savedAt=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});try{medalCheck()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -328,7 +330,7 @@ function demo(){const ad=(n)=>{const d=pd(today());d.setDate(d.getDate()+n);retu
   {i:'d7',f:ad(-420),t:'Filtro de aire y bujías',tk:'aire',k:'15000',c:'70',n:''},
   {i:'d8',f:ad(-60),t:'Batería',tk:'bateria',k:'22600',c:'',n:'Revisada, carga correcta'}]})}
 if(!S.motos.length){S.motos=[demo()];S.sel='demo'}
-function newMoto(){const m=fix({id:'m'+Date.now(),name:'Mi moto',plate:'',km:''});S.motos.push(m);S.sel=m.id;save()}
+function newMoto(){const m=fix({id:'m'+Date.now(),name:'Mi moto',plate:'',km:''});S.motos.push(m);S.sel=m.id;trk('moto-anadida',{total:S.motos.filter(x=>x.id!=='demo').length});save()}
 const cur=()=>S.motos.find(m=>m.id===S.sel)||S.motos[0];
 function st(d){
  if(d===null)return{t:'Sin fecha',c:'',n:'—'};
@@ -725,7 +727,7 @@ let medKnown=null;
 function medalCheck(){const now=medals().filter(x=>x.ok).map(x=>x.id);
  if(medKnown===null){medKnown=new Set(S.medSeen||now);}
  const fresh=now.filter(id=>!medKnown.has(id));fresh.forEach(id=>medKnown.add(id));S.medSeen=[...medKnown];
- if(fresh.length){const m=MEDALS.find(x=>x[0]===fresh[0]);toast(`${m[1]} ¡Medalla nueva! «${m[2]}»`)}}
+ fresh.forEach(id=>trk('medalla',{id}));if(fresh.length){const m=MEDALS.find(x=>x[0]===fresh[0]);toast(`${m[1]} ¡Medalla nueva! «${m[2]}»`)}}
 function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
 
 /* Iconos de piezas (dibujo propio, trazo) */
@@ -811,7 +813,7 @@ function diyHTML(m){
 
 /* Panel de perfil */
 let profOpen=false,profTab='av';
-function openProf(){profOpen=true;renderProf()}
+function openProf(){profOpen=true;trk('perfil-abierto');renderProf()}
 function closeProf(){profOpen=false;const e=document.getElementById('prof');if(e)e.remove();renderMe()}
 function renderMe(){const b=document.getElementById('meBtn');if(!b)return;const p=prof();b.innerHTML=avatarSVG(p.av||AV0,34)+`<span>${esc(p.name||'Tu perfil')}</span>`}
 function renderProf(){
@@ -840,23 +842,23 @@ function renderProf(){
 }
 function profClick(ev){
  const t=ev.target;if(t.id==='prof'){closeProf();return}
- const o=t.closest('[data-av]');if(o){if(o.getAttribute('aria-disabled')){toast('🔒 Se desbloquea con '+LOCK[o.dataset.av+':'+o.dataset.v].t);return}const p=prof();p.av=Object.assign({},AV0,p.av||{},{[o.dataset.av]:o.dataset.v});save();medalCheck();renderProf();return}
+ const o=t.closest('[data-av]');if(o){if(!openProf.edited){openProf.edited=1;trk('avatar-editado')}if(o.getAttribute('aria-disabled')){toast('🔒 Se desbloquea con '+LOCK[o.dataset.av+':'+o.dataset.v].t);return}const p=prof();p.av=Object.assign({},AV0,p.av||{},{[o.dataset.av]:o.dataset.v});save();medalCheck();renderProf();return}
  const b=t.closest('[data-p]');if(!b)return;const k=b.dataset.p,p=prof(),link='https://motoaldia.es/?ref='+p.code;
  const msg=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
  if(k==='close')closeProf();
  else if(k==='tab'){profTab=b.dataset.id;renderProf()}
  else if(k==='share'){const d={title:'MotoAlDía',text:'Te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis:',url:link};
-  const ok=()=>{p.shared=true;save();medalCheck();renderProf()};
+  const ok=()=>{p.shared=true;trk('invitacion',{via:'compartir'});save();medalCheck();renderProf()};
   if(navigator.share)navigator.share(d).then(ok,()=>{});else{try{navigator.clipboard.writeText(d.text+' '+link).then(()=>{ok();msg('invmsg','Enlace copiado: pégalo donde quieras.')},()=>msg('invmsg','Cópialo a mano: '+link))}catch(e){msg('invmsg','Cópialo a mano.')}}}
- else if(k==='wa'){p.shared=true;save();setTimeout(()=>{medalCheck();renderProf()},300)}
- else if(k==='copyl'){try{navigator.clipboard.writeText(link).then(()=>{p.shared=true;save();medalCheck();msg('invmsg','Enlace copiado.')},()=>msg('invmsg','Cópialo a mano.'))}catch(e){msg('invmsg','Cópialo a mano.')}}
- else if(k==='exp'){try{const bl=new Blob([JSON.stringify({app:'motoaldia',v:1,fecha:today(),datos:S},null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download='motoaldia-copia-'+today()+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('bkmsg','Copia descargada. Guárdala en tu móvil o en la nube.')}catch(e){msg('bkmsg','Tu navegador no deja descargar desde aquí: ábrelo en motoaldia.es.')}}
+ else if(k==='wa'){p.shared=true;trk('invitacion',{via:'whatsapp'});save();setTimeout(()=>{medalCheck();renderProf()},300)}
+ else if(k==='copyl'){try{navigator.clipboard.writeText(link).then(()=>{p.shared=true;trk('invitacion',{via:'copiar'});save();medalCheck();msg('invmsg','Enlace copiado.')},()=>msg('invmsg','Cópialo a mano.'))}catch(e){msg('invmsg','Cópialo a mano.')}}
+ else if(k==='exp'){try{const bl=new Blob([JSON.stringify({app:'motoaldia',v:1,fecha:today(),datos:S},null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download='motoaldia-copia-'+today()+'.json';trk('copia-descargada');document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('bkmsg','Copia descargada. Guárdala en tu móvil o en la nube.')}catch(e){msg('bkmsg','Tu navegador no deja descargar desde aquí: ábrelo en motoaldia.es.')}}
 }
 function profInput(ev){const t=ev.target,p=prof();
  if(t.id==='pname'){p.name=t.value.trim();save();renderMe()}
  if(t.id==='pnum'){p.av=Object.assign({},AV0,p.av||{},{num:t.value.replace(/\D/g,'').slice(0,2)});save();const pv=document.querySelector('#prof .pav');if(pv)pv.innerHTML=avatarSVG(p.av,88)}}
 function profChange(ev){const t=ev.target;
- if(t.id==='pname'){if(!prof().av)prof().av=Object.assign({},AV0);save();medalCheck();renderMe()}
+ if(t.id==='pname'){if(t.value.trim()&&!prof().created){prof().created=today();trk('perfil-creado')}if(!prof().av)prof().av=Object.assign({},AV0);save();medalCheck();renderMe()}
  if(t.id==='pimp'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.datos;if(!d||!Array.isArray(d.motos))throw 0;
    S=Object.assign({sel:null,tab:'v',motos:[]},d);S.motos=S.motos.map(fix);if(!S.motos.length){S.motos=[demo()];S.sel='demo'}medKnown=null;save();render();renderMe();renderProf();const e=document.getElementById('bkmsg');if(e)e.textContent='Copia restaurada: '+S.motos.length+(S.motos.length===1?' moto.':' motos.')}
   catch(e){const x=document.getElementById('bkmsg');if(x)x.textContent='Ese archivo no es una copia de MotoAlDía.'}};r.readAsText(t.files[0])}}
@@ -971,12 +973,12 @@ function render(){
  app.innerHTML=h;
 }
 const app=document.getElementById('app');
-app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)handle(b)});
+app.addEventListener('click',e=>{const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
 function handle(b){
  const a=b.dataset.a,m=cur();
  if(a==='add'){newMoto();S.tab='v'}
  else if(a==='sel')S.sel=b.dataset.id;
- else if(a==='tab')S.tab=b.dataset.id;
+ else if(a==='tab'){S.tab=b.dataset.id;trk('pestana',{tab:b.dataset.id})}
  else if(a==='reset')m.checks={};
  else if(a==='prof'){openProf();return}
  else if(a==='profno'){S.profNo=1}
@@ -984,17 +986,17 @@ function handle(b){
  else if(a==='diyo'){diyOpen=diyOpen===b.dataset.id?null:b.dataset.id;render();return}
  else if(a==='diygo'){S.tab='y';diyOpen=b.dataset.id;save();render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='diydone'){const g=DIY.find(x=>x.id===b.dataset.id),t=g.tk&&TASKS.find(x=>x.id===g.tk);
-  m.log.push({i:'l'+Date.now(),f:today(),t:t?t.n:'Otro',tk:t?t.id:'',k:m.km,c:'',n:'Hazlo tú mismo: '+g.n,diy:1});
+  m.log.push({i:'l'+Date.now(),f:today(),t:t?t.n:'Otro',tk:t?t.id:'',k:m.km,c:'',n:'Hazlo tú mismo: '+g.n,diy:1});trk('diy-hecho',{guia:g.id});
   toast(m.id==='demo'?'Apuntado en la moto de ejemplo. Añade la tuya para ganar medallas.':'✓ Apuntado en el historial');}
  else if(a==='useitv'){m.dates.itv=b.dataset.id;S.tab='v'}
  else if(a==='rm')m.log=m.log.filter(x=>x.i!==b.dataset.id);
- else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''})}
+ else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);trk('arreglo-apuntado',{tarea:t.id,via:'hecho-hoy'});m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''})}
  else if(a==='shop'){S.tab='p';cat=b.dataset.id;render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='cat'){cat=b.dataset.id;render();return}
  else if(a==='diag'){dsym=b.dataset.id;render();const r=document.getElementById('dg-r');if(r)r.focus();return}
  else if(a==='mine'&&m.id==='demo'){b.dataset.a='garage';handle(b);return}
- else if(a==='mine'){const md=modelById(b.dataset.id);m.model=md.id;if(md.t)m.type=md.t;if(!m.name||m.name==='Mi moto'||m.id==='demo')m.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();return}
- else if(a==='garage'){const md=modelById(b.dataset.id);newMoto();const n=cur();n.model=md.id;if(md.t)n.type=md.t;n.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
+ else if(a==='mine'){const md=modelById(b.dataset.id);trk('modelo-elegido',{modelo:(md.b+' '+md.n).slice(0,40)});m.model=md.id;if(md.t)m.type=md.t;if(!m.name||m.name==='Mi moto'||m.id==='demo')m.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();return}
+ else if(a==='garage'){const md=modelById(b.dataset.id);trk('modelo-elegido',{modelo:(md.b+' '+md.n).slice(0,40)});newMoto();const n=cur();n.model=md.id;if(md.t)n.type=md.t;n.name=md.b+' '+md.n;S.tab='f';openId=null;save();render();renderSearch();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='print'||a==='copy'){
   const msg=t=>{const e=document.getElementById('pmsg');if(e)e.textContent=t};
   if(a==='print'){try{window.print()}catch(e){msg('Tu navegador no deja imprimir desde aquí. Ábrelo en motoaldia.es.')}return}
@@ -1007,6 +1009,7 @@ function handle(b){
   const f=document.getElementById('lf').value;if(!f){document.getElementById('lf').focus();return}
   const t=document.getElementById('lt').value,k=document.getElementById('lk').value;
   m.log.push({i:'l'+Date.now(),f,t,tk:TASKS.find(x=>x.n===t)?.id||'',k,c:document.getElementById('lc').value,n:document.getElementById('ln').value.trim()});
+  trk('arreglo-apuntado',{tarea:TASKS.find(x=>x.n===t)?.id||'otro',via:'historial'});
   if(k&&+k>(+m.km||0))m.km=k;
  }
  save();render();
@@ -1014,8 +1017,9 @@ function handle(b){
 app.addEventListener('change',e=>{
  const t=e.target,m=cur();if(!m)return;
  if(t.id==='svc'){svc=+t.value;render();return}
+ if(t.dataset.f==='plate'&&plateDate(t.value))trk('matricula-puesta');
  if(t.dataset.f){m[t.dataset.f]=t.dataset.f==='plate'?t.value.toUpperCase():t.value;save();render()}
- else if(t.dataset.d){m.dates[t.dataset.d]=t.value;save();render()}
+ else if(t.dataset.d){if(t.value)trk('fecha-puesta',{tipo:t.dataset.d});m.dates[t.dataset.d]=t.value;save();render()}
  else if(t.dataset.c){m.checks[t.dataset.c]=t.checked;save();render()}
 });
 function fichaHTML(md,withActions){
@@ -1063,13 +1067,13 @@ const fmtN=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:'always'});
 fetch('models.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{BR=d.b;TOP=d.top||[];PER=d.periodo||PER;TOTAL=d.total||0;ALL=d.m.map(([i,n,c,cc,t])=>[d.b[i],n,norm(d.b[i]+n),c||0,cc||0,t!=null?d.t[t]:'']);fillBrands();renderSearch();render()}).catch(()=>{document.getElementById('sres').innerHTML='<p class="mute">No se pudo cargar el listado completo. Están disponibles los modelos con ficha completa.</p>';ALL=[]});
 qEl.addEventListener('input',()=>{openId=null;renderSearch()});
 qbEl.addEventListener('change',()=>{openId=null;renderSearch()});
-document.getElementById('sres').addEventListener('click',e=>{const qq=e.target.closest('[data-q]');if(qq){qEl.value=qq.dataset.q;qbEl.value='';openId=null;renderSearch();return}const c=e.target.closest('[data-brand]');if(c){qbEl.value=c.dataset.brand;openId=null;renderSearch();return}const b=e.target.closest('[data-open]');if(!b)return;openId=b.dataset.open;renderSearch();document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'})});
+document.getElementById('sres').addEventListener('click',e=>{const bo=e.target.closest('[data-open]');if(bo)trk('ficha-abierta',{modelo:String(bo.dataset.open).replace(/^x:/,'').replace('|',' ').slice(0,40)});const qq=e.target.closest('[data-q]');if(qq){qEl.value=qq.dataset.q;qbEl.value='';openId=null;renderSearch();return}const c=e.target.closest('[data-brand]');if(c){qbEl.value=c.dataset.brand;openId=null;renderSearch();return}const b=e.target.closest('[data-open]');if(!b)return;openId=b.dataset.open;renderSearch();document.getElementById('ficha').scrollIntoView({behavior:'smooth',block:'start'})});
 document.getElementById('ficha').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;
  if(b.dataset.a==='close'){openId=null;renderSearch();return}
  handle(b)});
 renderSearch();
 render();
-{const r=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),p=prof();if(r&&r!==p.code&&!p.ref){p.ref=r;save()}}
+{const r=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),p=prof();if(r&&r!==p.code&&!p.ref){p.ref=r;save();setTimeout(()=>trk('llegada-invitado'),1500)}}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 renderMe();document.getElementById('meBtn').addEventListener('click',openProf);
 
@@ -1120,7 +1124,7 @@ function show(){
  const e=sel(i);if(e)e.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
  setTimeout(place,350);place();box.querySelector('[data-t=next]').focus();
 }
-function end(){try{localStorage.setItem('motoaldia:tour','1')}catch(e){}if(box){box.remove();box=null}removeEventListener('resize',place);removeEventListener('scroll',place,true)}
+function end(){try{localStorage.setItem('motoaldia:tour','1')}catch(e){}trk(i>=STEPS.length?'guia-completada':'guia-saltada',{paso:i+1});if(box){box.remove();box=null}removeEventListener('resize',place);removeEventListener('scroll',place,true)}
 function start(){
  if(box)return;i=0;box=document.createElement('div');box.id='tour';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-labelledby','tourT');
  box.innerHTML='<div class="hl"></div><div class="tip"></div>';document.body.appendChild(box);
