@@ -14,6 +14,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MotoAlDía">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, incluye una guía de uso paso a paso y estima el año de la moto y su próxima ITV a partir de la matrícula. Parecida a una agenda de mantenimiento o a un libro de taller digital. Incluye una barra de salud por pieza (verde, amarillo o rojo), la sección «Hazlo tú mismo» con guías básicas y vídeos de YouTube de cada modelo, un perfil de piloto con avatar personalizable, medallas que se desbloquean al hacer mantenimientos, invitaciones a amigos y copia de seguridad de los datos.">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="dfd2fe87-68e6-46e8-a160-28e0de2b4a8f" data-domains="motoaldia.es,www.motoaldia.es"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -430,7 +435,7 @@ async function ovp(q){
  throw new Error('overpass');
 }
 async function wsFind(pos,where){
- WS.st='busy';WS.msg='';WS.pos=pos;WS.where=where;render();
+ WS.down=false;WS.st='busy';WS.msg='';WS.pos=pos;WS.where=where;render();
  const q=(R)=>isITV()?`[out:json][timeout:15];nwr["amenity"="vehicle_inspection"](around:${R},${pos.lat},${pos.lon});out center tags 40;`
   :`[out:json][timeout:15];(nwr["shop"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="motorcycle"](around:${R},${pos.lat},${pos.lon});nwr["craft"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="car_repair"]["service:vehicle:motorcycle"="yes"](around:${R},${pos.lat},${pos.lon}););out center tags 60;`;
  try{
@@ -446,7 +451,7 @@ async function wsFind(pos,where){
    if(L.length>=3)break;
   }
   WS.list=L.slice(0,15);WS.st='ok';trk('taller-buscado',{servicio:SVC[svc][0],resultados:WS.list.length});
- }catch(e){WS.st='err';WS.msg=location.hostname.endsWith('motoaldia.es')?'No hemos podido conectar con el buscador de talleres. Prueba otra vez en un momento.':'Desde aquí no se puede buscar: abre motoaldia.es para ver los talleres cercanos.'}
+ }catch(e){WS.list=[];WS.st='ok';WS.down=true;trk('taller-buscado',{servicio:SVC[svc][0],resultados:0,fuente:'mapas'})}
  render();
 }
 function wsGeo(){
@@ -475,7 +480,10 @@ function wsHTML(m){
  if(WS.st==='busy')h+='<p class="mute" role="status">Buscando…</p>';
  if(WS.st==='err')h+=`<div class="alert warn" role="status">${esc(WS.msg)}</div>`;
  if(WS.st==='ok'){
-  if(!WS.list.length)h+=`<div class="alert warn" role="status">No hemos encontrado ${isITV()?'estaciones ITV':'talleres de motos'} registrados cerca de ${esc(WS.where)}. Prueba con otra ciudad cercana.</div>`;
+  const gq=encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.pos?'':' '+WS.where)),gm=WS.pos?`https://www.google.com/maps/search/${gq}/@${WS.pos.lat},${WS.pos.lon},13z`:`https://www.google.com/maps/search/${gq}`;
+  const gbtn=`<a class="btn ${WS.list.length?'sm':'pri'}" href="${gm}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Ver ${isITV()?'estaciones ITV':'talleres de motos'} cerca en Google Maps</a>`;
+  if(!WS.list.length)h+=`<div class="card wsc"><p style="margin:0">${WS.down?'Ahora mismo nuestro buscador de talleres no responde.':'No tenemos '+(isITV()?'estaciones ITV':'talleres de motos')+' registrados cerca de '+esc(WS.where)+'.'} Ábrelos en Google Maps, ya centrados en ${esc(WS.where)}: desde allí puedes llamar, ver opiniones y horarios, y pedir cita con el mensaje de abajo.</p><div class="row">${gbtn}</div></div>
+   <details class="card" open><summary><b>Mensaje para pedir cita</b> (cópialo si llamas o escribes)</summary><p style="margin:8px 0">${esc(wsMsg(m))}</p><button class="btn sm" data-a="wscopy" type="button">Copiar mensaje</button> <span id="wsmsg" class="mute" role="status"></span></details>`;
   else{h+=`<p class="mute" role="status" style="margin:0">${WS.list.length} ${isITV()?'estaciones':'talleres'} cerca de ${esc(WS.where)}, del más cercano al más lejano.</p>`;
    const msg=wsMsg(m);
    WS.list.forEach((x,i)=>{const tel=x.tel.replace(/[^\d+]/g,''),mob=/^(\+?34)?[67]\d{8}$/.test(tel),wa=mob?'34'+tel.replace(/^\+?34/,''):'';
@@ -484,6 +492,7 @@ function wsHTML(m){
     <a class="btn sm" href="https://www.google.com/maps/dir/?api=1&destination=${x.lat},${x.lon}" target="_blank" rel="noopener" data-wc="mapa">🗺️ Cómo llegar</a>${x.web?`<a class="btn sm" href="${esc(/^https?:/.test(x.web)?x.web:'https://'+x.web)}" target="_blank" rel="noopener" data-wc="web">Web</a>`:''}
     ${!tel?`<a class="btn sm" href="https://www.google.com/search?q=${encodeURIComponent(x.n+' '+(x.dir||WS.where)+' teléfono')}" target="_blank" rel="noopener" data-wc="buscar-tel">Buscar teléfono</a>`:''}</div></div>`});
    h+=`<details class="card"><summary><b>Mensaje para pedir cita</b> (cópialo si llamas o escribes)</summary><p style="margin:8px 0">${esc(msg)}</p><button class="btn sm" data-a="wscopy" type="button">Copiar mensaje</button> <span id="wsmsg" class="mute" role="status"></span></details>`;
+   h+=`<div class="row">${gbtn}</div>`;
    if(isITV())h+='<p class="mute" style="margin:0">Muchas estaciones dan cita por su web o su teléfono. En algunas comunidades se pide en la web de la comunidad autónoma.</p>';
   }
   h+='<p class="mute" style="margin:0;font-size:13px">Talleres y estaciones de <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© colaboradores de OpenStreetMap</a>. No son talleres asociados ni recomendados por MotoAlDía: confirma precio y plazo con ellos. ¿Falta tu taller? Se puede añadir gratis en OpenStreetMap.</p>';
