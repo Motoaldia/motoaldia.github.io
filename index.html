@@ -335,8 +335,8 @@ function demo(){const ad=(n)=>{const d=pd(today());d.setDate(d.getDate()+n);retu
   {i:'d6',f:ad(-900),t:'Kit de transmisión',tk:'kit',k:'9800',c:'260',n:''},
   {i:'d7',f:ad(-420),t:'Filtro de aire y bujías',tk:'aire',k:'15000',c:'70',n:''},
   {i:'d8',f:ad(-60),t:'Batería',tk:'bateria',k:'22600',c:'',n:'Revisada, carga correcta'}]})}
-if(!S.motos.length){S.motos=[demo()];S.sel='demo'}
-function newMoto(){const m=fix({id:'m'+Date.now(),name:'Mi moto',plate:'',km:''});S.motos.push(m);S.sel=m.id;trk('moto-anadida',{total:S.motos.filter(x=>x.id!=='demo').length});save()}
+if(!S.motos.length&&!S.demoGone){S.motos=[demo()];S.sel='demo'}
+function newMoto(){if(S.motos.some(x=>x.id==='demo')){S.motos=S.motos.filter(x=>x.id!=='demo');S.demoGone=1;setTimeout(()=>toast('Hemos quitado la moto de ejemplo: ya tienes la tuya'),300)}const m=fix({id:'m'+Date.now(),name:'Mi moto',plate:'',km:''});S.motos.push(m);S.sel=m.id;trk('moto-anadida',{total:S.motos.filter(x=>x.id!=='demo').length});save()}
 const cur=()=>S.motos.find(m=>m.id===S.sel)||S.motos[0];
 function st(d){
  if(d===null)return{t:'Sin fecha',c:'',n:'—'};
@@ -963,7 +963,7 @@ function render(){
  <div class="row"><label>Nombre<input data-f="name" value="${esc(m.name)}"></label><label>Kilómetros<input data-f="km" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label></div>
  <div class="row"><label>Tipo<select data-f="type">${Object.entries(TYPE_N).map(([k,v])=>`<option value="${k}"${m.type===k?' selected':''}>${v}</option>`).join('')}</select></label><label>Uso principal<select data-f="use">${Object.entries(USE_N).map(([k,v])=>`<option value="${k}"${m.use===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
  ${modelById(m.model)?`<p style="margin:0"><b>Modelo:</b> ${esc(modelById(m.model).b+' '+modelById(m.model).n)} · <button class="link" data-a="tab" data-id="f">Ver ficha</button></p>`:'<p class="mute" style="margin:0">Busca tu modelo arriba para ver su ficha y productos exactos.</p>'}
- ${m.id==='demo'?'<p class="mute" style="margin:0">Moto de ejemplo con datos inventados. Cámbiala por la tuya o añade otra.</p>':''}</div>`;
+ ${m.id==='demo'?'<div class="alert warn" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px">Esta es una <b>moto de ejemplo</b> con datos inventados.</span><button class="btn sm" data-a="add" type="button">+ Añadir la mía</button><button class="btn sm" data-a="del" type="button">🗑️ Quitar ejemplo</button></div>':`<div class="row" style="justify-content:flex-end;margin:0"><button class="link" data-a="del" type="button">🗑️ Quitar esta moto del garaje</button></div>`}</div>`;
  h+='<div class="tabs" role="tablist">'+TABS.map(t=>`<button class="tab" role="tab" data-a="tab" data-id="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('')+'</div>';
  if(S.tab==='v'){
   const urg=DL.map(([k,n])=>({n,d:days(m.dates[k])})).filter(x=>x.d!==null&&x.d<=30).sort((a,b)=>a.d-b.d);
@@ -972,7 +972,6 @@ function render(){
   if(mt)h+=`<div class="alert warn"><b>Mantenimiento:</b> ${mt} ${mt>1?'tareas pendientes':'tarea pendiente'}. <button class="link" data-a="tab" data-id="m">Ver</button></div>`;
   DL.forEach(([k,n])=>{const d=days(m.dates[k]),s=st(d);
    h+=`<div class="card dl"><div><h2>${n}</h2><label>Fecha de vencimiento<input type="date" data-d="${k}" value="${esc(m.dates[k]||'')}"></label></div><div><div class="num ${s.c}">${s.n}</div><small class="${s.c}">${s.t}${s.s?', '+s.s:''}</small></div></div>`});
-  h+='<button class="link" data-a="del">Eliminar esta moto</button>';
  }
  if(S.tab==='m'){
   const R=tasks(m).map(t=>({t,s:tstat(m,t)})).sort((a,b)=>b.s.p-a.s.p);
@@ -1092,7 +1091,7 @@ function handle(b){
  else if(a==='wsgeo'){wsGeo();return}
  else if(a==='wsq'){wsPlace((document.getElementById('wsq')||{}).value);return}
  else if(a==='wscopy'){const t=wsMsg(m),o=document.getElementById('wsmsg');try{navigator.clipboard.writeText(t).then(()=>{if(o)o.textContent='Copiado.';trk('taller-contacto',{via:'copiar'})},()=>{if(o)o.textContent='Selecciónalo y cópialo a mano.'})}catch(e){if(o)o.textContent='Selecciónalo y cópialo a mano.'}return}
- else if(a==='del'){if(b.dataset.sure){S.motos=S.motos.filter(x=>x.id!==m.id);S.sel=null}else{b.dataset.sure=1;b.textContent='Pulsa otra vez para eliminar «'+(m.name||'Moto')+'»';return}}
+ else if(a==='del'){if(m.id==='demo'||b.dataset.sure){if(m.id==='demo')S.demoGone=1;else trk('moto-quitada');S.motos=S.motos.filter(x=>x.id!==m.id);S.sel=S.motos[0]?S.motos[0].id:null;toast(m.id==='demo'?'Moto de ejemplo quitada':'«'+(m.name||'Moto')+'» quitada del garaje')}else{b.dataset.sure=1;b.textContent='¿Seguro? Pulsa otra vez para quitar «'+(m.name||'Moto')+'» y su historial';return}}
  else if(a==='log'){
   const f=document.getElementById('lf').value;if(!f){document.getElementById('lf').focus();return}
   const t=document.getElementById('lt').value,k=document.getElementById('lk').value;
