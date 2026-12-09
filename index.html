@@ -924,7 +924,7 @@ function renderProf(){
    <div class="card soon"><h4 style="margin:0">Premium gratis invitando</h4><p style="margin:4px 0 0">Cuando lleguen las cuentas de usuario, cada amigo que se apunte con tu enlace te acercará a meses de Premium gratis. Tu código <b>${esc(p.code)}</b> ya queda guardado para entonces.</p></div>`:
   `<div class="alert okk"><b>Tu perfil y tus motos se guardan solos</b> en este navegador${S.savedAt?', último guardado a las '+esc(S.savedAt):''}. La próxima vez que entres desde aquí estará todo tal cual.</div>
    <ul style="margin:0"><li>Entra siempre desde el mismo móvil y el mismo navegador, o añade MotoAlDía a la pantalla de inicio (menú del navegador › «Añadir a pantalla de inicio»).</li><li>Si abres el enlace desde Instagram o TikTok, se abre su navegador interno y no verás tus datos: ábrelo en Chrome o Safari.</li><li>Si borras los datos del navegador, se pierden: guarda una copia.</li></ul>
-   <div class="row" style="gap:8px"><button class="btn pri" data-p="exp">Descargar copia de seguridad</button><label class="btn" style="display:inline-flex;align-items:center">Restaurar una copia<input type="file" id="pimp" accept="application/json,.json" style="display:none"></label></div><span id="bkmsg" class="mute" role="status"></span>
+   <div class="row" style="gap:8px"><button class="btn pri" data-p="exp">Descargar copia de seguridad</button><button class="btn" data-p="inst" type="button">📲 Instalar como app</button><label class="btn" style="display:inline-flex;align-items:center">Restaurar una copia<input type="file" id="pimp" accept="application/json,.json" style="display:none"></label></div><span id="bkmsg" class="mute" role="status"></span>
    <p class="mute" style="margin:0;font-size:13px">Las cuentas para entrar desde cualquier móvil llegarán más adelante.</p>`
  }</div></div>`;
 }
@@ -935,6 +935,7 @@ function profClick(ev){
  const msg=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
  if(k==='close')closeProf();
  else if(k==='tab'){profTab=b.dataset.id;renderProf()}
+ else if(k==='inst'){closeProf();window.maInstall&&maInstall(true)}
  else if(k==='share'){const d={title:'MotoAlDía',text:'Te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis:',url:link};
   const ok=()=>{p.shared=true;trk('invitacion',{via:'compartir'});save();medalCheck();renderProf()};
   if(navigator.share)navigator.share(d).then(ok,()=>{});else{try{navigator.clipboard.writeText(d.text+' '+link).then(()=>{ok();msg('invmsg','Enlace copiado: pégalo donde quieras.')},()=>msg('invmsg','Cópialo a mano: '+link))}catch(e){msg('invmsg','Cópialo a mano.')}}}
@@ -1224,6 +1225,58 @@ let seenT=false;try{seenT=localStorage.getItem('motoaldia:tour')==='1'}catch(e){
 if(!seenT){const w=setInterval(()=>{if(!document.getElementById('intro')){clearInterval(w);setTimeout(start,400)}},300)}
 }
 </script>
+<style>
+#a2hs{position:fixed;left:0;right:0;bottom:0;z-index:70;display:flex;justify-content:center;padding:12px;pointer-events:none;animation:a2up .35s ease-out}
+@keyframes a2up{from{transform:translateY(110%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){#a2hs{animation:none}}
+#a2hs .a2b{pointer-events:auto;width:min(560px,100%);background:#1B2023;color:#fff;border-radius:18px;padding:16px;display:grid;gap:12px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#a2hs .a2t{display:flex;gap:12px;align-items:center}#a2hs .a2t img{width:56px;height:56px;border-radius:13px;flex:none}
+#a2hs h3{margin:0;font-size:20px}#a2hs p{margin:2px 0 0;color:#C9CFCB;font-size:14px;line-height:1.35}
+#a2hs ol{margin:0;padding-left:22px;display:grid;gap:6px;font-size:15px}#a2hs ol svg{vertical-align:-4px}
+#a2hs .a2r{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#a2hs button{font:inherit;font-weight:700;border-radius:12px;min-height:46px;padding:0 18px;cursor:pointer;border:0}
+#a2hs .a2y{background:#F2C200;color:#1B2023;flex:1 1 auto}#a2hs .a2n{background:transparent;color:#C9CFCB;border:1px solid #3A4448}
+</style>
+<script>
+(function(){
+ var KEY='motoaldia:a2hs',dp=null,shown=false;
+ var ua=navigator.userAgent||'',ios=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),
+  inApp=/Instagram|FBAN|FBAV|TikTok|musical_ly|Bytedance|Line\//i.test(ua),
+  standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true,
+  ours=/(^|\.)motoaldia\.es$/.test(location.hostname);
+ function t(n,d){try{window.trk&&trk(n,d)}catch(e){}}
+ function st(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){return{}}}
+ function put(o){try{localStorage.setItem(KEY,JSON.stringify(Object.assign(st(),o)))}catch(e){}}
+ if(standalone){if(!sessionStorage.getItem('ma-app')){try{sessionStorage.setItem('ma-app','1')}catch(e){}t('abierta-como-app')}put({ok:1});return}
+ if(ours&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+ window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;tryShow()});
+ window.addEventListener('appinstalled',function(){put({ok:1});t('app-instalada');close()});
+ var share='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7FD3F5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Compartir"><path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 11v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9"/></svg>';
+ var plus='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+ function busy(){return document.getElementById('intro')||document.getElementById('tour')||document.getElementById('prof')}
+ function ok(){var s=st();if(s.ok||s.no>=2||(s.at&&Date.now()-s.at<3*864e5))return false;return !!(dp||ios||inApp)}
+ function close(){var e=document.getElementById('a2hs');if(e)e.remove()}
+ window.maInstall=function(force){shown=false;show(force)};
+ function tryShow(){if(!shown&&ok()&&!busy())show()}
+ function show(force){
+  if(shown||(!force&&!ok()))return;shown=true;close();put({at:Date.now()});t('instalar-mostrado',{tipo:dp?'boton':ios?'iphone':inApp?'navegador-red':'otro'});
+  var body;
+  if(inApp)body='<p>Estás dentro de la app de una red social y desde aquí no se puede instalar. Abre <b>motoaldia.es</b> en '+(ios?'Safari':'Chrome')+': pulsa los tres puntos (⋯) y «Abrir en el navegador».</p>';
+  else if(dp||!ios)body=dp?'<p>Se instala con un toque: tendrás el icono junto a tus apps, se abre a pantalla completa y tus datos se quedan guardados.</p>':'<p>Abre el menú del navegador (⋮) y pulsa «Instalar aplicación» o «Añadir a pantalla de inicio».</p>';
+  else body='<p>Tenla como una app más, con su icono y a pantalla completa. Son dos toques:</p><ol><li>Pulsa '+share+' <b>Compartir</b>, abajo en Safari.</li><li>Elige '+plus+' <b>Añadir a pantalla de inicio</b> y luego <b>Añadir</b>.</li></ol>';
+  var d=document.createElement('div');d.id='a2hs';d.setAttribute('role','dialog');d.setAttribute('aria-labelledby','a2h');
+  d.innerHTML='<div class="a2b"><div class="a2t"><img src="icon-192.png" alt=""><div><h3 id="a2h">Llévate MotoAlDía como una app</h3>'+body+'</div></div><div class="a2r"><button class="a2n" type="button" data-x="no">Ahora no</button>'+(dp?'<button class="a2y" type="button" data-x="yes">Instalar la app</button>':(inApp?'<button class="a2y" type="button" data-x="copy">Copiar enlace</button>':'<button class="a2y" type="button" data-x="okk">Entendido</button>'))+'</div></div>';
+  d.addEventListener('click',function(ev){var b=ev.target.closest('[data-x]');if(!b)return;var x=b.dataset.x;
+   if(x==='no'){put({no:(st().no||0)+1});t('instalar-rechazado');close()}
+   else if(x==='okk'){t('instalar-instrucciones-vistas');close()}
+   else if(x==='copy'){try{navigator.clipboard.writeText('https://motoaldia.es/');b.textContent='Copiado ✓'}catch(e){}t('instalar-enlace-copiado')}
+   else if(x==='yes'&&dp){var p=dp;dp=null;p.prompt();p.userChoice.then(function(c){t(c.outcome==='accepted'?'instalar-aceptado':'instalar-rechazado',{via:'boton'});if(c.outcome==='accepted')put({ok:1});close()},close)}});
+  document.body.appendChild(d);var y=d.querySelector('.a2y');if(y)y.focus();
+ }
+ var n=0,iv=setInterval(function(){n++;tryShow();if(shown||n>60)clearInterval(iv)},2000);
+})();
+</script>
+
 </body>
 </html>
 
