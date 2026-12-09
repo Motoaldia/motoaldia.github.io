@@ -14,7 +14,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, incluye una guía de uso paso a paso y estima el año de la moto y su próxima ITV a partir de la matrícula. Parecida a una agenda de mantenimiento o a un libro de taller digital.">
+<meta name="claude:search" content="MotoAlDía es una app para motoristas españoles. Muestra cuántos días faltan para la ITV, el seguro y la revisión, avisa del mantenimiento por kilómetros, ofrece una intro animada al entrar, una lista de comprobación antes de la ITV adaptada al tipo de moto, tiene un buscador con miles de motos por marca y modelo, incluidas las matriculadas en España en el último año según la DGT y un ranking de las más vendidas, y la ficha de cada una (neumáticos, aceite, pastillas y qué revisar al comprarla de segunda mano), una sección de tienda en preparación, permite reservar taller y guarda el historial y el coste de cada arreglo. Tiene el aspecto de un taller, con la matrícula como elemento central, incluye una guía de uso paso a paso y estima el año de la moto y su próxima ITV a partir de la matrícula. Parecida a una agenda de mantenimiento o a un libro de taller digital. Incluye una barra de salud por pieza (verde, amarillo o rojo), la sección «Hazlo tú mismo» con guías básicas y vídeos de YouTube de cada modelo, un perfil de piloto con avatar personalizable, medallas que se desbloquean al hacer mantenimientos, invitaciones a amigos y copia de seguridad de los datos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,38 @@ button,input,select{font:inherit;font-size:16px;color:var(--ink)}
 .mute{color:var(--mute);font-size:14px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media (prefers-reduced-motion:reduce){#intro .arc,#intro .chk{stroke-dashoffset:0!important}#intro .name,#intro .tag{opacity:1!important}}
+
+.mebtn{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:999px;min-height:40px;padding:2px 12px 2px 3px;font:inherit;font-weight:600;cursor:pointer;margin-left:8px;color:inherit;max-width:44vw}
+.mebtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mebtn svg{border-radius:50%}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri){color:inherit}
+.hg{display:grid;gap:10px;margin-bottom:12px}.hgh{display:flex;justify-content:space-between;align-items:baseline}.hgh b{font-size:28px;font-family:'Barlow Condensed',sans-serif}
+.hgr{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.hp{display:grid;justify-items:center;gap:5px;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--mute);cursor:pointer;font:inherit}
+.hp.ok,.hi.ok{color:var(--ok)}.hp.warn,.hi.warn{color:var(--warn)}.hp.bad,.hi.bad{color:var(--bad)}
+.hp .hn{font-size:13px;color:var(--ink);text-align:center;line-height:1.1}
+.hp .hb{width:100%;height:7px;background:var(--line);border-radius:4px;overflow:hidden}.hp .hb b{display:block;height:100%;background:currentColor;transition:width .4s}
+.hp .hl2{font-size:12px;font-weight:600}
+.hi{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:50%;background:color-mix(in srgb,currentColor 14%,transparent);flex:none}
+.hp.bad .hi{animation:hpul 1.4s infinite}@keyframes hpul{50%{opacity:.4}}
+.diy{display:grid;gap:10px}
+.dg{padding:0;overflow:hidden}.dgh{display:flex;gap:12px;align-items:center;width:100%;padding:12px 14px;background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit;min-height:60px}
+.dgh>span:nth-child(2){flex:1;display:grid}.dgh .hi{color:var(--ink)}
+.dgb{padding:0 14px 14px;display:grid;gap:8px}.dgb h4{margin:6px 0 0}.dgb ul,.dgb ol{margin:0;padding-left:20px}.yt{justify-self:start}
+#prof{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:end center}
+.pbox{background:var(--bg);color:var(--ink);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px;display:grid;gap:12px;align-content:start}
+@media(min-width:700px){#prof{place-items:center}.pbox{border-radius:16px}}
+.ptop{display:flex;gap:12px;align-items:center}.pav svg{border-radius:50%;box-shadow:0 0 0 3px var(--sign)}
+.pcont{display:grid;gap:12px}.ptabs{margin:0}
+.avr{display:grid;gap:6px}.avr h4{margin:0;font-size:14px}.avs{display:flex;gap:6px;flex-wrap:wrap}
+.avo{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:999px;min-height:38px;padding:0 12px;cursor:pointer;font:inherit;color:inherit;font-size:14px}
+.avo i{width:16px;height:16px;border-radius:50%;border:1px solid #0004;display:inline-block}
+.avo.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}.avo.lk{opacity:.5}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.med{border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;gap:2px;background:var(--card);opacity:.55}
+.med.ok{opacity:1;border-color:var(--sign);box-shadow:inset 0 0 0 1px var(--sign)}.med .mi{font-size:26px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:80;transition:transform .3s;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0)}
+.pcta{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcta p{margin:0;flex:1}
 </style>
 </head>
 <body>
@@ -218,7 +250,7 @@ table.spec{width:100%;border-collapse:collapse}
 @media (prefers-reduced-motion:reduce){#tour .hl{transition:none}}
 </style>
 <div class="wrap">
-  <div class="top"><h1><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1B2023"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#2E363B" stroke-width="120" stroke-linecap="round"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#F2C200" stroke-width="120" stroke-linecap="round" stroke-dasharray="1290 2000"/><polyline points="387,567 483,663 679,448" fill="none" stroke="#F2C200" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>Moto<span>AlDía</span></h1><span class="mute">Tu moto, siempre en regla y a punto</span><button class="helpb" id="helpBtn" type="button">¿Cómo funciona?</button></div>
+  <div class="top"><h1><svg class="mark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="224" fill="#1B2023"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#2E363B" stroke-width="120" stroke-linecap="round"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#F2C200" stroke-width="120" stroke-linecap="round" stroke-dasharray="1290 2000"/><polyline points="387,567 483,663 679,448" fill="none" stroke="#F2C200" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>Moto<span>AlDía</span></h1><span class="mute">Tu moto, siempre en regla y a punto</span><button class="helpb" id="helpBtn" type="button">¿Cómo funciona?</button><button class="mebtn" id="meBtn" type="button" aria-label="Tu perfil"></button></div>
   <div class="card search"><label for="q" class="ql">Busca cualquier moto</label>
    <div class="sbox"><input id="q" type="search" placeholder="Marca o modelo: MT-07, PCX, R 1250 GS…" autocomplete="off"><select id="qb" aria-label="Marca"></select></div>
    <div id="sres" class="sres"></div></div>
@@ -272,10 +304,10 @@ const TASKS=[
  {id:'bateria',n:'Batería',mo:12}];
 const OLD={'Aceite y filtros':'aceite','Neumáticos':'neum','Frenos':'frenos','Cadena y transmisión':'kit','Batería':'bateria'};
 const DL=[['itv','ITV'],['seg','Seguro'],['rev','Revisión']];
-const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial'],['q','Pasaporte']];
+const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['y','Hazlo tú mismo'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial'],['q','Pasaporte']];
 let S={sel:null,tab:'v',motos:[]};
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.motos))S=Object.assign(S,p)}}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function save(){S.savedAt=new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});try{medalCheck()}catch(e){}try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const pd=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
@@ -287,7 +319,7 @@ function fix(m){m.type=m.type||'naked';m.use=m.use||'mixto';m.dates=m.dates||{};
 S.motos=S.motos.map(fix);
 function demo(){const ad=(n)=>{const d=pd(today());d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
  return fix({id:'demo',name:'Yamaha MT-07 (ejemplo)',model:'yamaha-mt07',plate:'1234 KLM',km:'23450',type:'naked',use:'rutas',dates:{itv:ad(21),seg:ad(140),rev:ad(-6)},checks:{},log:[
-  {i:'d1',f:ad(-250),t:'Aceite y filtros',tk:'aceite',k:'17800',c:'85',n:'Ejemplo: aceite 10W-40 JASO MA2'},
+  {i:'d1',f:ad(-110),t:'Aceite y filtros',tk:'aceite',k:'21500',c:'85',n:'Ejemplo: aceite 10W-40 JASO MA2'},
   {i:'d2',f:ad(-18),t:'Engrase de cadena',tk:'cadena',k:'23100',c:'',n:''},
   {i:'d3',f:ad(-640),t:'Neumáticos',tk:'neum',k:'12100',c:'240',n:'Ejemplo: juego sport-touring'},
   {i:'d4',f:ad(-640),t:'Pastillas de freno',tk:'frenos',k:'12100',c:'60',n:''},
@@ -540,11 +572,218 @@ function plateHTML(m){
  <div class="row" style="gap:8px;align-items:center">${m.dates.itv?'':`<button class="btn sm pri" data-a="useitv" data-id="${itv}">Usar como fecha de ITV</button>`}<a class="link" href="https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/index.html" target="_blank" rel="noopener">Fecha exacta: informe gratuito de la DGT</a></div></div>`;
 }
 
+/* ===== Perfil, avatar, medallas, salud de piezas y «Hazlo tú mismo» ===== */
+const AV={
+ tipo:[['integral','Integral'],['jet','Jet'],['cross','Cross']],
+ casco:[['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#1B2023','Negro'],['#ECEFEA','Blanco'],['#2E7D32','Verde'],['#EF6C00','Naranja'],['#7B1FA2','Morado'],['#8A9499','Plata'],['#B8860B','Oro']],
+ deco:[['nada','Liso'],['raya','Raya'],['doble','Doble raya'],['numero','Dorsal'],['estrellas','Estrellas'],['llamas','Llamas'],['cuadros','Cuadros']],
+ acento:[['#1B2023','Negro'],['#ECEFEA','Blanco'],['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#2E7D32','Verde']],
+ visor:[['clara','Clara'],['ahumada','Ahumada'],['iridiscente','Iridiscente'],['dorada','Dorada']],
+ chaqueta:[['#1B2023','Negra'],['#586165','Gris'],['#1F4FA8','Azul'],['#C62828','Roja'],['#2E7D32','Verde'],['#F2C200','Amarilla']],
+ fondo:[['#F2C200','Amarillo'],['#4DBFA8','Turquesa'],['#9FB8E8','Cielo'],['#E8EBE8','Claro'],['#2E363B','Asfalto'],['#FF7B70','Coral']]};
+/* Qué se desbloquea y cómo (n = arreglos apuntados en motos propias) */
+const LOCK={
+ 'tipo:cross':{d:1,t:'1 tarea de «Hazlo tú mismo»'},
+ 'casco:#7B1FA2':{n:3,t:'3 arreglos apuntados'},'casco:#8A9499':{n:5,t:'5 arreglos apuntados'},'casco:#B8860B':{m:'verde',t:'la medalla «Todo en verde»'},
+ 'deco:doble':{n:1,t:'1 arreglo apuntado'},'deco:numero':{n:2,t:'2 arreglos apuntados'},'deco:estrellas':{n:5,t:'5 arreglos apuntados'},'deco:llamas':{n:10,t:'10 arreglos apuntados'},'deco:cuadros':{m:'verde',t:'la medalla «Todo en verde»'},
+ 'visor:iridiscente':{n:3,t:'3 arreglos apuntados'},'visor:dorada':{m:'papeles',t:'la medalla «Papeles al día»'},
+ 'fondo:#FF7B70':{m:'amigo',t:'invitar a un amigo'}};
+const AV0={tipo:'integral',casco:'#F2C200',deco:'raya',acento:'#1B2023',visor:'ahumada',chaqueta:'#1B2023',fondo:'#4DBFA8',num:'7'};
+let avN=0;
+function avatarSVG(a,size){
+ a=Object.assign({},AV0,a||{});const id='av'+(++avN),dark=c=>['#1B2023','#2E363B','#1F4FA8','#7B1FA2','#C62828','#2E7D32'].includes(c);
+ const shell={integral:'M24 52C24 28 36 17 50 17S76 28 76 52V62C76 71 70 77 60 77H40C30 77 24 71 24 62Z',
+  jet:'M23 55C23 28 36 17 50 17S77 28 77 55V71H68V51C68 44 61 40 50 40S32 44 32 51V71H23Z',
+  cross:'M24 50C24 28 36 17 50 17S76 28 76 50L74 64C72 75 62 81 50 83 38 81 28 75 26 64Z'}[a.tipo]||'';
+ const vis={clara:['#BFD8E6',.45],ahumada:['#1B2023',.92],iridiscente:['url(#'+id+'i)',1],dorada:['url(#'+id+'g)',1]}[a.visor]||['#1B2023',.9];
+ const deco={raya:`<rect x="44" y="0" width="12" height="100" fill="${a.acento}"/>`,
+  doble:`<rect x="39" y="0" width="6" height="100" fill="${a.acento}"/><rect x="55" y="0" width="6" height="100" fill="${a.acento}"/>`,
+  numero:`<circle cx="50" cy="${a.tipo==='cross'?73:27}" r="8.5" fill="${a.acento}"/><text x="50" y="${a.tipo==='cross'?76.6:30.6}" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="${dark(a.acento)?'#fff':'#1B2023'}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text>`,
+  estrellas:[[36,28],[64,28],[50,22],[30,64],[70,64]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.9)" d="M0-5 1.5-1.6 5.2-1.5 2.3.9 3.2 4.6 0 2.5-3.2 4.6-2.3.9-5.2-1.5-1.5-1.6Z" fill="${a.acento}"/>`).join(''),
+  llamas:`<path d="M18 80C24 70 22 62 28 56 28 64 33 66 34 60 37 66 40 64 40 58 44 64 46 70 44 80ZM82 80C76 70 78 62 72 56 72 64 67 66 66 60 63 66 60 64 60 58 56 64 54 70 56 80Z" fill="${a.acento}"/>`,
+  cuadros:`<g fill="${a.acento}">${Array.from({length:24},(_,k)=>{const c=k%8,r=Math.floor(k/8);return (c+r)%2?'':`<rect x="${18+c*8}" y="${17+r*6}" width="8" height="6"/>`}).join('')}</g>`}[a.deco]||'';
+ let face='';
+ if(a.tipo==='integral')face=`<path d="M30 44C30 38 37 35 50 35S70 38 70 44V52C70 56 66 59 62 59H38C34 59 30 56 30 52Z" fill="#E9B48A"/><ellipse cx="42" cy="48" rx="2.6" ry="3" fill="#1B2023"/><ellipse cx="58" cy="48" rx="2.6" ry="3" fill="#1B2023"/><path d="M30 44C30 38 37 35 50 35S70 38 70 44V52C70 56 66 59 62 59H38C34 59 30 56 30 52Z" fill="${vis[0]}" opacity="${vis[1]}"/><path d="M42 68h16M44 72h12" stroke="${dark(a.casco)?'#ffffff55':'#00000040'}" stroke-width="2.4" stroke-linecap="round"/>`;
+ if(a.tipo==='jet')face=`<ellipse cx="50" cy="58" rx="16" ry="17" fill="#E9B48A"/><ellipse cx="44" cy="53" rx="2.4" ry="2.8" fill="#1B2023"/><ellipse cx="56" cy="53" rx="2.4" ry="2.8" fill="#1B2023"/><path d="M45 65Q50 69 55 65" stroke="#1B2023" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M31 42C31 37 39 35 50 35S69 37 69 42V58H31Z" fill="${vis[0]}" opacity="${Math.min(vis[1],.55)}"/>`;
+ if(a.tipo==='cross')face=`<path d="M30 46C30 40 38 38 50 38S70 40 70 46V58C70 62 67 64 63 64H37C33 64 30 62 30 58Z" fill="#E9B48A"/><rect x="28" y="40" width="44" height="15" rx="7.5" fill="#1B2023"/><rect x="31" y="42" width="38" height="11" rx="5.5" fill="${vis[0]}" opacity="${Math.max(vis[1],.8)}"/>${a.deco==='numero'?'':'<path d="M42 72h16M44 76h12" stroke='}"${dark(a.casco)?'#ffffff55':'#00000040'}" stroke-width="2.4" stroke-linecap="round"/><path d="M18 33C30 22 70 22 82 33L78 38C66 30 34 30 22 38Z" fill="${a.acento}"/>`;
+ return `<svg viewBox="0 0 100 100" width="${size||48}" height="${size||48}" role="img" aria-label="Avatar de piloto" style="display:block;flex:none"><defs><clipPath id="${id}c"><path d="${shell}"/></clipPath><clipPath id="${id}o"><circle cx="50" cy="50" r="50"/></clipPath>
+ <linearGradient id="${id}i" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset=".5" stop-color="#9B4DD6"/><stop offset="1" stop-color="#29C4A9"/></linearGradient>
+ <linearGradient id="${id}g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7A5A00"/><stop offset=".5" stop-color="#F2C200"/><stop offset="1" stop-color="#8A6400"/></linearGradient></defs>
+ <g clip-path="url(#${id}o)"><rect width="100" height="100" fill="${a.fondo}"/>
+ <path d="M12 104C14 82 30 72 50 72S86 82 88 104Z" fill="${a.chaqueta}"/><path d="M42 74L50 86 58 74" fill="none" stroke="${dark(a.chaqueta)?'#ffffff40':'#00000030'}" stroke-width="2.5"/>
+ <path d="${shell}" fill="${a.casco}"/><g clip-path="url(#${id}c)">${deco}</g>
+ <path d="M32 31C36 25 42 22 48 21" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>${face}</g></svg>`;
+}
+/* Estadísticas y medallas (solo cuentan las motos propias, no la de ejemplo) */
+function stats(){
+ const M=S.motos.filter(m=>m.id!=='demo'),L=M.flatMap(m=>m.log||[]);
+ return{M,n:L.length,d:L.filter(x=>x.diy).length,cad:L.filter(x=>x.tk==='cadena').length};
+}
+const MEDALS=[
+ ['garaje','🏍️','Mi primera moto','Añade tu propia moto.',s=>s.M.length>0],
+ ['piloto','🪖','Piloto con nombre','Ponte nombre y crea tu avatar.',()=>!!(S.prof&&S.prof.name&&S.prof.av)],
+ ['primer','🔧','Primer arreglo','Apunta tu primer arreglo o mantenimiento.',s=>s.n>=1],
+ ['manos','🛠️','Manos a la obra','Haz tú mismo una tarea de «Hazlo tú mismo».',s=>s.d>=1],
+ ['cadena','⛓️','Cadena feliz','Engrasa la cadena 3 veces.',s=>s.cad>=3],
+ ['papeles','📄','Papeles al día','ITV y seguro con fecha y en vigor.',s=>s.M.some(m=>['itv','seg'].every(k=>{const d=days(m.dates[k]);return d!==null&&d>=0}))],
+ ['verde','💚','Todo en verde','Todas las piezas de una moto en verde.',s=>s.M.some(m=>{const T=tasks(m);return m.km&&T.every(t=>{const x=tstat(m,t);return x.last&&(1-x.p)>=.4})})],
+ ['cinco','🥉','Mecánico constante','Apunta 5 arreglos.',s=>s.n>=5],
+ ['diez','🥈','Moto mimada','Apunta 10 arreglos.',s=>s.n>=10],
+ ['veinte','🥇','Leyenda del taller','Apunta 25 arreglos.',s=>s.n>=25],
+ ['amigo','🤝','Buen compañero','Invita a un amigo a MotoAlDía.',()=>!!(S.prof&&S.prof.shared)]];
+const LEVELS=['Novato','Rodador','Motero','Veterano','Mecánico','Leyenda'];
+function medals(){const s=stats();return MEDALS.map(m=>({id:m[0],ic:m[1],n:m[2],d:m[3],ok:!!m[4](s)}))}
+function unlocked(key){const r=LOCK[key];if(!r)return true;const s=stats();
+ if(r.n!==undefined)return s.n>=r.n;if(r.d!==undefined)return s.d>=r.d;if(r.m)return medals().some(x=>x.id===r.m&&x.ok);return true}
+function level(){const k=medals().filter(x=>x.ok).length;return{k,t:LEVELS[Math.min(LEVELS.length-1,Math.floor(k/2))]}}
+function prof(){if(!S.prof)S.prof={};const p=S.prof;if(!p.code)p.code=Math.random().toString(36).slice(2,8).toUpperCase();return p}
+/* Medalla nueva: aviso breve */
+let medKnown=null;
+function medalCheck(){const now=medals().filter(x=>x.ok).map(x=>x.id);
+ if(medKnown===null){medKnown=new Set(S.medSeen||now);}
+ const fresh=now.filter(id=>!medKnown.has(id));fresh.forEach(id=>medKnown.add(id));S.medSeen=[...medKnown];
+ if(fresh.length){const m=MEDALS.find(x=>x[0]===fresh[0]);toast(`${m[1]} ¡Medalla nueva! «${m[2]}»`)}}
+function toast(t){let e=document.getElementById('toast');if(!e){e=document.createElement('div');e.id='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200)}
+
+/* Iconos de piezas (dibujo propio, trazo) */
+const PI={
+ aceite:'<path d="M12 3.5C12 3.5 6.5 10 6.5 14a5.5 5.5 0 0 0 11 0C17.5 10 12 3.5 12 3.5Z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/>',
+ cadena:'<rect x="2.5" y="8.5" width="10" height="7" rx="3.5"/><rect x="11.5" y="8.5" width="10" height="7" rx="3.5"/>',
+ kit:'<circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+ correa:'<circle cx="7" cy="12" r="4"/><circle cx="18" cy="12" r="2.6"/><path d="M7 8 18 9.4M7 16l11-1.4"/>',
+ neum:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M5.6 18.4l1.8-1.8M16.6 7.4l1.8-1.8"/>',
+ frenos:'<circle cx="11" cy="13" r="8"/><circle cx="11" cy="13" r="2.2"/><circle cx="11" cy="7.8" r=".6"/><circle cx="16.2" cy="13" r=".6"/><circle cx="11" cy="18.2" r=".6"/><circle cx="5.8" cy="13" r=".6"/><path d="M15 3.5h4.5a1.5 1.5 0 0 1 1.5 1.5v5.5l-3 1.5V5.5h-3Z"/>',
+ liquido:'<rect x="5" y="6" width="14" height="15" rx="2"/><path d="M8 3h8v3H8z"/><path d="M5 12h14"/><path d="M12 14.5s-2 2.2-2 3.3a2 2 0 0 0 4 0c0-1.1-2-3.3-2-3.3Z"/>',
+ aire:'<rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M6.5 8v8M9.5 8v8M12.5 8v8M15.5 8v8M18 8v8"/>',
+ bateria:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 4.5v2.5M17 4.5v2.5M6.5 13.5h3M15 12v3M13.5 13.5h3"/>'};
+const picon=(id,sz)=>`<svg viewBox="0 0 24 24" width="${sz||28}" height="${sz||28}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${PI[id]||PI.kit}</svg>`;
+const SHORT={aceite:'Aceite',cadena:'Cadena',kit:'Transmisión',correa:'Correa',neum:'Neumáticos',frenos:'Pastillas',liquido:'Líquido frenos',aire:'Filtro aire',bateria:'Batería'};
+const hc=h=>h>=40?'ok':h>=10?'warn':'bad',hl=h=>h<=0?'Toca ya':h<10?'Muy pronto':h<40?'Atento':'Bien';
+function health(m,t){const s=tstat(m,t);if(!s.last)return{s,h:null,c:'',l:'Sin datos'};const h=Math.max(0,Math.round((1-s.p)*100));return{s,h,c:hc(h),l:h+' %'}}
+function healthGrid(m){
+ const R=tasks(m).map(t=>({t,...health(m,t)})),known=R.filter(r=>r.h!==null);
+ const avg=known.length?Math.round(known.reduce((a,r)=>a+r.h,0)/known.length):null;
+ const cc=avg===null?'':hc(avg);
+ return `<section class="card hg" aria-labelledby="hg-h"><div class="hgh"><h2 id="hg-h" style="margin:0">Salud de tu moto</h2>${avg!==null?`<b class="${cc}">${avg} %</b>`:''}</div>
+ <div class="hgr">${R.map(r=>`<button class="hp ${r.c}" data-a="jump" data-id="${r.t.id}" aria-label="${esc(r.t.n)}: ${r.h===null?'sin datos':'salud '+r.h+' por ciento'}"><span class="hi">${picon(r.t.id)}</span><span class="hn">${SHORT[r.t.id]||esc(r.t.n)}</span><span class="hb"><b style="width:${r.h===null?0:Math.max(4,r.h)}%"></b></span><span class="hl2">${r.l}</span></button>`).join('')}</div>
+ <p class="mute" style="margin:0;font-size:13px">Verde: bien · Amarillo: atento · Rojo: cámbialo ya · Gris: apunta cuándo lo hiciste para saberlo.</p></section>`;
+}
+
+/* «Hazlo tú mismo»: guías básicas y vídeos de YouTube de tu modelo */
+const DIY=[
+ {id:'aceite',n:'Cambiar el aceite y el filtro',lv:'Media',min:'45 min',tk:'aceite',yt:'cambio de aceite y filtro',
+  tools:['Llave para el tapón de vaciado y llave de filtro','Bandeja para el aceite usado, embudo y guantes','Aceite de moto de la norma y viscosidad de tu manual (JASO MA o MA2 en casi todas las motos con marchas)','Filtro nuevo y arandela nueva del tapón'],
+  steps:['Arranca 2 o 3 minutos para templar el aceite, apaga y espera un poco: el escape y el aceite queman.','Pon la moto recta, en el caballete central o con alguien que la sujete.','Quita el tapón de llenado y después el de vaciado. Deja que escurra bien.','Pon la arandela nueva y aprieta el tapón de vaciado al par del manual, sin pasarte: la rosca del cárter es delicada.','Cambia el filtro: unta la junta del nuevo con aceite limpio y apriétalo a mano.','Echa la cantidad que dice el manual, arranca un minuto, apaga, espera y mira el nivel con la moto recta.'],
+  warn:'Lleva el aceite usado y el filtro a un punto limpio o a un taller: nunca al desagüe.'},
+ {id:'cadena',n:'Limpiar y engrasar la cadena',lv:'Fácil',min:'15 min',tk:'cadena',yt:'engrasar cadena',
+  tools:['Limpiador de cadena apto para juntas tóricas','Cepillo de cadena o de cerdas suaves y trapos','Grasa de cadena'],
+  steps:['Hazlo con el motor apagado. Si no tienes caballete, empuja la moto para ir girando la rueda.','Limpia la cadena con el limpiador y el cepillo. Sécala con un trapo.','Echa la grasa por la cara interior de la cadena, eslabón a eslabón, mientras giras la rueda a mano.','Deja que repose al menos 15 minutos antes de rodar, mejor una noche.'],
+  warn:'Nunca gires la rueda con el motor en marcha ni metas los dedos entre la cadena y la corona. Que no caiga grasa en el neumático ni en el disco.'},
+ {id:'tension',n:'Tensar la cadena',lv:'Media',min:'30 min',tk:'',yt:'tensar cadena',
+  tools:['Llaves para el eje trasero y los tensores','Regla o metro','Llave dinamométrica'],
+  steps:['Mira en el manual o en la pegatina del basculante la holgura correcta: suele estar entre 20 y 35 mm.','Mide la holgura en el punto medio del tramo de abajo, en el punto más tenso de la cadena (gira la rueda y mide en varios sitios).','Afloja la tuerca del eje trasero y gira los dos tensores lo mismo, mirando las marcas para que la rueda quede alineada.','Aprieta el eje al par del manual y vuelve a medir.'],
+  warn:'Una cadena demasiado tensa rompe rodamientos y una demasiado floja puede salirse. Si dudas, que lo haga un taller.'},
+ {id:'presion',n:'Revisar presión y desgaste de los neumáticos',lv:'Fácil',min:'5 min',tk:'',yt:'presión neumáticos',
+  tools:['Manómetro','Una moneda o un medidor de profundidad'],
+  steps:['Mide la presión en frío, antes de rodar. Los valores están en el manual o en una pegatina de la moto.','Mira los testigos de desgaste (TWI): en España la profundidad mínima es de 1,6 mm en motos y de 1 mm en ciclomotores.','Busca grietas, bultos y objetos clavados.'],
+  warn:'Un neumático con poca presión se calienta y agarra peor: revísalo cada semana.'},
+ {id:'pastillas',n:'Mirar el desgaste de las pastillas',lv:'Fácil',min:'5 min',tk:'',yt:'revisar pastillas de freno',
+  tools:['Linterna'],
+  steps:['Con una linterna, mira por la pinza el material que queda en cada pastilla.','Si quedan unos 2 mm o menos, o ya no se ve la ranura de desgaste, toca cambiarlas.','Revisa delante y detrás: se gastan distinto.'],
+  warn:'Cambiar pastillas es sencillo con práctica, pero es tu frenada: si no lo has hecho nunca, hazlo con alguien que sepa o en un taller.'},
+ {id:'liquido',n:'Comprobar el líquido de frenos',lv:'Fácil',min:'2 min',tk:'',yt:'nivel líquido de frenos',
+  tools:['Un trapo'],
+  steps:['Pon la moto recta y mira el depósito del manillar y el del freno trasero.','El nivel debe estar entre MIN y MAX.','Si el líquido está oscuro o hace más de 2 años del cambio, toca cambiarlo (en el taller, salvo que sepas purgar).'],
+  warn:'El líquido de frenos daña la pintura: limpia enseguida si cae. Si el nivel baja mucho, puede haber una fuga: no circules y llévala al taller.'},
+ {id:'bateria',n:'Cargar la batería con un mantenedor',lv:'Fácil',min:'10 min',tk:'bateria',yt:'cargar batería con mantenedor',
+  tools:['Mantenedor de carga para motos (con modo litio si tu batería es de litio)'],
+  steps:['Con la moto apagada, llega hasta los bornes de la batería o usa el conector del mantenedor.','Conecta primero el rojo al positivo (+) y después el negro al negativo (−).','Enchufa el mantenedor y déjalo puesto mientras la moto esté parada.','Para quitarlo: desenchufa, quita el negro y después el rojo.'],
+  warn:'No cargues una batería hinchada o que huela a huevo podrido.'},
+ {id:'aire',n:'Revisar el filtro de aire',lv:'Media',min:'30 min',tk:'aire',yt:'cambiar filtro de aire',
+  tools:['Destornilladores o llaves según tu moto','Filtro nuevo si es de papel'],
+  steps:['Busca en el manual dónde está la caja del filtro: a veces hay que quitar el asiento o el depósito.','Saca el filtro. Si es de papel y está sucio, cámbialo: no se lava.','Si es de espuma o de algodón, se lava y se aceita con productos específicos.','Monta todo igual y comprueba que la tapa cierra bien, sin huecos.'],
+  warn:'No arranques nunca la moto sin el filtro puesto.'},
+ {id:'refri',n:'Revisar el líquido refrigerante',lv:'Fácil',min:'5 min',tk:'',yt:'nivel refrigerante',
+  tools:['Refrigerante del tipo que indique el manual'],
+  steps:['Solo en motos refrigeradas por líquido. Hazlo con el motor frío.','Mira el vaso de expansión: el nivel debe estar entre las marcas.','Si falta, rellena el vaso de expansión con el mismo tipo de refrigerante.'],
+  warn:'Nunca abras el tapón del radiador con el motor caliente: el líquido sale a presión y quema.'}];
+let diyOpen=null;
+function ytURL(g,m){const md=modelById(m.model);const who=md?md.b+' '+md.n:(m.type==='scooter'?'scooter':'moto');return 'https://www.youtube.com/results?search_query='+encodeURIComponent(g.yt+' '+who)}
+function diyHTML(m){
+ const md=modelById(m.model);
+ let h=`<section class="diy" aria-labelledby="diy-h"><h2 id="diy-h" style="margin:0">Hazlo tú mismo</h2>
+ <p class="mute" style="margin:0">Lo básico que puedes hacer en casa${md?' con tu '+esc(md.b+' '+md.n):''}. Cada guía lleva vídeos de YouTube de tu moto. Al terminar, pulsa «Lo he hecho»: se apunta en el historial y suma para tus medallas.</p>`;
+ if(!md)h+='<div class="alert warn">Busca tu modelo arriba y pulsa «Es mi moto»: así los vídeos serán de tu moto exacta.</div>';
+ DIY.filter(g=>!(m.type==='scooter'&&(g.id==='cadena'||g.id==='tension'))).forEach(g=>{const op=diyOpen===g.id;
+  h+=`<article class="card dg${op?' op':''}"><button class="dgh" data-a="diyo" data-id="${g.id}" aria-expanded="${op}"><span class="hi">${picon(g.tk||{tension:'cadena',presion:'neum',pastillas:'frenos',liquido:'liquido',refri:'liquido'}[g.id])}</span><span><b>${esc(g.n)}</b><small class="mute">${g.lv} · ${g.min}</small></span><span class="mute" aria-hidden="true">${op?'−':'+'}</span></button>`;
+  if(op)h+=`<div class="dgb"><a class="btn pri yt" href="${ytURL(g,m)}" target="_blank" rel="noopener">▶ Ver vídeos de ${md?esc(md.b+' '+md.n):'tu moto'} en YouTube</a>
+  <h4>Necesitas</h4><ul>${g.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h4>Paso a paso</h4><ol>${g.steps.map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+  <div class="alert warn" role="note">${esc(g.warn)}</div>
+  <p class="mute" style="margin:0;font-size:13px">Los vídeos son de otros creadores: elige uno de tu modelo y año, y sigue siempre el manual de tu moto.</p>
+  <button class="btn" data-a="diydone" data-id="${g.id}">✓ Lo he hecho hoy</button></div>`;
+  h+='</article>'});
+ return h+'</section>';
+}
+
+/* Panel de perfil */
+let profOpen=false,profTab='av';
+function openProf(){profOpen=true;renderProf()}
+function closeProf(){profOpen=false;const e=document.getElementById('prof');if(e)e.remove();renderMe()}
+function renderMe(){const b=document.getElementById('meBtn');if(!b)return;const p=prof();b.innerHTML=avatarSVG(p.av||AV0,34)+`<span>${esc(p.name||'Tu perfil')}</span>`}
+function renderProf(){
+ if(!profOpen)return;const p=prof(),a=Object.assign({},AV0,p.av||{}),M=medals(),lv=level();
+ let e=document.getElementById('prof');
+ if(!e){e=document.createElement('div');e.id='prof';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','prof-h');document.body.appendChild(e);
+  e.addEventListener('click',profClick);e.addEventListener('input',profInput);e.addEventListener('change',profChange);e.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeProf()})}
+ const opt=(k,v,lab,sw)=>{const key=k+':'+v,ok=unlocked(key),on=a[k]===v;return `<button class="avo${on?' on':''}${ok?'':' lk'}" data-av="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${ok?'':`aria-disabled="true" title="Se desbloquea con ${esc(LOCK[key].t)}"`}>${sw?`<i style="background:${v}"></i>`:''}${esc(lab)}${ok?'':' 🔒'}</button>`};
+ const row=(k,t,sw)=>`<div class="avr"><h4>${t}</h4><div class="avs">${AV[k].map(([v,l])=>opt(k,v,l,sw)).join('')}</div></div>`;
+ const link='https://motoaldia.es/?ref='+p.code;
+ e.innerHTML=`<div class="pbox"><div class="ptop"><div class="pav">${avatarSVG(a,88)}</div><div style="flex:1;min-width:0"><label class="mute" style="font-size:13px">Tu nombre de piloto<input id="pname" maxlength="24" value="${esc(p.name||'')}" placeholder="Ej.: Chris"></label>
+ <p style="margin:6px 0 0"><b>Nivel ${lv.t}</b> · ${lv.k} de ${M.length} medallas</p></div><button class="btn sm" data-p="close" aria-label="Cerrar">✕</button></div>
+ <div class="chips ptabs">${[['av','Avatar'],['md','Medallas'],['inv','Invita'],['dt','Tus datos']].map(([k,l])=>`<button class="chip" data-p="tab" data-id="${k}" aria-pressed="${profTab===k}">${l}</button>`).join('')}</div>
+ <div class="pcont">${
+  profTab==='av'?`<p class="mute" style="margin:0">Lo que tiene candado se desbloquea apuntando mantenimientos y ganando medallas.</p>${row('tipo','Casco')}${row('casco','Color del casco',1)}${row('deco','Decoración')}${a.deco==='numero'?`<label class="avr">Dorsal<input id="pnum" inputmode="numeric" maxlength="2" value="${esc(a.num)}" style="max-width:90px"></label>`:''}${row('acento','Color de la decoración',1)}${row('visor','Visera')}${row('chaqueta','Chaqueta',1)}${row('fondo','Fondo',1)}`:
+  profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small></div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p>`:
+  profTab==='inv'?`<h3 style="margin:0">Invita a tus amigos moteros</h3><p style="margin:0">Pásales tu enlace: MotoAlDía es gratis y les avisa de la ITV, el seguro y el mantenimiento.</p>
+   <div class="row" style="gap:8px"><button class="btn pri" data-p="share">Compartir invitación</button><a class="btn" data-p="wa" href="https://wa.me/?text=${encodeURIComponent('Mira MotoAlDía, te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis: '+link)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn" data-p="copyl">Copiar enlace</button></div>
+   <p class="mute" style="margin:0;word-break:break-all">${esc(link)}</p><span id="invmsg" class="mute" role="status"></span>
+   <div class="card soon"><h4 style="margin:0">Premium gratis invitando</h4><p style="margin:4px 0 0">Cuando lleguen las cuentas de usuario, cada amigo que se apunte con tu enlace te acercará a meses de Premium gratis. Tu código <b>${esc(p.code)}</b> ya queda guardado para entonces.</p></div>`:
+  `<div class="alert okk"><b>Tu perfil y tus motos se guardan solos</b> en este navegador${S.savedAt?', último guardado a las '+esc(S.savedAt):''}. La próxima vez que entres desde aquí estará todo tal cual.</div>
+   <ul style="margin:0"><li>Entra siempre desde el mismo móvil y el mismo navegador, o añade MotoAlDía a la pantalla de inicio (menú del navegador › «Añadir a pantalla de inicio»).</li><li>Si abres el enlace desde Instagram o TikTok, se abre su navegador interno y no verás tus datos: ábrelo en Chrome o Safari.</li><li>Si borras los datos del navegador, se pierden: guarda una copia.</li></ul>
+   <div class="row" style="gap:8px"><button class="btn pri" data-p="exp">Descargar copia de seguridad</button><label class="btn" style="display:inline-flex;align-items:center">Restaurar una copia<input type="file" id="pimp" accept="application/json,.json" style="display:none"></label></div><span id="bkmsg" class="mute" role="status"></span>
+   <p class="mute" style="margin:0;font-size:13px">Las cuentas para entrar desde cualquier móvil llegarán más adelante.</p>`
+ }</div></div>`;
+}
+function profClick(ev){
+ const t=ev.target;if(t.id==='prof'){closeProf();return}
+ const o=t.closest('[data-av]');if(o){if(o.getAttribute('aria-disabled')){toast('🔒 Se desbloquea con '+LOCK[o.dataset.av+':'+o.dataset.v].t);return}const p=prof();p.av=Object.assign({},AV0,p.av||{},{[o.dataset.av]:o.dataset.v});save();medalCheck();renderProf();return}
+ const b=t.closest('[data-p]');if(!b)return;const k=b.dataset.p,p=prof(),link='https://motoaldia.es/?ref='+p.code;
+ const msg=(id,s)=>{const e=document.getElementById(id);if(e)e.textContent=s};
+ if(k==='close')closeProf();
+ else if(k==='tab'){profTab=b.dataset.id;renderProf()}
+ else if(k==='share'){const d={title:'MotoAlDía',text:'Te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis:',url:link};
+  const ok=()=>{p.shared=true;save();medalCheck();renderProf()};
+  if(navigator.share)navigator.share(d).then(ok,()=>{});else{try{navigator.clipboard.writeText(d.text+' '+link).then(()=>{ok();msg('invmsg','Enlace copiado: pégalo donde quieras.')},()=>msg('invmsg','Cópialo a mano: '+link))}catch(e){msg('invmsg','Cópialo a mano.')}}}
+ else if(k==='wa'){p.shared=true;save();setTimeout(()=>{medalCheck();renderProf()},300)}
+ else if(k==='copyl'){try{navigator.clipboard.writeText(link).then(()=>{p.shared=true;save();medalCheck();msg('invmsg','Enlace copiado.')},()=>msg('invmsg','Cópialo a mano.'))}catch(e){msg('invmsg','Cópialo a mano.')}}
+ else if(k==='exp'){try{const bl=new Blob([JSON.stringify({app:'motoaldia',v:1,fecha:today(),datos:S},null,1)],{type:'application/json'}),u=URL.createObjectURL(bl),x=document.createElement('a');x.href=u;x.download='motoaldia-copia-'+today()+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);msg('bkmsg','Copia descargada. Guárdala en tu móvil o en la nube.')}catch(e){msg('bkmsg','Tu navegador no deja descargar desde aquí: ábrelo en motoaldia.es.')}}
+}
+function profInput(ev){const t=ev.target,p=prof();
+ if(t.id==='pname'){p.name=t.value.trim();save();renderMe()}
+ if(t.id==='pnum'){p.av=Object.assign({},AV0,p.av||{},{num:t.value.replace(/\D/g,'').slice(0,2)});save();const pv=document.querySelector('#prof .pav');if(pv)pv.innerHTML=avatarSVG(p.av,88)}}
+function profChange(ev){const t=ev.target;
+ if(t.id==='pname'){if(!prof().av)prof().av=Object.assign({},AV0);save();medalCheck();renderMe()}
+ if(t.id==='pimp'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.datos;if(!d||!Array.isArray(d.motos))throw 0;
+   S=Object.assign({sel:null,tab:'v',motos:[]},d);S.motos=S.motos.map(fix);if(!S.motos.length){S.motos=[demo()];S.sel='demo'}medKnown=null;save();render();renderMe();renderProf();const e=document.getElementById('bkmsg');if(e)e.textContent='Copia restaurada: '+S.motos.length+(S.motos.length===1?' moto.':' motos.')}
+  catch(e){const x=document.getElementById('bkmsg');if(x)x.textContent='Ese archivo no es una copia de MotoAlDía.'}};r.readAsText(t.files[0])}}
+
 function render(){
  const app=document.getElementById('app');
  if(!S.motos.length){app.innerHTML='<div class="empty"><h2>Añade tu primera moto</h2><p>Guarda las fechas de ITV y seguro, controla el mantenimiento y apunta cada arreglo.</p><button class="btn pri" data-a="add">Añadir moto</button></div>';return}
  const m=cur();S.sel=m.id;
- let h='<div class="chips">'+S.motos.map(x=>`<button class="chip" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${x.id===m.id}">${esc(x.name||'Moto')}</button>`).join('')+'<button class="chip" data-a="add">+ Añadir</button></div>';
+ let h=(!prof().name&&!S.profNo)?`<div class="card pcta">${avatarSVG(AV0,52)}<p><b>Crea tu perfil de piloto</b><br><span class="mute">Tu avatar, tus medallas y tus motos, guardados para la próxima vez.</span></p><span class="row" style="gap:6px;flex:none"><button class="btn sm pri" data-a="prof">Crear</button><button class="btn sm" data-a="profno" aria-label="Ahora no">✕</button></span></div>`:'';
+ h+='<div class="chips">'+S.motos.map(x=>`<button class="chip" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${x.id===m.id}">${esc(x.name||'Moto')}</button>`).join('')+'<button class="chip" data-a="add">+ Añadir</button></div>';
  h+=`<div class="card moto"><div class="plate"><i>E</i><input data-f="plate" value="${esc(m.plate)}" maxlength="9" placeholder="0000 BBB" aria-label="Matrícula"></div>
  ${plateHTML(m)}
  <div class="row"><label>Nombre<input data-f="name" value="${esc(m.name)}"></label><label>Kilómetros<input data-f="km" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label></div>
@@ -564,9 +803,11 @@ function render(){
  if(S.tab==='m'){
   const R=tasks(m).map(t=>({t,s:tstat(m,t)})).sort((a,b)=>b.s.p-a.s.p);
   if(!m.km)h+='<div class="alert warn">Pon los kilómetros de tu moto arriba para calcular lo que falta.</div>';
-  h+='<p class="mute">Pulsa «Hecho hoy» cuando hagas una tarea: se apunta sola en el historial.</p>';
-  R.forEach(({t,s})=>{h+=`<div class="card it"><div class="hd"><h3>${t.n}</h3><b class="${tc(s.p)}">${tl(s.p)}</b></div><div class="bar"><b style="width:${Math.min(100,s.p*100).toFixed(0)}%;background:var(--${tc(s.p)})"></b></div><div class="ft"><span>${esc(s.txt)}${s.last?' · última: '+fmt(s.last.f):''}</span><span class="row" style="gap:8px;flex:none">${TASK_CAT[t.id]?`<button class="btn sm" data-a="shop" data-id="${TASK_CAT[t.id]}">Ver productos</button>`:''}<button class="btn sm" data-a="done" data-id="${t.id}">Hecho hoy</button></span></div></div>`});
+  h+='<p class="mute">Pulsa «Hecho hoy» cuando hagas una tarea: se apunta sola en el historial y la barra vuelve a verde.</p>';
+  h+=healthGrid(m);
+  R.forEach(({t,s})=>{const H=health(m,t),g=DIY.find(x=>x.tk===t.id);h+=`<div class="card it" id="tk-${t.id}"><div class="hd"><span class="row" style="gap:10px;align-items:center;flex:1 1 auto;min-width:0"><span class="hi ${H.c}">${picon(t.id)}</span><h3 style="margin:0">${t.n}</h3></span><b class="${H.c}">${H.h===null?'Sin datos':hl(H.h)+' · '+H.h+' %'}</b></div><div class="bar" role="img" aria-label="Salud ${H.h===null?'sin datos':H.h+' por ciento'}"><b style="width:${H.h===null?0:Math.max(3,H.h)}%;background:var(--${H.c||'line'})"></b></div><div class="ft"><span>${esc(s.txt)}${s.last?' · última: '+fmt(s.last.f):''}</span><span class="row" style="gap:8px;flex:none">${g?`<button class="btn sm" data-a="diygo" data-id="${g.id}">Hazlo tú</button>`:''}${TASK_CAT[t.id]?`<button class="btn sm" data-a="shop" data-id="${TASK_CAT[t.id]}">Ver productos</button>`:''}<button class="btn sm" data-a="done" data-id="${t.id}">Hecho hoy</button></span></div></div>`});
  }
+ if(S.tab==='y')h+=diyHTML(m);
  if(S.tab==='c'){
   const G=CHECK.map(([g,a])=>[g,a,(EXTRA[m.type]||{})[g]||[]]);
   const tot=G.reduce((s,g)=>s+g[1].length+g[2].length,0),ok=G.reduce((s,g,gi)=>s+[...g[1],...g[2]].filter((_,i)=>m.checks[m.type[0]+gi+'-'+i]||(i<g[1].length&&m.checks[gi+'-'+i])).length,0);
@@ -654,6 +895,14 @@ function handle(b){
  else if(a==='sel')S.sel=b.dataset.id;
  else if(a==='tab')S.tab=b.dataset.id;
  else if(a==='reset')m.checks={};
+ else if(a==='prof'){openProf();return}
+ else if(a==='profno'){S.profNo=1}
+ else if(a==='jump'){const e=document.getElementById('tk-'+b.dataset.id);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.animate&&e.animate([{boxShadow:'0 0 0 3px var(--sign)'},{boxShadow:'0 0 0 0 transparent'}],{duration:1400})}return}
+ else if(a==='diyo'){diyOpen=diyOpen===b.dataset.id?null:b.dataset.id;render();return}
+ else if(a==='diygo'){S.tab='y';diyOpen=b.dataset.id;save();render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
+ else if(a==='diydone'){const g=DIY.find(x=>x.id===b.dataset.id),t=g.tk&&TASKS.find(x=>x.id===g.tk);
+  m.log.push({i:'l'+Date.now(),f:today(),t:t?t.n:'Otro',tk:t?t.id:'',k:m.km,c:'',n:'Hazlo tú mismo: '+g.n,diy:1});
+  toast(m.id==='demo'?'Apuntado en la moto de ejemplo. Añade la tuya para ganar medallas.':'✓ Apuntado en el historial');}
  else if(a==='useitv'){m.dates.itv=b.dataset.id;S.tab='v'}
  else if(a==='rm')m.log=m.log.filter(x=>x.i!==b.dataset.id);
  else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''})}
@@ -737,6 +986,9 @@ document.getElementById('ficha').addEventListener('click',e=>{const b=e.target.c
  handle(b)});
 renderSearch();
 render();
+{const r=(new URLSearchParams(location.search).get('ref')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,8),p=prof();if(r&&r!==p.code&&!p.ref){p.ref=r;save()}}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+renderMe();document.getElementById('meBtn').addEventListener('click',openProf);
 
 }
 
@@ -764,6 +1016,8 @@ const STEPS=[
  ['#app .chips','Varias motos','Si tienes más de una, cambia entre ellas aquí o añade otra con «+ Añadir».'],
  ['#app .tabs','Todo lo de tu moto, por pestañas','Vencimientos (ITV, seguro y revisión), mantenimiento por kilómetros, ayuda con averías, lista para pasar la ITV, qué comprar, talleres, historial de arreglos y el pasaporte para vender tu moto.'],
  ['#app .card.dl','Te avisamos a tiempo','Pon la fecha de la ITV y del seguro: cuando falten 30 días o menos verás un aviso arriba al abrir la app.'],
+ ['#app .hg, #app .tabs','Salud de cada pieza','En «Mantenimiento» ves cada pieza con su barra: verde, amarilla o roja. En «Hazlo tú mismo» tienes guías y vídeos para hacerlo en casa.'],
+ ['#meBtn','Tu perfil de piloto','Crea tu avatar, gana medallas al cuidar tu moto e invita a tus amigos. Tus datos se guardan solos.'],
  ['#helpBtn','Siempre a mano','Si tienes dudas, vuelve a ver esta guía desde aquí.']];
 let i=0,box=null;
 const sel=k=>{const e=document.querySelector(STEPS[k][0]);return e&&e.offsetParent!==null?e:null};
