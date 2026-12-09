@@ -370,6 +370,18 @@ const P={
  equipo:{cat:'Equipamiento',why:'El Real Decreto 518/2026 cambió las normas de equipamiento desde el 1 de octubre de 2026: consulta en la DGT qué te afecta.',base:['Casco con homologación ECE 22.06','Guantes con homologación EN 13594'],ciudad:['Chaqueta con protecciones; airbag si vas a diario'],viaje:['Traje con membrana impermeable y airbag'],rutas:['Chaqueta de cuero o textil con espaldera'],mixto:['Chaqueta textil con protecciones de nivel 2'],pr:'guantes desde 40 €'}};
 P.bateria={cat:'Batería',why:'La mayoría de averías de invierno son de batería: si la moto pasa semanas parada, usa un mantenedor.',base:['Mismo voltaje, capacidad (Ah) y medidas que la original','Mantenedor de carga si la moto duerme en el garaje'],naked:['Litio: pesa mucho menos, pero comprueba que tu regulador es compatible'],pr:'desde 40 €'};
 /* Fichas de modelos: datos orientativos de la demostración; la versión real usaría un catálogo con licencia */
+/* Tiendas afiliadas (Awin, ID de afiliado 3182933). on:1 solo cuando la tienda nos haya ACEPTADO. q: búsqueda de la tienda con {q} (opcional, solo si se ha comprobado). */
+const AFF={id:3182933,stores:[
+ {mid:106353,n:'Unbraked',cats:['frenos','aceite','cadena','bateria'],url:'https://unbraked.es/',q:'',on:0},
+ {mid:10722,n:'neumaticosdemoto.es',cats:['neum'],url:'https://www.neumaticosdemoto.es/',q:'',on:0},
+ {mid:120163,n:'Autodoc',cats:['aceite','bateria','frenos'],url:'https://www.autodoc.es/',q:'',on:0},
+ {mid:10726,n:'Tirendo',cats:['neum'],url:'https://www.tirendo.es/',q:'',on:0},
+ {mid:10499,n:'neumaticos-online.es',cats:['neum'],url:'https://www.neumaticos-online.es/',q:'',on:0},
+ {mid:11078,n:'Línea Directa',cats:['seguro'],url:'https://www.lineadirecta.com/',q:'',on:0},
+ {mid:130335,n:'Allianz Direct',cats:['seguro'],url:'https://www.allianzdirect.es/',q:'',on:0}]};
+const awin=(st,url)=>'https://www.awin1.com/cread.php?awinmid='+st.mid+'&awinaffid='+AFF.id+'&ued='+encodeURIComponent(url);
+function affHTML(cat,query){const L=AFF.stores.filter(x=>x.on&&x.cats.includes(cat));if(!L.length)return '';
+ return `<div class="card aff"><h3 style="margin:0">Dónde comprarlo</h3><div class="row" style="gap:8px">${L.map(x=>{const u=x.q&&query?x.q.replace('{q}',encodeURIComponent(query)):x.url;return `<a class="btn ${L.indexOf(x)?'':'pri'}" href="${awin(x,u)}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="${cat}">🛒 ${x.q&&query?'Ver para tu moto en ':'Ver en '}${esc(x.n)}</a>`}).join('')}</div><p class="mute" style="margin:0;font-size:13px">Enlace de afiliado: si compras, MotoAlDía recibe una pequeña comisión sin coste extra para ti. Comprueba siempre que el producto sea compatible con tu moto.</p></div>`}
 const CATS=[['aceite','Aceite'],['neum','Neumáticos'],['cadena','Cadena y transmisión'],['frenos','Frenos'],['bateria','Batería'],['equipo','Equipamiento']];
 const TASK_CAT={aceite:'aceite',cadena:'cadena',kit:'cadena',neum:'neum',frenos:'frenos',liquido:'frenos',bateria:'bateria'};
 const PADS={scooter:'Orgánicas o semimetálicas',naked:'Sinterizadas, delante y detrás',trail:'Sinterizadas, delante y detrás',custom:'Orgánicas o sinterizadas según el disco'};
@@ -980,6 +992,7 @@ function render(){
   if(mt)h+=`<div class="alert warn"><b>Mantenimiento:</b> ${mt} ${mt>1?'tareas pendientes':'tarea pendiente'}. <button class="link" data-a="tab" data-id="m">Ver</button></div>`;
   DL.forEach(([k,n])=>{const d=days(m.dates[k]),s=st(d);
    h+=`<div class="card dl"><div><h2>${n}</h2><label>Fecha de vencimiento<input type="date" data-d="${k}" value="${esc(m.dates[k]||'')}"></label></div><div><div class="num ${s.c}">${s.n}</div><small class="${s.c}">${s.t}${s.s?', '+s.s:''}</small></div></div>`});
+  {const sa=affHTML('seguro','');if(sa)h+=sa.replace('Dónde comprarlo','¿Renuevas el seguro? Compara precio').replace(/🛒 Ver en /g,'Calcular precio en ').replace('Comprueba siempre que el producto sea compatible con tu moto.','Compara coberturas antes de contratar.')}
  }
  if(S.tab==='m'){
   const R=tasks(m).map(t=>({t,s:tstat(m,t)})).sort((a,b)=>b.s.p-a.s.p);
@@ -1000,7 +1013,8 @@ function render(){
   const md=modelById(m.model),cats=m.type==='scooter'?CATS.filter(c=>c[0]!=='cadena'):CATS;
   if(!cats.some(c=>c[0]===cat))cat='aceite';
   h+='<div class="chips">'+cats.map(c=>`<button class="chip" data-a="cat" data-id="${c[0]}" aria-pressed="${cat===c[0]}">${c[1]}</button>`).join('')+'</div>';
-  h+=`<div class="card soon"><h3>Muy pronto: productos para tu ${md?esc(md.b+' '+md.n):esc(m.name)}</h3><p>Aquí aparecerán productos de tiendas asociadas compatibles con tu moto, ordenados por recomendación o por precio, con un botón para comprarlos directamente.</p>${md?'':'<p class="mute">Para que sean exactos, busca tu modelo arriba y pulsa «Es mi moto».</p>'}</div>`;
+  const aq=md?(cat==='neum'?(md.tf||''):md.b+' '+md.n+' '+({aceite:'aceite',frenos:'pastillas de freno',cadena:'kit de transmisión',bateria:'batería',equipo:''}[cat]||'')).trim():'';
+  const ah=affHTML(cat,aq);if(ah)h+=ah;else h+=`<div class="card soon"><h3>Muy pronto: productos para tu ${md?esc(md.b+' '+md.n):esc(m.name)}</h3><p>Aquí aparecerán productos de tiendas asociadas compatibles con tu moto, ordenados por recomendación o por precio, con un botón para comprarlos directamente.</p>${md?'':'<p class="mute">Para que sean exactos, busca tu modelo arriba y pulsa «Es mi moto».</p>'}</div>`;
   if(P[cat]){const g=P[cat],tips=[...g.base,...(g[m.type]||[]),...(g[m.use]||[])];
    const ex=md&&md.generic?'':md&&cat==='neum'?`<li><b>Medidas de tu moto:</b> ${md.tf} delante y ${md.tr} detrás</li>`:md&&cat==='aceite'?`<li><b>Para tu moto:</b> ${md.oil}</li>`:md&&cat==='frenos'?`<li><b>Pastillas para tu moto:</b> ${PADS[md.t]}</li>`:'';
    h+=`<div class="card prod"><h3>Qué buscar: ${g.cat.toLowerCase()}</h3><div class="why">${g.why}</div><ul>${ex}${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
@@ -1066,7 +1080,7 @@ function render(){
 }
 const app=document.getElementById('app');
 app.addEventListener('keydown',e=>{if(e.target.id==='wsq'&&e.key==='Enter'){e.preventDefault();wsPlace(e.target.value)}});
-app.addEventListener('click',e=>{const wc=e.target.closest('[data-wc]');if(wc){trk('taller-contacto',{via:wc.dataset.wc});return}const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
+app.addEventListener('click',e=>{const af=e.target.closest('[data-aff]');if(af){trk('afiliado-clic',{tienda:af.dataset.aff,cat:af.dataset.cat});return}const wc=e.target.closest('[data-wc]');if(wc){trk('taller-contacto',{via:wc.dataset.wc});return}const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
 function handle(b){
  const a=b.dataset.a,m=cur();
  if(a==='add'){newMoto();S.tab='v'}
