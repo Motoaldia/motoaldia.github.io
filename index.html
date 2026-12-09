@@ -103,6 +103,13 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 @media (prefers-reduced-motion:reduce){.mico,.plate.fun .shine{animation:none}}
 .it .ft{flex-wrap:wrap}.it .ft>.row{flex:1 1 100%!important;flex-wrap:wrap}.ago .chips{flex-wrap:wrap;overflow:visible}
 .ago{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--sign) 14%,transparent)}
+
+.pest2{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.stt{display:grid;gap:1px;padding:10px;border-radius:14px;background:color-mix(in srgb,var(--sign) 12%,var(--card));border:1px solid color-mix(in srgb,var(--sign) 35%,transparent)}
+.stt b{font:700 22px/1.1 "Barlow Condensed",sans-serif;text-transform:capitalize}.stt small{font-size:12px}.stt .sti{font-size:20px}
+.stt.ok{background:color-mix(in srgb,var(--ok) 14%,var(--card));border-color:color-mix(in srgb,var(--ok) 40%,transparent)}.stt.ok small:last-child{color:var(--ok);font-weight:700}
+.stt.warn{background:color-mix(in srgb,var(--warn) 16%,var(--card));border-color:var(--warn)}.stt.warn small:last-child{color:var(--warn);font-weight:700}
+.stt.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad)}.stt.bad small:last-child{color:var(--bad);font-weight:700}
 </style>
 </head>
 <body>
@@ -706,10 +713,14 @@ function plateHTML(m){
  const pd=m.noPlate?{y:m.reg.y,mo:m.reg.mo||0,exact:1}:plateDate(m.plate);
  if(!pd)return '<p class="mute" style="margin:0">Escribe la matrícula como 1234 BCD para estimar el año de la moto.</p>';
  if(pd.moped)return '<p class="mute" style="margin:0">Matrícula de ciclomotor: con ella no podemos estimar la fecha. Mira la fecha en el permiso de circulación.</p>';
- const itv=itvFrom(pd);
- return `<div class="pest"><p style="margin:0"><b>Matriculada ${pd.exact?'en':'hacia'} ${MESES[pd.mo]} de ${pd.y}</b>${pd.exact?'':' <span class="mute">(estimado por las letras de la matrícula)</span>'}</p>
- <p class="mute" style="margin:0">Las motos pasan la primera ITV a los 4 años y después cada 2. La tuya tocaría hacia <b>${MESES[+itv.slice(5,7)-1]} de ${itv.slice(0,4)}</b>.</p>
- <div class="row" style="gap:8px;align-items:center">${m.dates.itv?'':`<button class="btn sm pri" data-a="useitv" data-id="${itv}">Usar como fecha de ITV</button>`}<a class="link" href="https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/index.html" target="_blank" rel="noopener">Fecha exacta: informe gratuito de la DGT</a></div></div>`;
+ const itv=itvFrom(pd),iy=+itv.slice(0,4),im=+itv.slice(5,7)-1,now=new Date(),mleft=(iy-now.getFullYear())*12+im-now.getMonth(),age=now.getFullYear()-pd.y;
+ const left=mleft<=0?'este mes':mleft===1?'en 1 mes':mleft<12?'en '+mleft+' meses':'en '+Math.floor(mleft/12)+(Math.floor(mleft/12)===1?' año':' años')+(mleft%12?' y '+(mleft%12)+' m':'');
+ const c=mleft<=1?'bad':mleft<=3?'warn':'ok';
+ return `<div class="pest2"><div class="stt"><span class="sti">📅</span><small>Matriculada</small><b>${MESES[pd.mo].slice(0,3)} ${pd.y}</b><small class="mute">${pd.exact?'':'aprox. · '}${age} ${age===1?'año':'años'}</small></div>
+ <div class="stt ${c}"><span class="sti">🔍</span><small>Próxima ITV</small><b>${MESES[im].slice(0,3)} ${iy}</b><small>${left}</small></div>
+ ${+m.km>0?`<div class="stt"><span class="sti">🛣️</span><small>Kilómetros</small><b>${nf(+m.km)}</b><small class="mute">${age>0?nf(Math.round(+m.km/age))+' km/año':''}</small></div>`:''}</div>
+ <div class="row" style="gap:8px;align-items:center">${m.dates.itv?'':`<button class="btn sm pri" data-a="useitv" data-id="${itv}">✓ Usar como fecha de ITV</button>`}<a class="link" href="https://www.dgt.es/nuestros-servicios/tu-vehiculo/tus-vehiculos/informe-de-un-vehiculo/index.html" target="_blank" rel="noopener">Fecha exacta: informe gratuito de la DGT</a></div>
+ <p class="mute" style="margin:0;font-size:13px">${pd.exact?'':'Calculado por las letras de la matrícula. '}Las motos pasan la primera ITV a los 4 años y después cada 2.</p>`;
 }
 
 /* ===== Perfil, avatar, medallas, salud de piezas y «Hazlo tú mismo» ===== */
