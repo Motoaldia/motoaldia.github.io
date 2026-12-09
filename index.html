@@ -588,31 +588,50 @@ const LOCK={
  'deco:doble':{n:1,t:'1 arreglo apuntado'},'deco:numero':{n:2,t:'2 arreglos apuntados'},'deco:estrellas':{n:5,t:'5 arreglos apuntados'},'deco:llamas':{n:10,t:'10 arreglos apuntados'},'deco:cuadros':{m:'verde',t:'la medalla «Todo en verde»'},
  'visor:iridiscente':{n:3,t:'3 arreglos apuntados'},'visor:dorada':{m:'papeles',t:'la medalla «Papeles al día»'},
  'fondo:#FF7B70':{m:'amigo',t:'invitar a un amigo'}};
-const AV0={tipo:'integral',casco:'#F2C200',deco:'raya',acento:'#1B2023',visor:'ahumada',chaqueta:'#1B2023',fondo:'#4DBFA8',num:'7'};
+const AV0={tipo:'integral',casco:'#F2C200',deco:'raya',acento:'#1B2023',visor:'clara',chaqueta:'#1B2023',fondo:'#4DBFA8',num:'7'};
 let avN=0;
 function avatarSVG(a,size){
- a=Object.assign({},AV0,a||{});const id='av'+(++avN),dark=c=>['#1B2023','#2E363B','#1F4FA8','#7B1FA2','#C62828','#2E7D32'].includes(c);
- const shell={integral:'M24 52C24 28 36 17 50 17S76 28 76 52V62C76 71 70 77 60 77H40C30 77 24 71 24 62Z',
-  jet:'M23 55C23 28 36 17 50 17S77 28 77 55V71H68V51C68 44 61 40 50 40S32 44 32 51V71H23Z',
-  cross:'M24 50C24 28 36 17 50 17S76 28 76 50L74 64C72 75 62 81 50 83 38 81 28 75 26 64Z'}[a.tipo]||'';
- const vis={clara:['#BFD8E6',.45],ahumada:['#1B2023',.92],iridiscente:['url(#'+id+'i)',1],dorada:['url(#'+id+'g)',1]}[a.visor]||['#1B2023',.9];
- const deco={raya:`<rect x="44" y="0" width="12" height="100" fill="${a.acento}"/>`,
-  doble:`<rect x="39" y="0" width="6" height="100" fill="${a.acento}"/><rect x="55" y="0" width="6" height="100" fill="${a.acento}"/>`,
-  numero:`<circle cx="50" cy="${a.tipo==='cross'?73:27}" r="8.5" fill="${a.acento}"/><text x="50" y="${a.tipo==='cross'?76.6:30.6}" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="${dark(a.acento)?'#fff':'#1B2023'}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text>`,
-  estrellas:[[36,28],[64,28],[50,22],[30,64],[70,64]].map(([x,y])=>`<path transform="translate(${x} ${y}) scale(.9)" d="M0-5 1.5-1.6 5.2-1.5 2.3.9 3.2 4.6 0 2.5-3.2 4.6-2.3.9-5.2-1.5-1.5-1.6Z" fill="${a.acento}"/>`).join(''),
-  llamas:`<path d="M18 80C24 70 22 62 28 56 28 64 33 66 34 60 37 66 40 64 40 58 44 64 46 70 44 80ZM82 80C76 70 78 62 72 56 72 64 67 66 66 60 63 66 60 64 60 58 56 64 54 70 56 80Z" fill="${a.acento}"/>`,
-  cuadros:`<g fill="${a.acento}">${Array.from({length:24},(_,k)=>{const c=k%8,r=Math.floor(k/8);return (c+r)%2?'':`<rect x="${18+c*8}" y="${17+r*6}" width="8" height="6"/>`}).join('')}</g>`}[a.deco]||'';
- let face='';
- if(a.tipo==='integral')face=`<path d="M30 44C30 38 37 35 50 35S70 38 70 44V52C70 56 66 59 62 59H38C34 59 30 56 30 52Z" fill="#E9B48A"/><ellipse cx="42" cy="48" rx="2.6" ry="3" fill="#1B2023"/><ellipse cx="58" cy="48" rx="2.6" ry="3" fill="#1B2023"/><path d="M30 44C30 38 37 35 50 35S70 38 70 44V52C70 56 66 59 62 59H38C34 59 30 56 30 52Z" fill="${vis[0]}" opacity="${vis[1]}"/><path d="M42 68h16M44 72h12" stroke="${dark(a.casco)?'#ffffff55':'#00000040'}" stroke-width="2.4" stroke-linecap="round"/>`;
- if(a.tipo==='jet')face=`<ellipse cx="50" cy="58" rx="16" ry="17" fill="#E9B48A"/><ellipse cx="44" cy="53" rx="2.4" ry="2.8" fill="#1B2023"/><ellipse cx="56" cy="53" rx="2.4" ry="2.8" fill="#1B2023"/><path d="M45 65Q50 69 55 65" stroke="#1B2023" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M31 42C31 37 39 35 50 35S69 37 69 42V58H31Z" fill="${vis[0]}" opacity="${Math.min(vis[1],.55)}"/>`;
- if(a.tipo==='cross')face=`<path d="M30 46C30 40 38 38 50 38S70 40 70 46V58C70 62 67 64 63 64H37C33 64 30 62 30 58Z" fill="#E9B48A"/><rect x="28" y="40" width="44" height="15" rx="7.5" fill="#1B2023"/><rect x="31" y="42" width="38" height="11" rx="5.5" fill="${vis[0]}" opacity="${Math.max(vis[1],.8)}"/>${a.deco==='numero'?'':'<path d="M42 72h16M44 76h12" stroke='}"${dark(a.casco)?'#ffffff55':'#00000040'}" stroke-width="2.4" stroke-linecap="round"/><path d="M18 33C30 22 70 22 82 33L78 38C66 30 34 30 22 38Z" fill="${a.acento}"/>`;
- return `<svg viewBox="0 0 100 100" width="${size||48}" height="${size||48}" role="img" aria-label="Avatar de piloto" style="display:block;flex:none"><defs><clipPath id="${id}c"><path d="${shell}"/></clipPath><clipPath id="${id}o"><circle cx="50" cy="50" r="50"/></clipPath>
- <linearGradient id="${id}i" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#3B6FD9"/><stop offset=".5" stop-color="#9B4DD6"/><stop offset="1" stop-color="#29C4A9"/></linearGradient>
- <linearGradient id="${id}g" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#7A5A00"/><stop offset=".5" stop-color="#F2C200"/><stop offset="1" stop-color="#8A6400"/></linearGradient></defs>
- <g clip-path="url(#${id}o)"><rect width="100" height="100" fill="${a.fondo}"/>
- <path d="M12 104C14 82 30 72 50 72S86 82 88 104Z" fill="${a.chaqueta}"/><path d="M42 74L50 86 58 74" fill="none" stroke="${dark(a.chaqueta)?'#ffffff40':'#00000030'}" stroke-width="2.5"/>
- <path d="${shell}" fill="${a.casco}"/><g clip-path="url(#${id}c)">${deco}</g>
- <path d="M32 31C36 25 42 22 48 21" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none" stroke-linecap="round"/>${face}</g></svg>`;
+ a=Object.assign({},AV0,a||{});const id='av'+(++avN),u=s=>s.replace(/ID-/g,id+'-');
+ const dk=c=>['#1B2023','#2E363B','#1F4FA8','#7B1FA2','#C62828','#2E7D32','#586165'].includes(c);
+ const SH={integral:'M19 55C19 26 33 13 50 13S81 26 81 55V67C81 79 71 87 57 87H43C29 87 19 79 19 67Z',
+  jet:'M19 58C19 26 33 13 50 13S81 26 81 58V76L70 78V55C70 45 62 39 50 39S30 45 30 55V78L19 76Z',
+  cross:'M20 52C20 26 34 13 50 13S80 26 80 52L78 66C75 80 63 88 50 91 37 88 25 80 22 66Z'}[a.tipo]||'';
+ const V={clara:['url(#ID-vc)',.35],ahumada:['url(#ID-vs)',.94],iridiscente:['url(#ID-vi)',.9],dorada:['url(#ID-vg)',.93]}[a.visor]||['url(#ID-vs)',.94];
+ const ink=dk(a.acento)?'#fff':'#1B2023';
+ const deco={raya:`<rect x="44" y="0" width="12" height="100" fill="${a.acento}"/><rect x="42" y="0" width="2" height="100" fill="#fff" opacity=".5"/><rect x="56" y="0" width="2" height="100" fill="#fff" opacity=".5"/>`,
+  doble:`<rect x="37" y="0" width="7" height="100" fill="${a.acento}"/><rect x="56" y="0" width="7" height="100" fill="${a.acento}"/>`,
+  numero:`<g transform="translate(${a.tipo==='cross'?50:50} ${a.tipo==='cross'?79:24})"><circle r="${a.tipo==='cross'?7.5:8.5}" fill="${a.acento}" stroke="#fff" stroke-width="1.4"/><text y="3.8" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="11" text-anchor="middle" fill="${ink}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text></g>`,
+  estrellas:[[33,26,1],[67,26,1],[50,19,.8],[27,70,.9],[73,70,.9]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-5 1.5-1.6 5.2-1.5 2.3.9 3.2 4.6 0 2.5-3.2 4.6-2.3.9-5.2-1.5-1.5-1.6Z" fill="${a.acento}"/>`).join(''),
+  llamas:`<path d="M14 92C20 80 18 70 25 62 25 71 30 73 31 66 35 73 38 70 38 63 43 70 45 78 43 92ZM86 92C80 80 82 70 75 62 75 71 70 73 69 66 65 73 62 70 62 63 57 70 55 78 57 92Z" fill="${a.acento}"/>`,
+  cuadros:`<g fill="${a.acento}">${Array.from({length:30},(_,k)=>{const c=k%10,r=Math.floor(k/10);return (c+r)%2?'':`<rect x="${10+c*8}" y="${13+r*6}" width="8" height="6"/>`}).join('')}</g>`}[a.deco]||'';
+ const eyes=(y)=>`<g><ellipse cx="41" cy="${y}" rx="5.2" ry="6.2" fill="#fff"/><ellipse cx="59" cy="${y}" rx="5.2" ry="6.2" fill="#fff"/><circle cx="42" cy="${y+1}" r="3.4" fill="#2A1C14"/><circle cx="60" cy="${y+1}" r="3.4" fill="#2A1C14"/><circle cx="43.2" cy="${y-.4}" r="1.2" fill="#fff"/><circle cx="61.2" cy="${y-.4}" r="1.2" fill="#fff"/><path d="M35 ${y-8.5}Q41 ${y-11} 46 ${y-8.5}M54 ${y-8.5}Q59 ${y-11} 65 ${y-8.5}" stroke="#5A3A24" stroke-width="2" fill="none" stroke-linecap="round"/></g>`;
+ let front='';
+ if(a.tipo==='integral'){const W='M26 45C26 36 36 32 50 32S74 36 74 45L73 57C72 62 68 64 62 64H38C32 64 28 62 27 57Z';
+  front=`<path d="${W}" fill="#EDB98F"/>${eyes(48)}<circle cx="34" cy="57" r="3" fill="#F08A7A" opacity=".45"/><circle cx="66" cy="57" r="3" fill="#F08A7A" opacity=".45"/>
+  <path d="${W}" fill="${V[0]}" opacity="${V[1]}"/><g clip-path="url(#ID-w)"><path d="M58 30L70 30 54 66 42 66Z" fill="#fff" opacity=".28"/><path d="M73 30L77 30 61 66 57 66Z" fill="#fff" opacity=".2"/></g>
+  <path d="${W}" fill="none" stroke="#0006" stroke-width="1.6"/><circle cx="23.5" cy="51" r="3" fill="#0004"/><circle cx="76.5" cy="51" r="3" fill="#0004"/>
+  <rect x="41" y="70" width="18" height="3.4" rx="1.7" fill="#0005"/><rect x="43" y="75.5" width="14" height="3.4" rx="1.7" fill="#0005"/>`}
+ if(a.tipo==='jet'){front=`<path d="M30 52C30 44 38 38 50 38S70 44 70 52V66C70 76 61 82 50 82S30 76 30 66Z" fill="#EDB98F"/>${eyes(53)}<path d="M44 68Q50 73 56 68" stroke="#7A3A2A" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="35" cy="63" r="3" fill="#F08A7A" opacity=".45"/><circle cx="65" cy="63" r="3" fill="#F08A7A" opacity=".45"/>
+  <path d="M29 42C29 35 39 32 50 32S71 35 71 42V58C60 62 40 62 29 58Z" fill="${V[0]}" opacity="${Math.min(V[1],.5)}"/><path d="M56 33L66 34 55 60 46 60Z" fill="#fff" opacity=".22"/>`}
+ if(a.tipo==='cross'){front=`<path d="M29 42C29 37 38 35 50 35S71 37 71 42V60C71 64 67 66 62 66H38C33 66 29 64 29 60Z" fill="#EDB98F"/>
+  <rect x="25" y="39" width="50" height="19" rx="9.5" fill="#1B2023"/><rect x="28.5" y="42" width="43" height="13" rx="6.5" fill="${V[0]}"/><path d="M52 42L60 42 54 55 47 55Z" fill="#fff" opacity=".3"/>
+  <path d="M39 66H61L57 84C55 86 45 86 43 84Z" fill="#0003"/><rect x="45" y="72" width="10" height="2.6" rx="1.3" fill="#0005"/><rect x="45" y="77" width="10" height="2.6" rx="1.3" fill="#0005"/>
+  <path d="M12 30C27 15 73 15 88 30L84 39C70 28 30 28 16 39Z" fill="${a.acento}"/><path d="M12 30C27 15 73 15 88 30" stroke="#fff" stroke-opacity=".35" stroke-width="1.5" fill="none"/>`}
+ return u(`<svg viewBox="0 0 100 100" width="${size||48}" height="${size||48}" role="img" aria-label="Avatar de piloto" style="display:block;flex:none"><defs>
+ <clipPath id="ID-o"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="ID-c"><path d="${SH}"/></clipPath><clipPath id="ID-w"><path d="M26 45C26 36 36 32 50 32S74 36 74 45L73 57C72 62 68 64 62 64H38C32 64 28 62 27 57Z"/></clipPath>
+ <radialGradient id="ID-bg" cx=".5" cy=".35" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="ID-sh" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".38"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>
+ <linearGradient id="ID-vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A4448"/><stop offset="1" stop-color="#0E1113"/></linearGradient>
+ <linearGradient id="ID-vc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CFE8F5"/><stop offset="1" stop-color="#8FB8D0"/></linearGradient>
+ <linearGradient id="ID-vi" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#2F6FE0"/><stop offset=".5" stop-color="#9B4DD6"/><stop offset="1" stop-color="#21C7A8"/></linearGradient>
+ <linearGradient id="ID-vg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6B4E00"/><stop offset=".5" stop-color="#F5CB2A"/><stop offset="1" stop-color="#7A5800"/></linearGradient></defs>
+ <g clip-path="url(#ID-o)"><rect width="100" height="100" fill="${a.fondo}"/><rect width="100" height="100" fill="url(#ID-bg)"/>
+ <path d="M6 108C8 84 27 73 50 73S92 84 94 108Z" fill="${a.chaqueta}"/><ellipse cx="22" cy="92" rx="11" ry="9" fill="#000" opacity=".16"/><ellipse cx="78" cy="92" rx="11" ry="9" fill="#000" opacity=".16"/>
+ <path d="M50 80V104" stroke="${dk(a.chaqueta)?'#ffffff55':'#00000040'}" stroke-width="2"/><path d="M38 76L50 84 62 76" fill="none" stroke="${dk(a.chaqueta)?'#ffffff55':'#00000040'}" stroke-width="2.4" stroke-linejoin="round"/>
+ <ellipse cx="50" cy="${a.tipo==='cross'?91:87}" rx="24" ry="4" fill="#000" opacity=".22"/>
+ <path d="${SH}" fill="${a.casco}"/><g clip-path="url(#ID-c)">${deco}<rect width="100" height="100" fill="url(#ID-sh)"/></g>
+ <path d="M30 28C34 21 41 17 48 16" stroke="#fff" stroke-opacity=".7" stroke-width="3.2" fill="none" stroke-linecap="round"/><circle cx="27.5" cy="33" r="1.8" fill="#fff" opacity=".7"/>
+ ${front}<path d="${SH}" fill="none" stroke="#0005" stroke-width="1.4"/></g></svg>`);
 }
 /* Estadísticas y medallas (solo cuentan las motos propias, no la de ejemplo) */
 function stats(){
