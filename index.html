@@ -421,15 +421,22 @@ let svc=0;
 const WS={st:'idle',list:[],where:'',msg:'',q:'',pos:null};
 const isITV=()=>svc===6;
 function kmDist(a,b){const R=6371,t=x=>x*Math.PI/180,dl=t(b.lat-a.lat),dn=t(b.lon-a.lon),h=Math.sin(dl/2)**2+Math.cos(t(a.lat))*Math.cos(t(b.lat))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+const OVP=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+async function ovp(q){
+ for(let k=0;k<2;k++)for(const u of OVP){
+  const c=new AbortController(),tm=setTimeout(()=>c.abort(),12000);
+  try{const r=await fetch(u+'?data='+encodeURIComponent(q),{signal:c.signal});clearTimeout(tm);if(!r.ok)continue;const x=await r.text();if(x.trim()[0]!=='{')continue;return JSON.parse(x)}catch(e){clearTimeout(tm)}
+ }
+ throw new Error('overpass');
+}
 async function wsFind(pos,where){
  WS.st='busy';WS.msg='';WS.pos=pos;WS.where=where;render();
- const q=(R)=>isITV()?`[out:json][timeout:20];nwr["amenity"="vehicle_inspection"](around:${R},${pos.lat},${pos.lon});out center tags 40;`
-  :`[out:json][timeout:20];(nwr["shop"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="motorcycle"](around:${R},${pos.lat},${pos.lon});nwr["craft"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="car_repair"]["service:vehicle:motorcycle"="yes"](around:${R},${pos.lat},${pos.lon}););out center tags 60;`;
+ const q=(R)=>isITV()?`[out:json][timeout:15];nwr["amenity"="vehicle_inspection"](around:${R},${pos.lat},${pos.lon});out center tags 40;`
+  :`[out:json][timeout:15];(nwr["shop"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="motorcycle"](around:${R},${pos.lat},${pos.lon});nwr["craft"="motorcycle_repair"](around:${R},${pos.lat},${pos.lon});nwr["shop"="car_repair"]["service:vehicle:motorcycle"="yes"](around:${R},${pos.lat},${pos.lon}););out center tags 60;`;
  try{
   let L=[];
-  for(const R of [8000,20000,40000]){
-   const res=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(q(R)),headers:{'Content-Type':'application/x-www-form-urlencoded'}});
-   if(!res.ok)throw new Error('http');const j=await res.json();
+  for(const R of [12000,40000]){
+   const j=await ovp(q(R));
    L=(j.elements||[]).map(e=>{const t=e.tags||{},c=e.center||e;return{n:t.name||t.brand||'',lat:c.lat,lon:c.lon,
     dir:[t['addr:street'],t['addr:housenumber']].filter(Boolean).join(' ')+(t['addr:city']?', '+t['addr:city']:''),
     tel:(t.phone||t['contact:phone']||'').split(';')[0].trim(),web:(t.website||t['contact:website']||'').split(';')[0].trim(),
