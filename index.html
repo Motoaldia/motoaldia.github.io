@@ -124,6 +124,25 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 .plate.pl-neon{--plate:#120A22;--plateink:#5CF2FF;border-color:#FF2D95;box-shadow:0 0 14px #FF2D95,inset 0 0 10px #5CF2FF55}.plate.pl-neon i{background:#FF2D95}.plate.pl-neon input{text-shadow:0 0 8px #5CF2FF}
 .plate.pl-carbon{--plateink:#fff;background:repeating-linear-gradient(45deg,#1B2023 0 4px,#2E363B 4px 8px);border-color:#C62828}.plate.pl-carbon i{background:#C62828}
 .plate.pl-oro{--plate:#E0B13A;--plateink:#2A1C00;background:linear-gradient(135deg,#FFF1A8,#E0A800 45%,#8A6400 70%,#F5CB2A);border-color:#8A6400}.plate.pl-oro i{background:#2A1C00;color:#F5CB2A}
+
+.mplate{position:relative;display:grid;grid-template-columns:auto 1fr;width:150px;height:108px;border-radius:12px;border:3px solid var(--plateink,#1B2023);background:var(--plate,#F7F8F6);overflow:hidden;cursor:text;transform:rotate(-2deg);box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 0 0 2px rgba(255,255,255,.55);transition:transform .2s;--plate:#F7F8F6;--plateink:#1B2023}
+.mplate:focus-within{transform:rotate(0) scale(1.04);box-shadow:0 0 0 3px var(--sign),0 8px 18px rgba(0,0,0,.22)}
+.mplate i{background:#1F4FA8;color:#fff;width:24px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding:6px 0;font-style:normal;font:700 11px/1 Barlow,sans-serif;z-index:1}
+.mplate i b{writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.06em}
+.mpl{display:grid;align-content:center;justify-items:center;z-index:1}
+.mpl span{font:700 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;color:var(--plateink)}
+.mpl span.ph{opacity:.28}
+.mplate .pin{position:absolute;inset:0;opacity:0;font-size:16px;z-index:3;cursor:text;width:100%;height:100%;border:0}
+.mplate .shine{position:absolute;inset:0;pointer-events:none;z-index:2;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.5) 50%,transparent 65%);background-size:250% 100%;animation:pshine 4.5s ease-in-out infinite}
+.ptap{display:block;margin-top:6px}
+.mplate.pl-retro{--plate:#15191B;--plateink:#F4F4F4;border-color:#ECEFEA}.mplate.pl-retro i{background:#15191B;border-right:2px solid #ECEFEA}
+.mplate.pl-racing{--plate:#F2C200;--plateink:#15191B}.mplate.pl-racing i{background:repeating-conic-gradient(#15191B 0 25%,#fff 0 50%) 0 0/10px 10px;text-shadow:0 0 3px #000}
+.mplate.pl-neon{--plate:#120A22;--plateink:#5CF2FF;border-color:#FF2D95;box-shadow:0 0 16px #FF2D95,inset 0 0 12px #5CF2FF55}.mplate.pl-neon i{background:#FF2D95}.mplate.pl-neon .mpl span{text-shadow:0 0 8px #5CF2FF}
+.mplate.pl-carbon{--plateink:#fff;background:repeating-linear-gradient(45deg,#1B2023 0 4px,#2E363B 4px 8px);border-color:#C62828}.mplate.pl-carbon i{background:#C62828}
+.mplate.pl-oro{--plateink:#2A1C00;background:linear-gradient(135deg,#FFF1A8,#E0A800 45%,#8A6400 70%,#F5CB2A);border-color:#8A6400}.mplate.pl-oro i{background:#2A1C00;color:#F5CB2A}
+.mplate.pl-palmeras{--plateink:#fff;background:linear-gradient(180deg,#FF5FA2 0%,#FF8A5B 55%,#FFC65C 100%);border-color:#1B0B2E}.mplate.pl-palmeras i{background:#1B0B2E;color:#FFC65C}.mplate.pl-palmeras .mpl span{text-shadow:0 2px 0 #1B0B2E,0 0 10px rgba(27,11,46,.5)}
+.mplate .palms{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+@media (prefers-reduced-motion:reduce){.mplate .shine{animation:none}}
 </style>
 </head>
 <body>
@@ -403,21 +422,153 @@ function tstat(m,t){
  if(t.mo){const d=pd(last.f);d.setMonth(d.getMonth()+t.mo);const left=Math.round((d-pd(today()))/864e5);p=Math.max(p,1-left/(t.mo*30.4));txt.push(left>0?(left<=60?left+' días':'hasta '+d.toLocaleDateString('es-ES',{month:'short',year:'numeric'})):'vencida hace '+(-left)+' días')}
  return{p:Math.max(0,p),txt:txt.join(' · '),last};
 }
-function motoIco(k,col,sz,mods){mods=mods||'';col=col||'#E8392F';const W=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#15191B"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="#9AA5A8"/><circle cx="${x}" cy="${y}" r="${r*.18}" fill="#15191B"/>`;
- const d=(c)=>`fill="${c}"`,dk='#2A3033',mt='#C9CFCB';let s='';
- if(k==='sport')s=`${W(15,31,8.5)}${W(51,31,8.5)}<path d="M15 31 L30 25" stroke="${mt}" stroke-width="3"/><path d="M50 31 L45 15" stroke="#D4A017" stroke-width="2.6"/><rect x="25" y="21" width="12" height="8" rx="2" ${d(dk)}/><path d="M6 15 L20 17 L26 19 L20 21 L9 19Z" ${d(col)}/><path d="M16 16 L28 17 L28 19 L17 19Z" ${d(dk)}/><path d="M26 18 Q31 11 38 12 L42 16 L39 20 L27 20Z" ${d(col)}/><path d="M36 19 L45 12 Q51 11 54 15 L57 20 Q55 26 47 27 L38 28 L35 24Z" ${d(col)}/><path d="M45 11 Q50 7 54 9 L55 14 L49 12Z" fill="#9FD6F0"/><path d="M53 15 L58 18 L56 20 L52 18Z" fill="#FFF3B0"/><path d="M38 24 L54 19" stroke="#fff" stroke-width="1.4" opacity=".8"/>`;
- if(k==='naked')s=`${W(15,31,8.5)}${W(51,31,8.5)}<path d="M15 31 L30 25" stroke="${mt}" stroke-width="3"/><path d="M50 31 L44 13" stroke="${mt}" stroke-width="2.6"/><rect x="25" y="20" width="14" height="9" rx="2" ${d(dk)}/><path d="M27 21 L20 30 L12 30" stroke="${mt}" stroke-width="2" fill="none"/><path d="M8 15 L20 17 L24 19 L10 19Z" ${d(col)}/><path d="M17 16 L28 16 L28 18.5 L17 18.5Z" ${d(dk)}/><path d="M26 17 Q31 10 40 12 L43 17 L40 20 L27 20Z" ${d(col)}/><path d="M30 13 Q34 11 38 12" stroke="#fff" stroke-width="1.2" opacity=".6" fill="none"/><circle cx="47" cy="15" r="3.2" ${d(dk)}/><circle cx="47.6" cy="15" r="2" fill="#FFF3B0"/><path d="M40 10 L46 9" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`;
- if(k==='custom')s=`${W(14,31,8)}${W(53,31,8)}<path d="M14 31 L28 27" stroke="${mt}" stroke-width="3"/><path d="M53 31 L44 12" stroke="${mt}" stroke-width="2.4"/><path d="M25 21 L33 21 L34 29 L24 29Z" ${d(dk)}/><path d="M27 21 L24 14 M31 21 L33 14" stroke="${mt}" stroke-width="2.2"/><path d="M6 21 Q12 16 20 20 L24 22 L20 24 L8 24Z" ${d(dk)}/><path d="M5 20 Q10 18 14 19" stroke="${col}" stroke-width="3" fill="none"/><path d="M27 19 Q32 12 40 15 L41 19 L28 21Z" ${d(col)}/><path d="M42 7 L46 6 L45 11" stroke="${dk}" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="48" cy="15" r="3" fill="#FFF3B0" stroke="${mt}" stroke-width="1.2"/><path d="M33 28 L8 30" stroke="${mt}" stroke-width="2.2"/><path d="M48 23 Q53 20 58 24" stroke="${col}" stroke-width="2.6" fill="none"/>`;
- if(k==='trail')s=`${W(14,30,9.5)}${W(52,30,9.5)}<path d="M14 30 L30 23" stroke="${mt}" stroke-width="3"/><path d="M51 30 L45 11" stroke="#D4A017" stroke-width="2.6"/><rect x="25" y="18" width="12" height="9" rx="2" ${d(dk)}/><path d="M8 11 L20 14 L22 17 L10 16Z" ${d(col)}/><path d="M17 13 L30 13 L30 15.5 L17 15.5Z" ${d(dk)}/><path d="M27 15 Q32 7 41 9 L44 15 L41 18 L28 18Z" ${d(col)}/><path d="M44 9 L50 4 L53 6 L48 11Z" fill="#9FD6F0"/><path d="M46 14 L57 18 L52 20 L46 18Z" ${d(col)}/><rect x="45" y="11" width="5" height="4" rx="1" fill="#FFF3B0"/><rect x="20" y="17" width="6" height="6" rx="1" ${d(dk)}/>`;
- if(k==='scooter')s=`${W(16,33,6.5)}${W(49,33,6.5)}<path d="M8 28 Q8 19 18 19 L28 20 Q31 21 32 24 L34 28 L42 28 L40 14 Q40 9 44 8 L47 8 L46 11 Q43 13 44 18 L47 28 Q48 32 44 32 L12 32 Q8 32 8 28Z" ${d(col)}/><path d="M10 19 Q17 16 28 18 Q29 21 27 21 L11 22Z" ${d(dk)}/><path d="M42 7 L46 3 M41 4 L50 3" stroke="${dk}" stroke-width="2" stroke-linecap="round"/><path d="M45 12 L49 13 L48 16 L45 15Z" fill="#FFF3B0"/><path d="M14 26 Q22 24 30 26" stroke="#fff" stroke-width="1.4" opacity=".6" fill="none"/>`;
- if(k==='cross')s=`${W(14,30,9.5)}${W(53,30,9.5)}<path d="M14 30 L30 22" stroke="${mt}" stroke-width="2.6"/><path d="M52 30 L45 9" stroke="#D4A017" stroke-width="2.6"/><rect x="26" y="18" width="10" height="9" rx="2" ${d(dk)}/><path d="M34 23 L18 18 L12 13" stroke="${mt}" stroke-width="2" fill="none"/><path d="M6 10 L20 14 L22 16 L14 16Z" ${d(col)}/><path d="M14 12 L36 12 L37 14.5 L15 14.5Z" ${d(dk)}/><path d="M29 15 L33 8 L42 9 L42 15Z" ${d(col)}/><path d="M45 9 L50 6 L52 8 L47 11Z" fill="#fff"/><path d="M44 6 L60 10 L58 12 L46 9Z" ${d(col)}/><path d="M36 9 L46 7" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/>`;
- if(mods.includes('bags'))s+=`<rect x="4" y="19" width="15" height="9" rx="3" fill="${dk}" stroke="${col}" stroke-width="1.2"/>`;
- if(mods.includes('top'))s+=`<rect x="2" y="7" width="12" height="9" rx="2.5" fill="${dk}"/>`;
- if(mods.includes('screen'))s+=`<path d="M44 12 L49 1 L54 3 L50 13Z" fill="#9FD6F0" opacity=".9"/>`;
- if(mods.includes('num'))s+=`<ellipse cx="48" cy="21" rx="4" ry="3.2" fill="#fff"/><text x="48" y="23" font-size="4.5" text-anchor="middle" font-family="Arial" font-weight="700" fill="#15191B">46</text>`;
- if(mods.includes('road'))s=s.replace(/r="9\.5"/g,'r="8.5"');
- if(mods.includes('low'))s=`<g transform="translate(0 2) scale(1 .94)">${s}</g>`;
- return `<svg viewBox="0 0 64 42" width="${sz||56}" height="${Math.round((sz||56)*42/64)}" aria-hidden="true">${s}</svg>`}
+/* Dibujo paramétrico de motos (vista lateral, mirando a la derecha). viewBox 0 0 96 60, suelo en y=57. */
+const BIKES={
+ r:{w:[12,12],h:0,fair:'full',tank:'sport',seat:'sport',tail:'sharp',bar:'clip',ex:'under',light:'sharp',screen:'sport'},
+ rr:{w:[12,12],h:0,fair:'full',tank:'sport',seat:'sport',tail:'sharp',bar:'clip',ex:'upshort',light:'sharp',screen:'sport',wing:1,stripe:1},
+ sporttour:{w:[12,12],h:0,fair:'half',tank:'sport',seat:'flat',tail:'mid',bar:'flat',ex:'side',light:'sharp',screen:'mid',bags:'hard'},
+ naked:{w:[12,12],h:0,tank:'muscle',seat:'step',tail:'sharp',bar:'flat',ex:'under',light:'roundmod'},
+ streetfighter:{w:[12,12],h:-1,tank:'muscle',seat:'step',tail:'up',bar:'flat',ex:'upshort',light:'sharpnaked',shroud:1},
+ hypernaked:{w:[12,12],h:-1,tank:'muscle',seat:'step',tail:'up',bar:'flat',ex:'upshort',light:'sharpnaked',shroud:1,wing:1,belly:1,screen:'fly'},
+ cafe:{w:[12,12],h:1,tank:'classic',seat:'hump',tail:'round',bar:'clip',ex:'megaphone',light:'round',spoke:1,fair:'bubble'},
+ scrambler:{w:[12.5,12.5],h:-1,tank:'classic',seat:'flatlong',tail:'short',bar:'wide',ex:'high',light:'round',spoke:1,ffender:'high',knobby:1},
+ neoretro:{w:[12,12],h:0,tank:'classic',seat:'flatlong',tail:'round',bar:'flat',ex:'side',light:'round'},
+ cruiser:{w:[12,12],h:3,long:4,tank:'tear',seat:'stepped',tail:'none',rfender:'long',bar:'pull',ex:'twin',light:'round',vtwin:1,rake:1},
+ bobber:{w:[12,12],h:4,long:2,tank:'tear',seat:'solo',tail:'none',rfender:'short',bar:'flatlow',ex:'twin',light:'round',vtwin:1,fat:1},
+ chopper:{w:[12,11],h:3,long:12,tank:'tearsmall',seat:'stepped',tail:'none',rfender:'short',bar:'ape',ex:'twinup',light:'round',vtwin:1,rake:3,sissy:1},
+ bagger:{w:[12,12],h:3,long:4,tank:'tear',seat:'stepped',tail:'none',rfender:'long',bar:'pull',ex:'twin',light:'round',vtwin:1,rake:1,fair:'batwing',bags:'saddle'},
+ trail:{w:[13.5,12.5],h:-3,tank:'trail',seat:'flathigh',tail:'mid',bar:'wide',ex:'upshort',light:'trail',beak:1,screen:'mid'},
+ maxitrail:{w:[13.5,12.5],h:-3,tank:'trail',seat:'flathigh',tail:'mid',bar:'wide',ex:'upshort',light:'trail',beak:1,screen:'tall',bags:'hard',top:1,crash:1},
+ adventure:{w:[14,13],h:-5,tank:'trail',seat:'flathigh',tail:'short',bar:'wide',ex:'high',light:'rally',beak:1,screen:'rally',spoke:1,knobby:1,skid:1},
+ touring:{w:[12,12],h:1,tank:'sport',seat:'touring',tail:'mid',bar:'flat',ex:'side',light:'sharp',fair:'tour',screen:'tall',bags:'hard',top:'rest'},
+ sporttouring:{w:[12,12],h:0,tank:'sport',seat:'flat',tail:'mid',bar:'flat',ex:'side',light:'sharp',fair:'half',screen:'mid',bags:'hard'},
+ motocross:{w:[14,12.5],h:-6,tank:'mx',seat:'mx',tail:'mx',bar:'wide',ex:'mx',light:'none',ffender:'mx',spoke:1,knobby:1,num:1},
+ enduro:{w:[14,12.5],h:-6,tank:'mx',seat:'mx',tail:'mx',bar:'wide',ex:'mx',light:'enduro',ffender:'mx',spoke:1,knobby:1,num:1,guards:1},
+ motard:{w:[11.5,11.5],h:-4,tank:'mx',seat:'mx',tail:'mx',bar:'wide',ex:'mx',light:'enduro',ffender:'mxlow',num:1},
+ scooter:{scoot:'std'},maxiscooter:{scoot:'maxi'},ciclomotor:{scoot:'mini'}
+};
+function bikeSVG(sub,col,sz){
+ const B=BIKES[sub]||BIKES.naked;col=col||'#E8392F';
+ const dk='#2A3033',dk2='#15191B',mt='#C9CFCB',gold='#D4A017',glass='#9FD6F0',lamp='#FFF3B0';
+ const sh=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k)));return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
+ const cd=sh(col,.72),cl=sh(col,1.35);
+ let o='';
+ const wheel=(x,y,r,o2={})=>{let s=`<circle cx="${x}" cy="${y}" r="${r}" fill="${dk2}"/>`;
+  if(o2.knobby)for(let k=0;k<16;k++){const a=k*Math.PI/8;s+=`<rect x="${x+Math.cos(a)*(r-.6)-1}" y="${y+Math.sin(a)*(r-.6)-1}" width="2" height="2" fill="${dk2}" transform="rotate(${a*180/Math.PI} ${x+Math.cos(a)*(r-.6)} ${y+Math.sin(a)*(r-.6)})"/>`}
+  const ri=r*(o2.fat?.58:.68);s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="${o2.spoke?'#3A4448':'#3A4448'}"/>`;
+  if(o2.spoke){for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<path d="M${x} ${y}L${x+Math.cos(a)*ri} ${y+Math.sin(a)*ri}" stroke="${mt}" stroke-width=".5"/>`}s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="none" stroke="${mt}" stroke-width="1"/>`}
+  else{for(let k=0;k<3;k++){const a=k*2*Math.PI/3-Math.PI/2;s+=`<path d="M${x+Math.cos(a)*2} ${y+Math.sin(a)*2}L${x+Math.cos(a)*ri} ${y+Math.sin(a)*ri}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`}s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="none" stroke="${mt}" stroke-width=".8"/>`}
+  return s+`<circle cx="${x}" cy="${y}" r="2.2" fill="${mt}"/>`};
+ if(B.scoot){
+  const mx=B.scoot==='maxi',mn=B.scoot==='mini',r=mx?10:mn?8.5:9,rx=20,fx=mx?76:mn?70:74,y=57-r;
+  o+=`<ellipse cx="48" cy="57.5" rx="40" ry="1.6" fill="#000" opacity=".2"/>`+wheel(rx,y,r)+wheel(fx,y,r);
+  if(mx){o+=`<path d="M8 44Q8 30 22 29L44 29Q50 30 52 36L56 44H66L64 24Q63 15 70 12L76 11L80 44Q82 50 74 50H16Q8 50 8 44Z" fill="${col}"/><path d="M12 30Q22 25 44 27Q46 31 42 32L14 34Z" fill="${dk}"/><path d="M14 31Q12 26 18 24L22 28Z" fill="${dk}"/><path d="M64 14L70 2L76 4L72 15Z" fill="${glass}" opacity=".85"/><rect x="2" y="18" width="14" height="10" rx="3" fill="${dk}"/><path d="M74 16L82 19L80 23L74 21Z" fill="${lamp}"/><path d="M20 40Q34 36 48 39" stroke="${cl}" stroke-width="1.5" fill="none"/>`}
+  else if(mn){o+=`<path d="M12 46Q12 34 24 34L34 35Q38 36 40 42L44 46H54L52 26Q52 20 58 18L62 18L66 46Q67 50 62 50H18Q12 50 12 46Z" fill="${col}"/><path d="M14 35Q22 31 34 33Q35 36 32 37L16 38Z" fill="${dk}"/><circle cx="62" cy="22" r="3.2" fill="${lamp}" stroke="${mt}" stroke-width="1"/><path d="M58 15L60 11M55 12L65 11" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/><path d="M18 44Q28 41 38 43" stroke="${cl}" stroke-width="1.3" fill="none"/>`}
+  else{o+=`<path d="M8 44Q8 32 20 31L34 32Q38 33 40 38L43 44H56L54 22Q54 15 60 13L64 13L68 44Q69 50 62 50H14Q8 50 8 44Z" fill="${col}"/><path d="M10 32Q20 28 34 30Q36 33 32 34L12 35Z" fill="${dk}"/><path d="M58 11L62 5M56 6L68 5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/><path d="M62 17L69 19L68 22L62 21Z" fill="${lamp}"/><path d="M16 42Q28 38 40 41" stroke="${cl}" stroke-width="1.5" fill="none"/>`}
+  return `<svg viewBox="0 0 96 60" width="${sz||64}" height="${Math.round((sz||64)*60/96)}" aria-hidden="true">${o}</svg>`;
+ }
+ const h=B.h||0,L=B.long||0,rw=B.w[1],fw=B.w[0],rx=22-L/2,fx=72+L/2,ry=57-rw,fy=57-fw;
+ const Y=v=>v+h; // desplaza la carrocería según la altura
+ const piv=[40,Y(41)],head=[fx-12-(B.rake||0)*2,Y(18)];
+ o+=`<ellipse cx="48" cy="57.5" rx="42" ry="1.6" fill="#000" opacity=".2"/>`;
+ // escapes por detrás de la rueda
+ if(B.ex==='side')o+=`<path d="M46 ${Y(44)}L22 ${Y(41)}" stroke="${mt}" stroke-width="2.4"/><rect x="${rx-6}" y="${Y(36)}" width="16" height="5" rx="2.5" fill="${mt}" transform="rotate(-6 ${rx+2} ${Y(38)})"/>`;
+ if(B.ex==='megaphone')o+=`<path d="M46 ${Y(44)}L18 ${Y(40)}" stroke="${mt}" stroke-width="2.4"/><path d="M14 ${Y(37)}L26 ${Y(38.5)}L26 ${Y(42)}L14 ${Y(42.5)}Z" fill="${mt}"/>`;
+ if(B.ex==='twin')o+=`<path d="M44 ${Y(43)}L8 ${Y(46)}M46 ${Y(46)}L10 ${Y(49)}" stroke="${mt}" stroke-width="2.2" stroke-linecap="round"/>`;
+ if(B.ex==='twinup')o+=`<path d="M44 ${Y(42)}L14 ${Y(40)}L6 ${Y(35)}M46 ${Y(45)}L16 ${Y(44)}L8 ${Y(39)}" stroke="${mt}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+ if(B.ex==='high')o+=`<path d="M44 ${Y(38)}L34 ${Y(30)}L18 ${Y(28)}" stroke="${mt}" stroke-width="2.4" fill="none"/><rect x="12" y="${Y(25)}" width="12" height="5" rx="2.5" fill="${mt}"/>`;
+ if(B.ex==='mx')o+=`<path d="M46 ${Y(36)}Q40 ${Y(30)} 30 ${Y(28)}L18 ${Y(26)}" stroke="${mt}" stroke-width="2.6" fill="none"/><rect x="10" y="${Y(23)}" width="13" height="5" rx="2.5" fill="${mt}"/>`;
+ // ruedas
+ o+=wheel(rx,ry,rw,{spoke:B.spoke,knobby:B.knobby,fat:B.fat})+wheel(fx,fy,fw,{spoke:B.spoke,knobby:B.knobby,fat:B.fat});
+ // basculante y cadena
+ o+=`<path d="M${rx} ${ry}L${piv[0]} ${piv[1]}" stroke="${mt}" stroke-width="3.4" stroke-linecap="round"/><path d="M${rx} ${ry-3}L${piv[0]+2} ${piv[1]-1}" stroke="${dk}" stroke-width=".8"/>`;
+ // horquilla
+ o+=`<path d="M${fx} ${fy}L${head[0]} ${head[1]}" stroke="${B.ffender==='mx'||B.long?mt:gold}" stroke-width="${B.ffender==='mx'?3.4:3}" stroke-linecap="round"/>`;
+ // motor
+ if(B.vtwin){o+=`<rect x="38" y="${Y(38)}" width="16" height="10" rx="2" fill="${dk}"/><path d="M40 ${Y(38)}L36 ${Y(29)}L42 ${Y(27)}L45 ${Y(37)}ZM48 ${Y(37)}L52 ${Y(27)}L58 ${Y(29)}L53 ${Y(38)}Z" fill="${mt}"/><path d="M37 ${Y(31)}h5M37.6 ${Y(33)}h5M52 ${Y(31)}h5M51.4 ${Y(33)}h5" stroke="${dk}" stroke-width=".7"/>`}
+ else o+=`<rect x="38" y="${Y(33)}" width="17" height="12" rx="2.5" fill="${dk}"/><path d="M40 ${Y(36)}h13M40 ${Y(39)}h13" stroke="${dk2}" stroke-width=".8"/><circle cx="${piv[0]+1}" cy="${piv[1]}" r="2" fill="${mt}"/>`;
+ if(B.ex==='under')o+=`<path d="M45 ${Y(45)}L38 ${Y(48)}L30 ${Y(48)}" stroke="${mt}" stroke-width="2.4" fill="none"/><rect x="28" y="${Y(46)}" width="9" height="4" rx="1.5" fill="${dk2}"/>`;
+ if(B.ex==='upshort')o+=`<path d="M45 ${Y(45)}L36 ${Y(44)}" stroke="${mt}" stroke-width="2.4"/><path d="M26 ${Y(38)}L37 ${Y(41)}L36 ${Y(45)}L25 ${Y(42)}Z" fill="${dk2}" stroke="${mt}" stroke-width=".8"/>`;
+ // guardabarros
+ if(B.rfender==='long')o+=`<path d="M${rx-rw-1} ${ry+2}A${rw+2} ${rw+2} 0 0 1 ${rx+rw*.6} ${ry-rw-1}" stroke="${col}" stroke-width="4" fill="none"/>`;
+ if(B.rfender==='short')o+=`<path d="M${rx-rw*.7} ${ry-rw*.6}A${rw+1.5} ${rw+1.5} 0 0 1 ${rx+rw*.5} ${ry-rw-1}" stroke="${col}" stroke-width="3" fill="none"/>`;
+ if(B.ffender==='high'||B.ffender==='mx')o+=`<path d="M${head[0]-3} ${Y(B.ffender==='mx'?26:30)}L${fx+16} ${Y(B.ffender==='mx'?29:33)}L${fx+14} ${Y(B.ffender==='mx'?32:35)}L${head[0]} ${Y(B.ffender==='mx'?29:32)}Z" fill="${B.ffender==='mx'?'#fff':col}"/>`;
+ else if(!B.scoot)o+=`<path d="M${fx-fw*.8} ${fy-fw*.5}A${fw+1.5} ${fw+1.5} 0 0 1 ${fx+fw*.7} ${fy-fw*.7}" stroke="${B.ffender==='mxlow'?'#fff':col}" stroke-width="2.6" fill="none"/>`;
+ // colín / subchasis
+ if(B.tail==='sharp')o+=`<path d="M38 ${Y(26)}L10 ${Y(19)}L14 ${Y(24)}L30 ${Y(30)}Z" fill="${col}"/><path d="M10 ${Y(19)}l3 .6l-1 1.6Z" fill="#FF3B30"/>`;
+ if(B.tail==='up')o+=`<path d="M38 ${Y(27)}L8 ${Y(15)}L10 ${Y(19)}L30 ${Y(30)}Z" fill="${col}"/><path d="M8 ${Y(15)}l3 .4l-.6 1.6Z" fill="#FF3B30"/>`;
+ if(B.tail==='mid')o+=`<path d="M38 ${Y(26)}L12 ${Y(22)}L12 ${Y(27)}L32 ${Y(30)}Z" fill="${col}"/><rect x="10" y="${Y(23)}" width="3" height="2" fill="#FF3B30"/>`;
+ if(B.tail==='round')o+=`<path d="M38 ${Y(28)}L16 ${Y(27)}Q11 ${Y(27)} 12 ${Y(31)}L36 ${Y(32)}Z" fill="${dk}"/>`;
+ if(B.tail==='short')o+=`<path d="M38 ${Y(28)}L18 ${Y(26)}L18 ${Y(29)}L36 ${Y(31)}Z" fill="${dk}"/>`;
+ if(B.tail==='mx')o+=`<path d="M40 ${Y(26)}L8 ${Y(20)}L10 ${Y(23)}L34 ${Y(30)}Z" fill="#fff"/><path d="M28 ${Y(30)}L36 ${Y(26)}L36 ${Y(32)}Z" fill="${col}"/>`;
+ // asiento
+ const seat={sport:`<path d="M24 ${Y(24)}L42 ${Y(25.5)}L44 ${Y(28)}L26 ${Y(27)}Z" fill="${dk2}"/><path d="M14 ${Y(21)}L24 ${Y(22.6)}L24 ${Y(24.4)}L15 ${Y(23)}Z" fill="${dk2}"/>`,
+  flat:`<path d="M16 ${Y(23)}L44 ${Y(25)}L45 ${Y(28)}L18 ${Y(27)}Z" fill="${dk2}"/>`,
+  step:`<path d="M26 ${Y(25)}L42 ${Y(26.5)}L44 ${Y(29)}L27 ${Y(28)}Z" fill="${dk2}"/><path d="M14 ${Y(21.6)}L25 ${Y(23)}L25 ${Y(25)}L15 ${Y(23.6)}Z" fill="${dk2}"/>`,
+  hump:`<path d="M24 ${Y(26)}L42 ${Y(27)}L42 ${Y(29.5)}L24 ${Y(29)}Z" fill="${dk2}"/><path d="M13 ${Y(29)}Q13 ${Y(22)} 20 ${Y(23)}Q24 ${Y(24)} 24 ${Y(29)}Z" fill="${col}"/>`,
+  flatlong:`<path d="M16 ${Y(26)}L44 ${Y(26.5)}Q46 ${Y(27)} 45 ${Y(29.5)}L17 ${Y(29.5)}Q14 ${Y(29)} 16 ${Y(26)}Z" fill="${dk2}"/><path d="M17 ${Y(27.5)}L44 ${Y(28)}" stroke="#555" stroke-width=".5"/>`,
+  stepped:`<path d="M26 ${Y(32)}Q32 ${Y(35)} 42 ${Y(31)}L44 ${Y(34)}Q34 ${Y(38)} 26 ${Y(35)}Z" fill="${dk2}"/><path d="M14 ${Y(29)}Q20 ${Y(28)} 26 ${Y(31)}L26 ${Y(34)}Q20 ${Y(32)} 14 ${Y(32)}Z" fill="${dk2}"/>`,
+  solo:`<path d="M30 ${Y(32)}Q35 ${Y(34)} 42 ${Y(31)}L43 ${Y(34)}Q36 ${Y(37)} 30 ${Y(35)}Z" fill="#5A3A24"/><path d="M33 ${Y(35)}l-1 4M37 ${Y(35.5)}l-.4 4" stroke="${mt}" stroke-width="1"/>`,
+  touring:`<path d="M14 ${Y(22)}L44 ${Y(24)}L45 ${Y(28)}L16 ${Y(27)}Z" fill="${dk2}"/><path d="M14 ${Y(22)}Q12 ${Y(16)} 16 ${Y(15)}L19 ${Y(22)}Z" fill="${dk2}"/>`,
+  flathigh:`<path d="M16 ${Y(22)}L44 ${Y(24)}L45 ${Y(27)}L17 ${Y(26)}Z" fill="${dk2}"/>`,
+  mx:`<path d="M14 ${Y(20)}L46 ${Y(23)}L46 ${Y(25.5)}L15 ${Y(22.6)}Z" fill="${dk2}"/>`}[B.seat]||'';
+ o+=seat;
+ if(B.sissy)o+=`<path d="M14 ${Y(30)}L10 ${Y(14)}" stroke="${mt}" stroke-width="2" stroke-linecap="round"/><rect x="7" y="${Y(13)}" width="6" height="6" rx="2" fill="${dk2}"/>`;
+ // depósito
+ const tank={sport:`<path d="M42 ${Y(24)}Q48 ${Y(14)} 58 ${Y(15)}L62 ${Y(20)}L58 ${Y(28)}L44 ${Y(29)}Z" fill="${col}"/><path d="M46 ${Y(20)}Q50 ${Y(16)} 56 ${Y(16.5)}" stroke="${cl}" stroke-width="1.4" fill="none"/>`,
+  muscle:`<path d="M42 ${Y(25)}Q46 ${Y(15)} 58 ${Y(15)}Q63 ${Y(16)} 63 ${Y(22)}L60 ${Y(29)}L44 ${Y(30)}Z" fill="${col}"/><path d="M57 ${Y(17)}L62 ${Y(23)}L58 ${Y(30)}" fill="none" stroke="${cd}" stroke-width="1.2"/><path d="M46 ${Y(19)}Q50 ${Y(16)} 56 ${Y(16)}" stroke="${cl}" stroke-width="1.4" fill="none"/>`,
+  classic:`<path d="M42 ${Y(27)}Q44 ${Y(19)} 54 ${Y(19)}Q62 ${Y(19)} 62 ${Y(25)}L60 ${Y(29)}L44 ${Y(29.5)}Z" fill="${col}"/><path d="M46 ${Y(24)}h12" stroke="#fff" stroke-width="1.6" opacity=".8"/><circle cx="53" cy="${Y(25.5)}" r="1.4" fill="${mt}"/>`,
+  tear:`<path d="M44 ${Y(31)}Q46 ${Y(23)} 56 ${Y(23)}Q63 ${Y(24)} 62 ${Y(29)}L46 ${Y(33)}Z" fill="${col}"/><path d="M48 ${Y(26)}Q53 ${Y(24)} 58 ${Y(24.5)}" stroke="${cl}" stroke-width="1.3" fill="none"/>`,
+  tearsmall:`<path d="M44 ${Y(31)}Q47 ${Y(25)} 54 ${Y(25)}Q59 ${Y(26)} 58 ${Y(29.5)}L46 ${Y(32.5)}Z" fill="${col}"/>`,
+  trail:`<path d="M40 ${Y(22)}Q44 ${Y(11)} 58 ${Y(12)}L63 ${Y(19)}L60 ${Y(27)}L42 ${Y(27)}Z" fill="${col}"/><path d="M44 ${Y(17)}Q50 ${Y(13)} 57 ${Y(13.5)}" stroke="${cl}" stroke-width="1.4" fill="none"/><path d="M50 ${Y(20)}L60 ${Y(26)}" stroke="${dk}" stroke-width="1"/>`,
+  mx:`<path d="M42 ${Y(24)}L48 ${Y(16)}L60 ${Y(17)}L60 ${Y(25)}L46 ${Y(29)}Z" fill="${col}"/><path d="M50 ${Y(19)}L60 ${Y(28)}L56 ${Y(31)}L48 ${Y(24)}Z" fill="#fff"/>`}[B.tank]||'';
+ o+=tank;
+ if(B.shroud)o+=`<path d="M56 ${Y(22)}L64 ${Y(21)}L62 ${Y(32)}L55 ${Y(31)}Z" fill="${cd}"/>`;
+ if(B.crash)o+=`<path d="M56 ${Y(28)}Q66 ${Y(30)} 62 ${Y(42)}" stroke="${dk2}" stroke-width="1.6" fill="none"/>`;
+ if(B.skid)o+=`<path d="M38 ${Y(46)}L56 ${Y(46)}L58 ${Y(42)}" stroke="${mt}" stroke-width="2" fill="none"/>`;
+ if(B.belly)o+=`<path d="M38 ${Y(44)}L56 ${Y(42)}L54 ${Y(47)}L40 ${Y(48)}Z" fill="${col}"/>`;
+ // carenados
+ if(B.fair==='full'){o+=`<path d="M44 ${Y(27)}L62 ${Y(16)}Q71 ${Y(14)} 76 ${Y(19)}L80 ${Y(24)}L77 ${Y(28)}L70 ${Y(30)}L64 ${Y(38)}L56 ${Y(47)}L42 ${Y(47)}L40 ${Y(38)}Z" fill="${col}"/><path d="M50 ${Y(32)}L62 ${Y(26)}L60 ${Y(33)}L52 ${Y(36)}Z" fill="${dk2}"/><path d="M44 ${Y(42)}L72 ${Y(26)}" stroke="#fff" stroke-width="${B.stripe?2.4:1.2}" opacity=".85"/>${B.stripe?`<path d="M45 ${Y(45)}L74 ${Y(28)}" stroke="${dk2}" stroke-width="1.4"/>`:''}`}
+ if(B.fair==='half')o+=`<path d="M54 ${Y(26)}L64 ${Y(16)}Q72 ${Y(14)} 77 ${Y(19)}L80 ${Y(24)}L76 ${Y(28)}L68 ${Y(30)}L62 ${Y(36)}L56 ${Y(36)}Z" fill="${col}"/><path d="M60 ${Y(32)}L72 ${Y(25)}" stroke="#fff" stroke-width="1" opacity=".8"/>`;
+ if(B.fair==='tour')o+=`<path d="M50 ${Y(28)}L62 ${Y(14)}Q72 ${Y(10)} 79 ${Y(16)}L83 ${Y(24)}L78 ${Y(30)}L70 ${Y(32)}L64 ${Y(42)}L52 ${Y(44)}L48 ${Y(36)}Z" fill="${col}"/><path d="M56 ${Y(34)}L74 ${Y(24)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
+ if(B.fair==='bubble')o+=`<path d="M${head[0]-2} ${Y(22)}Q${head[0]+4} ${Y(14)}${head[0]+11} ${Y(17)}L${head[0]+12} ${Y(25)}L${head[0]+2} ${Y(27)}Z" fill="${col}"/><path d="M${head[0]+2} ${Y(16)}Q${head[0]+7} ${Y(11)}${head[0]+10} ${Y(14)}L${head[0]+10} ${Y(17)}Z" fill="${glass}" opacity=".85"/>`;
+ if(B.fair==='batwing')o+=`<path d="M${head[0]-6} ${Y(30)}Q${head[0]-4} ${Y(16)}${head[0]+8} ${Y(15)}Q${head[0]+15} ${Y(17)}${head[0]+14} ${Y(26)}Q${head[0]+10} ${Y(33)}${head[0]-2} ${Y(33)}Z" fill="${col}"/><path d="M${head[0]-2} ${Y(16)}L${head[0]+2} ${Y(7)}L${head[0]+9} ${Y(8)}L${head[0]+8} ${Y(15.5)}Z" fill="${glass}" opacity=".85"/>`;
+ if(B.beak)o+=`<path d="M${head[0]+2} ${Y(22)}L${head[0]+18} ${Y(26)}L${head[0]+12} ${Y(29)}L${head[0]+3} ${Y(27)}Z" fill="${col}"/><path d="M${head[0]-4} ${Y(18)}L${head[0]+8} ${Y(13)}L${head[0]+12} ${Y(20)}L${head[0]+2} ${Y(26)}Z" fill="${cd}"/>`;
+ if(B.light==='rally')o+=`<path d="M${head[0]-6} ${Y(20)}L${head[0]+8} ${Y(10)}L${head[0]+14} ${Y(18)}L${head[0]+6} ${Y(28)}L${head[0]-2} ${Y(28)}Z" fill="${col}"/><rect x="${head[0]+7}" y="${Y(15)}" width="5" height="4" rx="1" fill="${lamp}" transform="rotate(30 ${head[0]+9} ${Y(17)})"/>`;
+ if(B.num)o+=`<path d="M${head[0]-2} ${Y(18)}L${head[0]+6} ${Y(15)}L${head[0]+9} ${Y(25)}L${head[0]+2} ${Y(28)}Z" fill="#fff"/><path d="M22 ${Y(22)}L36 ${Y(24)}L34 ${Y(30)}L24 ${Y(28)}Z" fill="#fff"/><text x="29" y="${Y(28)}" font-size="5" font-family="Arial" font-weight="700" text-anchor="middle" fill="${dk2}">46</text>`;
+ // pantallas
+ const scr={sport:`<path d="M${head[0]+4} ${Y(15)}Q${head[0]+9} ${Y(9)}${head[0]+15} ${Y(13)}L${head[0]+12} ${Y(17)}Z" fill="${glass}" opacity=".9"/>`,
+  mid:`<path d="M${head[0]+2} ${Y(15)}L${head[0]+6} ${Y(6)}L${head[0]+12} ${Y(8)}L${head[0]+10} ${Y(16)}Z" fill="${glass}" opacity=".85"/>`,
+  tall:`<path d="M${head[0]} ${Y(15)}L${head[0]+3} ${Y(0)}L${head[0]+11} ${Y(2)}L${head[0]+9} ${Y(16)}Z" fill="${glass}" opacity=".85"/>`,
+  rally:`<path d="M${head[0]+2} ${Y(11)}L${head[0]+4} ${Y(0)}L${head[0]+12} ${Y(2)}L${head[0]+10} ${Y(12)}Z" fill="${glass}" opacity=".85"/>`,
+  fly:`<path d="M${head[0]+4} ${Y(15)}L${head[0]+7} ${Y(10)}L${head[0]+11} ${Y(12)}L${head[0]+9} ${Y(16)}Z" fill="${glass}" opacity=".8"/>`}[B.screen]||'';
+ o+=scr;
+ // faro
+ const lx=head[0]+(B.fair==='full'||B.fair==='half'||B.fair==='tour'?16:6),ly=Y(B.fair?21:21);
+ const light={sharp:`<path d="M${lx-2} ${ly-2}L${lx+4} ${ly}L${lx+3} ${ly+2}L${lx-2} ${ly+1}Z" fill="${lamp}"/>`,
+  sharpnaked:`<path d="M${lx-2} ${ly-4}L${lx+3} ${ly-2}L${lx+3} ${ly+3}L${lx-2} ${ly+2}Z" fill="${dk2}"/><path d="M${lx} ${ly-2}L${lx+3} ${ly-1}L${lx+3} ${ly+1}Z" fill="${lamp}"/>`,
+  roundmod:`<circle cx="${lx}" cy="${ly}" r="3.6" fill="${dk2}"/><circle cx="${lx+.6}" cy="${ly}" r="2.4" fill="${lamp}"/>`,
+  round:`<circle cx="${lx}" cy="${ly}" r="3.6" fill="${mt}"/><circle cx="${lx+.6}" cy="${ly}" r="2.6" fill="${lamp}"/>`,
+  trail:`<rect x="${lx+4}" y="${ly-1}" width="5" height="4" rx="1" fill="${lamp}"/>`,
+  enduro:`<path d="M${lx-1} ${ly-4}L${lx+4} ${ly-3}L${lx+4} ${ly+3}L${lx-1} ${ly+2}Z" fill="#fff"/><circle cx="${lx+2}" cy="${ly}" r="1.6" fill="${lamp}"/>`}[B.light]||'';
+ o+=light;
+ // manillar
+ const hx=head[0],hy=Y(17);
+ const bar={clip:`<path d="M${hx-2} ${hy+2}L${hx-8} ${hy+1}" stroke="${dk2}" stroke-width="2" stroke-linecap="round"/>`,
+  flat:`<path d="M${hx} ${hy}L${hx-3} ${hy-4}L${hx-9} ${hy-4}" stroke="${dk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  flatlow:`<path d="M${hx} ${hy+2}L${hx-8} ${hy+1}" stroke="${dk2}" stroke-width="2" stroke-linecap="round"/>`,
+  wide:`<path d="M${hx} ${hy}L${hx-2} ${hy-6}L${hx-9} ${hy-7}" stroke="${dk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
+  pull:`<path d="M${hx} ${hy}L${hx-2} ${hy-6}Q${hx-6} ${hy-9}${hx-12} ${hy-6}" stroke="${mt}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  ape:`<path d="M${hx} ${hy}L${hx-1} ${hy-16}L${hx-8} ${hy-16}" stroke="${mt}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}[B.bar]||'';
+ o+=bar;
+ if(B.guards)o+=`<path d="M${hx-10} ${hy-7}l-2 3l4 1" fill="${col}"/>`;
+ if(B.wing)o+=`<path d="M${lx-8} ${Y(24)}L${lx-2} ${Y(23)}L${lx-3} ${Y(26)}Z" fill="${dk2}"/>`;
+ // maletas
+ if(B.bags==='hard')o+=`<rect x="10" y="${Y(29)}" width="18" height="12" rx="2.5" fill="${dk}"/><rect x="12" y="${Y(31)}" width="14" height="2" rx="1" fill="${mt}"/>`;
+ if(B.bags==='saddle')o+=`<path d="M8 ${Y(36)}Q8 ${Y(31)} 14 ${Y(31)}L30 ${Y(32)}Q32 ${Y(38)} 30 ${Y(44)}L12 ${Y(44)}Q8 ${Y(43)} 8 ${Y(36)}Z" fill="${col}"/><path d="M10 ${Y(37)}Q20 ${Y(35)} 30 ${Y(37)}" stroke="${cd}" stroke-width="1" fill="none"/>`;
+ if(B.top)o+=`<rect x="4" y="${Y(12)}" width="14" height="11" rx="3" fill="${dk}"/>${B.top==='rest'?`<path d="M18 ${Y(14)}Q21 ${Y(13)} 20 ${Y(21)}" stroke="${dk2}" stroke-width="2.4" fill="none"/>`:''}`;
+ return `<svg viewBox="0 0 96 60" width="${sz||64}" height="${Math.round((sz||64)*60/96)}" aria-hidden="true">${o}</svg>`;
+}
 
 const FAM=[
  ['deportiva','Deportiva','sport','naked',[['r','R · Supersport',''],['rr','RR · Superbike',''],['sporttour','Sport-turismo','screen bags']]],
@@ -431,14 +582,16 @@ const FAM=[
 const famOf=id=>FAM.find(f=>f[0]===id)||FAM[1];
 const LK_IC=FAM.map(f=>[f[0],f[1]]);
 const LK_COL=['#E8392F','#F2C200','#EF6C00','#1F4FA8','#4DBFA8','#2E7D32','#7B1FA2','#FF7EB6','#ECEFEA','#8A9499','#1B2023'];
-const LK_PL=[['es','Clásica'],['retro','Retro negra'],['racing','Carreras'],['neon','Neón'],['carbon','Carbono'],['oro','Oro']];
+const LK_PL=[['es','Clásica'],['retro','Retro negra'],['racing','Carreras'],['neon','Neón'],['carbon','Carbono'],['oro','Oro'],['palmeras','Palmeras']];
 const look=m=>{const L=Object.assign({fam:{trail:'trail',scooter:'scooter',custom:'custom'}[m.type]||'naked',col:'#E8392F',pl:'es',band:'E'},m.look||{});const F=famOf(L.fam);const sub=F[4].find(x=>x[0]===L.sub)||F[4][0];return Object.assign(L,{F,subo:sub,ic:F[2],mods:sub[2],label:sub[1]})};
-const motoPic=(m,sz)=>{const L=look(m);return motoIco(L.ic,L.col,sz,L.mods)};
+function plateLines(p){const q=String(p||'').toUpperCase().replace(/[^0-9A-Z]/g,''),mm=q.match(/^(\d{0,4})([A-Z]{0,3})/)||['','',''];const n=mm[1]||'',l=mm[2]||'';return `<span class="${n?'':'ph'}">${n||'0000'}</span><span class="${l?'':'ph'}">${l||'BBB'}</span>`}
+const PALMS='<svg class="palms" viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="70" cy="34" r="16" fill="#FFE38A" opacity=".55"/><g fill="#1B0B2E" opacity=".5"><path d="M18 60 Q20 40 24 22 L26 22 Q23 40 22 60Z"/><path d="M25 22 Q14 14 4 18 Q14 18 25 24Z M25 22 Q30 10 42 10 Q32 14 26 24Z M25 22 Q34 18 44 24 Q34 22 25 25Z M25 22 Q18 8 10 6 Q20 12 24 24Z"/><path d="M84 60 Q86 46 90 34 L92 34 Q89 46 88 60Z"/><path d="M91 34 Q82 28 74 31 Q82 31 91 35Z M91 34 Q96 26 100 26 L100 30 Q96 30 92 36Z"/></g></svg>';
+const motoPic=(m,sz)=>{const L=look(m);return bikeSVG(L.subo[0],L.col,sz)};
 let lookOpen=false;
 function lookHTML(m){const L=look(m);
  return `<div class="lookp"><h3 style="margin:0">Personaliza tu moto</h3>
- <div><small class="mute">¿Qué tipo de moto es?</small><div class="lkr">${FAM.map(f=>`<button class="lkb${L.fam===f[0]?' on':''}" data-a="lk" data-k="fam" data-v="${f[0]}" aria-pressed="${L.fam===f[0]}">${motoIco(f[2],L.col,44,f[4][0][2])}<span>${f[1]}</span></button>`).join('')}</div></div>
- <div><small class="mute">Más concreto</small><div class="lkr">${L.F[4].map(x=>`<button class="lkb${L.subo[0]===x[0]?' on':''}" data-a="lk" data-k="sub" data-v="${x[0]}" aria-pressed="${L.subo[0]===x[0]}">${motoIco(L.ic,L.col,44,x[2])}<span>${x[1]}</span></button>`).join('')}</div></div>
+ <div><small class="mute">¿Qué tipo de moto es?</small><div class="lkr">${FAM.map(f=>`<button class="lkb${L.fam===f[0]?' on':''}" data-a="lk" data-k="fam" data-v="${f[0]}" aria-pressed="${L.fam===f[0]}">${bikeSVG(f[4][0][0],L.col,58)}<span>${f[1]}</span></button>`).join('')}</div></div>
+ <div><small class="mute">Más concreto</small><div class="lkr">${L.F[4].map(x=>`<button class="lkb${L.subo[0]===x[0]?' on':''}" data-a="lk" data-k="sub" data-v="${x[0]}" aria-pressed="${L.subo[0]===x[0]}">${bikeSVG(x[0],L.col,58)}<span>${x[1]}</span></button>`).join('')}</div></div>
  <div><small class="mute">Color</small><div class="lkr">${LK_COL.map(c=>`<button class="lkc${L.col===c?' on':''}" data-a="lk" data-k="col" data-v="${c}" style="background:${c}" aria-label="Color ${c}" aria-pressed="${L.col===c}"></button>`).join('')}</div></div>
  <div><small class="mute">Matrícula</small><div class="lkr">${LK_PL.map(([k,n])=>`<button class="chip${L.pl===k?' on':''}" data-a="lk" data-k="pl" data-v="${k}" aria-pressed="${L.pl===k}">${n}</button>`).join('')}</div></div>
  <label style="max-width:220px">Texto de la banda (hasta 3)<input data-lkband maxlength="3" value="${esc(L.band)}" placeholder="E"></label>
@@ -1076,7 +1229,7 @@ function render(){
  const yNow=new Date().getFullYear();
  h+=`<div class="card moto"><div class="mhero"><button class="mico" data-a="lkopen" type="button" aria-label="Personalizar el dibujo de tu moto" style="--mc:${look(m).col}">${motoPic(m,50)}<i class="mpen" aria-hidden="true">✏️</i></button><div style="flex:1;min-width:0"><input class="mname" data-f="name" value="${esc(m.name)}" aria-label="Nombre de tu moto" placeholder="Ponle nombre a tu moto"><small class="mute">${esc(look(m).label)}${+m.km?' · '+nf(+m.km)+' km':''} · toca el dibujo para cambiar tipo y estilo</small></div></div>${lookOpen?lookHTML(m):''}
  ${m.noPlate?`<div class="noplate"><b>Sin matrícula, sin problema.</b> Dinos cuándo se matriculó y calculamos igual tu ITV:<div class="row" style="gap:8px"><label>Mes<select data-r="mo">${MESES.map((x,i)=>`<option value="${i}"${m.reg&&m.reg.mo===i?' selected':''}>${x}</option>`).join('')}</select></label><label>Año<select data-r="y"><option value="">Elige</option>${Array.from({length:40},(_,i)=>yNow-i).map(y=>`<option${m.reg&&m.reg.y===y?' selected':''}>${y}</option>`).join('')}</select></label></div></div>`
- :`<div class="pwrap"><div class="plate fun pl-${look(m).pl}"><i><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><g fill="#F2C200">${Array.from({length:12},(_,k)=>`<circle cx="${10+6.5*Math.cos(k*Math.PI/6)}" cy="${10+6.5*Math.sin(k*Math.PI/6)}" r="1.1"/>`).join('')}</g></svg>${esc(look(m).band)}</i><input data-f="plate" value="${esc(m.plate)}" maxlength="9" placeholder="0000 BBB" aria-label="Matrícula (opcional)"><b class="shine" aria-hidden="true"></b></div></div>`}
+ :`<div class="pwrap"><label class="mplate pl-${look(m).pl}" aria-label="Matrícula (opcional)"><i>${look(m).pl==='palmeras'?'':`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><g fill="#F2C200">${Array.from({length:12},(_,k)=>`<circle cx="${10+6.5*Math.cos(k*Math.PI/6)}" cy="${10+6.5*Math.sin(k*Math.PI/6)}" r="1.1"/>`).join('')}</g></svg>`}<b>${esc(look(m).band)}</b></i><span class="mpl" aria-hidden="true">${plateLines(m.plate)}</span>${look(m).pl==='palmeras'?PALMS:''}<b class="shine" aria-hidden="true"></b><input class="pin" data-f="plate" value="${esc(m.plate)}" maxlength="9" placeholder="0000 BBB" autocomplete="off" autocapitalize="characters"></label><small class="mute ptap">✏️ Toca la placa para escribir</small></div>`}
  <div class="pprv"><span class="lockp">🔒 ${m.noPlate?'Todo lo que pongas se queda solo en tu móvil':'Es opcional y se queda solo en tu móvil: no la enviamos a nadie'}</span><button class="link" data-a="noplate" type="button">${m.noPlate?'Mejor pongo la matrícula':'Prefiero no ponerla'}</button></div>
  ${plateHTML(m)}
  <div class="row"><label>Kilómetros<input data-f="km" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label></div>
@@ -1182,6 +1335,7 @@ function render(){
  app.innerHTML=h;
 }
 const app=document.getElementById('app');
+app.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('pin')){const sp=t.parentNode.querySelector('.mpl');if(sp)sp.innerHTML=plateLines(t.value)}});
 app.addEventListener('keydown',e=>{if(e.target.id==='wsq'&&e.key==='Enter'){e.preventDefault();wsPlace(e.target.value)}});
 app.addEventListener('click',e=>{const af=e.target.closest('[data-aff]');if(af){trk('afiliado-clic',{tienda:af.dataset.aff,cat:af.dataset.cat});return}const wc=e.target.closest('[data-wc]');if(wc){trk('taller-contacto',{via:wc.dataset.wc});return}const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
 function handle(b){
