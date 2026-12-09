@@ -112,7 +112,20 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 .stt.bad{background:color-mix(in srgb,var(--bad) 16%,var(--card));border-color:var(--bad)}.stt.bad small:last-child{color:var(--bad);font-weight:700}
 
 button.mico svg{animation:mbob 3s ease-in-out infinite}@media (prefers-reduced-motion:reduce){button.mico svg{animation:none}}
-button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 30%,#fff),color-mix(in srgb,var(--mc) 12%,var(--card)));width:72px;height:58px;border-radius:16px;box-shadow:0 4px 12px color-mix(in srgb,var(--mc) 35%,transparent)}
+button.mico svg.live{animation:none;overflow:visible}
+.live .whl{animation:wspin .45s linear infinite}.live-wheelie .whl{animation-duration:.22s}.live-broke .whl{animation:none}
+@keyframes wspin{to{transform:rotate(360deg)}}
+.bk-wheelie{animation:wlie 1.8s ease-in-out infinite}@keyframes wlie{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(-21deg)}}
+.bk-ride{animation:rbump .3s ease-in-out infinite alternate}@keyframes rbump{to{transform:translateY(-.8px)}}
+.bk-broke{animation:cough 2.6s infinite}@keyframes cough{0%,78%,100%{transform:none}82%{transform:translate(.8px,-.6px) rotate(1deg)}86%{transform:translate(-.8px,.3px)}90%{transform:translate(.5px,-.3px)}}
+.fire{animation:flick .11s ease-in-out infinite alternate}@keyframes flick{from{transform:scale(.65,.8)}to{transform:scale(1.2,1.1)}}
+.dust circle{fill:#B9A88F;opacity:.6;animation:dst .5s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes dst{from{transform:translateX(6px) scale(.5);opacity:.7}to{transform:translateX(-6px) scale(1.4);opacity:0}}
+.sl{animation:sln .6s linear infinite}@keyframes sln{from{transform:translateX(10px);opacity:0}30%{opacity:1}to{transform:translateX(-8px);opacity:0}}
+.pf{fill:#5E666B;animation:puff 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}@keyframes puff{from{transform:translate(0,0) scale(.4);opacity:.85}to{transform:translate(-8px,-26px) scale(2.4);opacity:0}}
+.spark{animation:spk 2.6s infinite}@keyframes spk{0%,80%,100%{opacity:0}83%,88%{opacity:1}}
+.mood{display:block;font-weight:700;font-size:12.5px;margin-top:2px}.mood-wheelie{color:#D9480F}.mood-broke{color:var(--bad,#C62828)}.mood-ride{color:var(--mute,#667)}
+@media (prefers-reduced-motion:reduce){.live *,.live{animation:none!important}}
+button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;background:linear-gradient(135deg,color-mix(in srgb,var(--mc) 30%,#fff),color-mix(in srgb,var(--mc) 12%,var(--card)));width:104px;height:80px;border-radius:18px;box-shadow:0 4px 12px color-mix(in srgb,var(--mc) 35%,transparent)}
 .mpen{position:absolute;right:-6px;bottom:-6px;font-style:normal;font-size:13px;background:var(--card);border-radius:50%;width:24px;height:24px;display:grid;place-items:center;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .lookp{display:grid;gap:10px;padding:12px;border-radius:14px;background:color-mix(in srgb,var(--sign) 10%,var(--card));border:1px solid var(--line)}
 .lkr{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
@@ -447,7 +460,24 @@ const BIKES={
  motard:{w:[11.5,11.5],h:-4,tank:'mx',seat:'mx',tail:'mx',bar:'wide',ex:'mx',light:'enduro',ffender:'mxlow',num:1},
  scooter:{scoot:'std'},maxiscooter:{scoot:'maxi'},ciclomotor:{scoot:'mini'}
 };
-function bikeSVG(sub,col,sz){
+// Moto viva: caballito con fuego (todo al día), rodando (normal) o parada echando humo (algo en rojo)
+function bikeFX(o,sz,mood,rx,ry,E,M){
+ const W=sz||64,H=Math.round(W*60/96),svg=(b,x='')=>`<svg viewBox="0 0 96 60" width="${W}" height="${H}" aria-hidden="true"${x}>${b}</svg>`;
+ if(!mood)return svg(o);
+ const [ex,ey]=E;let pre='',post='',inner='',top='';
+ const shm=o.match(/^<ellipse[^>]*\/>/);if(shm){o=o.slice(shm[0].length);pre+=shm[0]}
+ if(mood==='wheelie'){
+  top=`<g class="fire" style="transform-origin:${ex}px ${ey}px"><path d="M${ex} ${ey-3}Q${ex-8} ${ey-6} ${ex-17} ${ey}Q${ex-8} ${ey+6} ${ex} ${ey+3}Z" fill="#FF5A1F"/><path d="M${ex} ${ey-1.8}Q${ex-5} ${ey-3.4} ${ex-11} ${ey}Q${ex-5} ${ey+3.4} ${ex} ${ey+1.8}Z" fill="#FFC93C"/><path d="M${ex} ${ey-.8}Q${ex-3} ${ey-1.4} ${ex-6} ${ey}Q${ex-3} ${ey+1.4} ${ex} ${ey+.8}Z" fill="#FFF6D0"/></g>`;
+  pre+=`<g class="dust"><circle cx="${rx-12}" cy="55" r="2.4"/><circle cx="${rx-18}" cy="54" r="1.8"/><circle cx="${rx-24}" cy="55.5" r="1.3"/></g>`;
+ }else if(mood==='ride'){
+  pre+=`<g class="sls" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity=".45"><path class="sl" d="M4 22h10"/><path class="sl" style="animation-delay:-.2s" d="M0 34h12"/><path class="sl" style="animation-delay:-.4s" d="M6 46h8"/></g>`;
+ }else{
+  const puff=(x,y,d,r)=>`<circle class="pf" cx="${x}" cy="${y}" r="${r}" style="animation-delay:${d}s"/>`;
+  post=`<g class="smk">${puff(M[0],M[1],0,3)}${puff(M[0]+3,M[1],-.8,2.6)}${puff(M[0]-2,M[1],-1.6,2.8)}${puff(ex,ey,-.4,2.2)}${puff(ex,ey,-1.2,2)}</g><g class="spark" style="transform-origin:${M[0]}px ${M[1]}px"><path d="M${M[0]+6} ${M[1]-6}l2-3M${M[0]+8} ${M[1]-3}l3-1" stroke="#FFC93C" stroke-width="1.2" stroke-linecap="round"/></g>`;
+ }
+ return svg(`${pre}<g class="bk bk-${mood}" style="transform-origin:${rx}px 57px">${inner}${o}${top}</g>${post}`,` class="live live-${mood}" overflow="visible"`);
+}
+function bikeSVG(sub,col,sz,mood){
  const B=BIKES[sub]||BIKES.naked;col=col||'#E8392F';
  const dk='#2A3033',dk2='#15191B',mt='#C9CFCB',gold='#D4A017',glass='#9FD6F0',lamp='#FFF3B0';
  const sh=(c,k)=>{const n=parseInt(c.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k)));return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
@@ -458,14 +488,14 @@ function bikeSVG(sub,col,sz){
   const ri=r*(o2.fat?.58:.68);s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="${o2.spoke?'#3A4448':'#3A4448'}"/>`;
   if(o2.spoke){for(let k=0;k<12;k++){const a=k*Math.PI/6;s+=`<path d="M${x} ${y}L${x+Math.cos(a)*ri} ${y+Math.sin(a)*ri}" stroke="${mt}" stroke-width=".5"/>`}s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="none" stroke="${mt}" stroke-width="1"/>`}
   else{for(let k=0;k<3;k++){const a=k*2*Math.PI/3-Math.PI/2;s+=`<path d="M${x+Math.cos(a)*2} ${y+Math.sin(a)*2}L${x+Math.cos(a)*ri} ${y+Math.sin(a)*ri}" stroke="${col}" stroke-width="2.2" stroke-linecap="round"/>`}s+=`<circle cx="${x}" cy="${y}" r="${ri}" fill="none" stroke="${mt}" stroke-width=".8"/>`}
-  return s+`<circle cx="${x}" cy="${y}" r="2.2" fill="${mt}"/>`};
+  return `<g class="whl" style="transform-origin:${x}px ${y}px">`+s+`<circle cx="${x}" cy="${y}" r="2.2" fill="${mt}"/><circle cx="${x}" cy="${y-r*.84}" r=".9" fill="${mt}"/></g>`};
  if(B.scoot){
   const mx=B.scoot==='maxi',mn=B.scoot==='mini',r=mx?10:mn?8.5:9,rx=20,fx=mx?76:mn?70:74,y=57-r;
   o+=`<ellipse cx="48" cy="57.5" rx="40" ry="1.6" fill="#000" opacity=".2"/>`+wheel(rx,y,r)+wheel(fx,y,r);
   if(mx){o+=`<path d="M8 44Q8 30 22 29L44 29Q50 30 52 36L56 44H66L64 24Q63 15 70 12L76 11L80 44Q82 50 74 50H16Q8 50 8 44Z" fill="${col}"/><path d="M12 30Q22 25 44 27Q46 31 42 32L14 34Z" fill="${dk}"/><path d="M14 31Q12 26 18 24L22 28Z" fill="${dk}"/><path d="M64 14L70 2L76 4L72 15Z" fill="${glass}" opacity=".85"/><rect x="2" y="18" width="14" height="10" rx="3" fill="${dk}"/><path d="M74 16L82 19L80 23L74 21Z" fill="${lamp}"/><path d="M20 40Q34 36 48 39" stroke="${cl}" stroke-width="1.5" fill="none"/>`}
   else if(mn){o+=`<path d="M12 46Q12 34 24 34L34 35Q38 36 40 42L44 46H54L52 26Q52 20 58 18L62 18L66 46Q67 50 62 50H18Q12 50 12 46Z" fill="${col}"/><path d="M14 35Q22 31 34 33Q35 36 32 37L16 38Z" fill="${dk}"/><circle cx="62" cy="22" r="3.2" fill="${lamp}" stroke="${mt}" stroke-width="1"/><path d="M58 15L60 11M55 12L65 11" stroke="${dk}" stroke-width="1.8" stroke-linecap="round"/><path d="M18 44Q28 41 38 43" stroke="${cl}" stroke-width="1.3" fill="none"/>`}
   else{o+=`<path d="M8 44Q8 32 20 31L34 32Q38 33 40 38L43 44H56L54 22Q54 15 60 13L64 13L68 44Q69 50 62 50H14Q8 50 8 44Z" fill="${col}"/><path d="M10 32Q20 28 34 30Q36 33 32 34L12 35Z" fill="${dk}"/><path d="M58 11L62 5M56 6L68 5" stroke="${dk}" stroke-width="2" stroke-linecap="round"/><path d="M62 17L69 19L68 22L62 21Z" fill="${lamp}"/><path d="M16 42Q28 38 40 41" stroke="${cl}" stroke-width="1.5" fill="none"/>`}
-  return `<svg viewBox="0 0 96 60" width="${sz||64}" height="${Math.round((sz||64)*60/96)}" aria-hidden="true">${o}</svg>`;
+  return bikeFX(o,sz,mood,rx,57-r,[rx-7,50],[44,40]);
  }
  const h=B.h||0,L=B.long||0,rw=B.w[1],fw=B.w[0],rx=22-L/2,fx=72+L/2,ry=57-rw,fy=57-fw;
  const Y=v=>v+h; // desplaza la carrocería según la altura
@@ -567,7 +597,8 @@ function bikeSVG(sub,col,sz){
  if(B.bags==='hard')o+=`<rect x="10" y="${Y(29)}" width="18" height="12" rx="2.5" fill="${dk}"/><rect x="12" y="${Y(31)}" width="14" height="2" rx="1" fill="${mt}"/>`;
  if(B.bags==='saddle')o+=`<path d="M8 ${Y(36)}Q8 ${Y(31)} 14 ${Y(31)}L30 ${Y(32)}Q32 ${Y(38)} 30 ${Y(44)}L12 ${Y(44)}Q8 ${Y(43)} 8 ${Y(36)}Z" fill="${col}"/><path d="M10 ${Y(37)}Q20 ${Y(35)} 30 ${Y(37)}" stroke="${cd}" stroke-width="1" fill="none"/>`;
  if(B.top)o+=`<rect x="4" y="${Y(12)}" width="14" height="11" rx="3" fill="${dk}"/>${B.top==='rest'?`<path d="M18 ${Y(14)}Q21 ${Y(13)} 20 ${Y(21)}" stroke="${dk2}" stroke-width="2.4" fill="none"/>`:''}`;
- return `<svg viewBox="0 0 96 60" width="${sz||64}" height="${Math.round((sz||64)*60/96)}" aria-hidden="true">${o}</svg>`;
+ const EX={side:[rx-6,Y(38.5)],megaphone:[14,Y(40)],twin:[8,Y(47)],twinup:[6,Y(37)],high:[12,Y(27.5)],mx:[10,Y(25.5)],under:[28,Y(48)],upshort:[25,Y(40)]}[B.ex]||[rx-6,Y(40)];
+ return bikeFX(o,sz,mood,rx,ry,EX,[47,Y(31)]);
 }
 
 const FAM=[
@@ -586,7 +617,13 @@ const LK_PL=[['es','Clásica'],['retro','Retro negra'],['racing','Carreras'],['n
 const look=m=>{const L=Object.assign({fam:{trail:'trail',scooter:'scooter',custom:'custom'}[m.type]||'naked',col:'#E8392F',pl:'es',band:'E'},m.look||{});const F=famOf(L.fam);const sub=F[4].find(x=>x[0]===L.sub)||F[4][0];return Object.assign(L,{F,subo:sub,ic:F[2],mods:sub[2],label:sub[1]})};
 function plateLines(p){const q=String(p||'').toUpperCase().replace(/[^0-9A-Z]/g,''),mm=q.match(/^(\d{0,4})([A-Z]{0,3})/)||['','',''];const n=mm[1]||'',l=mm[2]||'';return `<span class="${n?'':'ph'}">${n||'0000'}</span><span class="${l?'':'ph'}">${l||'BBB'}</span>`}
 const PALMS='<svg class="palms" viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="70" cy="34" r="16" fill="#FFE38A" opacity=".55"/><g fill="#1B0B2E" opacity=".5"><path d="M18 60 Q20 40 24 22 L26 22 Q23 40 22 60Z"/><path d="M25 22 Q14 14 4 18 Q14 18 25 24Z M25 22 Q30 10 42 10 Q32 14 26 24Z M25 22 Q34 18 44 24 Q34 22 25 25Z M25 22 Q18 8 10 6 Q20 12 24 24Z"/><path d="M84 60 Q86 46 90 34 L92 34 Q89 46 88 60Z"/><path d="M91 34 Q82 28 74 31 Q82 31 91 35Z M91 34 Q96 26 100 26 L100 30 Q96 30 92 36Z"/></g></svg>';
-const motoPic=(m,sz)=>{const L=look(m);return bikeSVG(L.subo[0],L.col,sz)};
+const motoPic=(m,sz,mood)=>{const L=look(m);return bikeSVG(L.subo[0],L.col,sz,mood)};
+// Ánimo de la moto según su salud: algo en rojo → rota; todo verde y media alta → caballito; si no, rodando
+function moodOf(m){try{const k=tasks(m).map(t=>health(m,t).h).filter(h=>h!==null);if(!k.length)return{k:'ride',t:'Rodando · apunta tus arreglos para ver su salud'};
+ const mn=Math.min(...k),av=k.reduce((a,b)=>a+b,0)/k.length;
+ if(mn<10)return{k:'broke',t:'💨 Echa humo: tienes algo en rojo'};
+ if(mn>=40&&av>=60)return{k:'wheelie',t:'🔥 ¡A tope! Todo al día'};
+ return{k:'ride',t:'Rodando bien · vigila lo amarillo'}}catch(e){return{k:'ride',t:''}}}
 let lookOpen=false;
 function lookHTML(m){const L=look(m);
  return `<div class="lookp"><h3 style="margin:0">Personaliza tu moto</h3>
@@ -1227,7 +1264,7 @@ function render(){
  let h=(!prof().name&&!S.profNo)?`<div class="card pcta">${avatarSVG(AV0,52)}<p><b>Crea tu perfil de piloto</b><br><span class="mute">Tu avatar, tus medallas y tus motos, guardados para la próxima vez.</span></p><span class="row" style="gap:6px;flex:none"><button class="btn sm pri" data-a="prof">Crear</button><button class="btn sm" data-a="profno" aria-label="Ahora no">✕</button></span></div>`:'';
  h+='<div class="chips">'+S.motos.map(x=>`<button class="chip" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${x.id===m.id}">${esc(x.name||'Moto')}</button>`).join('')+'<button class="chip" data-a="add">+ Añadir</button></div>';
  const yNow=new Date().getFullYear();
- h+=`<div class="card moto"><div class="mhero"><button class="mico" data-a="lkopen" type="button" aria-label="Personalizar el dibujo de tu moto" style="--mc:${look(m).col}">${motoPic(m,50)}<i class="mpen" aria-hidden="true">✏️</i></button><div style="flex:1;min-width:0"><input class="mname" data-f="name" value="${esc(m.name)}" aria-label="Nombre de tu moto" placeholder="Ponle nombre a tu moto"><small class="mute">${esc(look(m).label)}${+m.km?' · '+nf(+m.km)+' km':''} · toca el dibujo para cambiar tipo y estilo</small></div></div>${lookOpen?lookHTML(m):''}
+ h+=`<div class="card moto"><div class="mhero"><button class="mico" data-a="lkopen" type="button" aria-label="Personalizar el dibujo de tu moto" style="--mc:${look(m).col}">${motoPic(m,84,moodOf(m).k)}<i class="mpen" aria-hidden="true">✏️</i></button><div style="flex:1;min-width:0"><input class="mname" data-f="name" value="${esc(m.name)}" aria-label="Nombre de tu moto" placeholder="Ponle nombre a tu moto"><small class="mute">${esc(look(m).label)}${+m.km?' · '+nf(+m.km)+' km':''} · toca el dibujo para cambiar tipo y estilo</small>${moodOf(m).t?`<small class="mood mood-${moodOf(m).k}">${moodOf(m).t}</small>`:''}</div></div>${lookOpen?lookHTML(m):''}
  ${m.noPlate?`<div class="noplate"><b>Sin matrícula, sin problema.</b> Dinos cuándo se matriculó y calculamos igual tu ITV:<div class="row" style="gap:8px"><label>Mes<select data-r="mo">${MESES.map((x,i)=>`<option value="${i}"${m.reg&&m.reg.mo===i?' selected':''}>${x}</option>`).join('')}</select></label><label>Año<select data-r="y"><option value="">Elige</option>${Array.from({length:40},(_,i)=>yNow-i).map(y=>`<option${m.reg&&m.reg.y===y?' selected':''}>${y}</option>`).join('')}</select></label></div></div>`
  :`<div class="pwrap"><label class="mplate pl-${look(m).pl}" aria-label="Matrícula (opcional)"><i>${look(m).pl==='palmeras'?'':`<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><g fill="#F2C200">${Array.from({length:12},(_,k)=>`<circle cx="${10+6.5*Math.cos(k*Math.PI/6)}" cy="${10+6.5*Math.sin(k*Math.PI/6)}" r="1.1"/>`).join('')}</g></svg>`}<b>${esc(look(m).band)}</b></i><span class="mpl" aria-hidden="true">${plateLines(m.plate)}</span>${look(m).pl==='palmeras'?PALMS:''}<b class="shine" aria-hidden="true"></b><input class="pin" data-f="plate" value="${esc(m.plate)}" maxlength="9" placeholder="0000 BBB" autocomplete="off" autocapitalize="characters"></label><small class="mute ptap">✏️ Toca la placa para escribir</small></div>`}
  <div class="pprv"><span class="lockp">🔒 ${m.noPlate?'Todo lo que pongas se queda solo en tu móvil':'Es opcional y se queda solo en tu móvil: no la enviamos a nadie'}</span><button class="link" data-a="noplate" type="button">${m.noPlate?'Mejor pongo la matrícula':'Prefiero no ponerla'}</button></div>
