@@ -574,76 +574,128 @@ function plateHTML(m){
 
 /* ===== Perfil, avatar, medallas, salud de piezas y «Hazlo tú mismo» ===== */
 const AV={
+ genero:[['chico','Chico'],['chica','Chica']],
+ pelo:[['#1B1410','Negro'],['#5A3A24','Castaño'],['#E0B060','Rubio'],['#B5401E','Pelirrojo'],['#FF2D95','Rosa'],['#4DA3FF','Azul']],
  tipo:[['integral','Integral'],['jet','Jet'],['cross','Cross']],
- casco:[['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#1B2023','Negro'],['#ECEFEA','Blanco'],['#2E7D32','Verde'],['#EF6C00','Naranja'],['#7B1FA2','Morado'],['#8A9499','Plata'],['#B8860B','Oro']],
- deco:[['nada','Liso'],['raya','Raya'],['doble','Doble raya'],['numero','Dorsal'],['estrellas','Estrellas'],['llamas','Llamas'],['cuadros','Cuadros']],
- acento:[['#1B2023','Negro'],['#ECEFEA','Blanco'],['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#2E7D32','Verde']],
- visor:[['ahumada','Ahumada'],['verde','Verde espejo'],['iridiscente','Iridiscente'],['dorada','Dorada']],
+ casco:[['#1B2023','Negro'],['#ECEFEA','Blanco'],['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#2E7D32','Verde'],['#EF6C00','Naranja'],['#FF7B70','Coral'],['#7B1FA2','Morado'],['#8A9499','Plata']],
+ acabado:[['brillo','Brillo'],['mate','Mate'],['cromo','Cromado ⭐'],['oro','Oro ⭐'],['holo','Holográfico ⭐'],['neon','Neón ⭐']],
+ deco:[['nada','Liso'],['raya','Raya'],['doble','Doble raya'],['numero','Dorsal'],['estrellas','Estrellas'],['tribal','Tribal'],['llamas','Llamas'],['cuadros','Cuadros']],
+ acento:[['#1B2023','Negro'],['#ECEFEA','Blanco'],['#F2C200','Amarillo'],['#C62828','Rojo'],['#1F4FA8','Azul'],['#2E7D32','Verde'],['#FF2D95','Rosa']],
+ visor:[['ahumada','Ahumada'],['azul','Espejo azul'],['roja','Espejo rojo'],['verde','Espejo verde'],['iridiscente','Iridiscente'],['dorada','Dorada']],
+ marca:[['','Sin marca'],['TRUENO','Trueno'],['PIÑON','Piñón'],['GASSS','Gasss'],['CHISPA','Chispa']],
  ropa:[['sudadera','Sudadera'],['cuero','Cuero'],['racing','Racing'],['cross','Camiseta cross']],
- pose:[['recto','Recto'],['ladeado','Ladeado'],['arriba','Mirando arriba']],
- lado:[['der','Derecha'],['izq','Izquierda']],
- chaqueta:[['#1B2023','Negra'],['#586165','Gris'],['#3A2A20','Marrón'],['#1F4FA8','Azul'],['#C62828','Roja'],['#2E7D32','Verde'],['#F2C200','Amarilla'],['#EF6C00','Naranja']],
- fondo:[['#F2C200','Amarillo'],['#4DBFA8','Turquesa'],['#9FB8E8','Cielo'],['#E8EBE8','Claro'],['#2E363B','Asfalto'],['#FF7B70','Coral']]};
-/* Qué se desbloquea y cómo (n = arreglos apuntados en motos propias) */
+ chaqueta:[['#1B2023','Negra'],['#586165','Gris'],['#ECEFEA','Blanca'],['#3A2A20','Marrón'],['#1F4FA8','Azul'],['#C62828','Roja'],['#2E7D32','Verde'],['#F2C200','Amarilla'],['#EF6C00','Naranja'],['#7B1FA2','Morada']],
+ extra:[['nada','Nada'],['aleron','Alerón'],['antena','Antena'],['cuernos','Cuernos ⭐'],['gato','Orejas de gato ⭐'],['cresta','Cresta punk ⭐'],['corona','Corona ⭐']],
+ fondo:[['#F2C200','Amarillo'],['#4DBFA8','Turquesa'],['#9FB8E8','Cielo'],['#ECEFEA','Claro'],['#2E363B','Asfalto'],['#FF7B70','Coral'],['#C69BFF','Lila'],['#15191B','Noche']]};
+/* Qué se desbloquea y cómo (n = arreglos apuntados en motos propias). ⭐ = estilo premium */
+const PREM={m:'amigo',t:'Premium o invitando a un amigo'};
 const LOCK={
  'tipo:cross':{d:1,t:'1 tarea de «Hazlo tú mismo»'},
- 'casco:#7B1FA2':{n:3,t:'3 arreglos apuntados'},'casco:#8A9499':{n:5,t:'5 arreglos apuntados'},'casco:#B8860B':{m:'verde',t:'la medalla «Todo en verde»'},
- 'deco:doble':{n:1,t:'1 arreglo apuntado'},'deco:numero':{n:2,t:'2 arreglos apuntados'},'deco:estrellas':{n:5,t:'5 arreglos apuntados'},'deco:llamas':{n:10,t:'10 arreglos apuntados'},'deco:cuadros':{m:'verde',t:'la medalla «Todo en verde»'},
+ 'casco:#7B1FA2':{n:3,t:'3 arreglos apuntados'},'casco:#8A9499':{n:5,t:'5 arreglos apuntados'},
+ 'deco:doble':{n:1,t:'1 arreglo apuntado'},'deco:numero':{n:2,t:'2 arreglos apuntados'},'deco:estrellas':{n:5,t:'5 arreglos apuntados'},'deco:tribal':{n:5,t:'5 arreglos apuntados'},'deco:llamas':{n:10,t:'10 arreglos apuntados'},'deco:cuadros':{m:'verde',t:'la medalla «Todo en verde»'},
  'visor:iridiscente':{n:3,t:'3 arreglos apuntados'},'visor:dorada':{m:'papeles',t:'la medalla «Papeles al día»'},
- 'fondo:#FF7B70':{m:'amigo',t:'invitar a un amigo'},
- 'ropa:racing':{n:3,t:'3 arreglos apuntados'},'ropa:cross':{d:1,t:'1 tarea de «Hazlo tú mismo»'}};
-const AV0={tipo:'integral',casco:'#1B2023',deco:'nada',acento:'#F2C200',visor:'ahumada',ropa:'sudadera',chaqueta:'#C62828',fondo:'#F2C200',pose:'recto',lado:'der',num:'7'};
+ 'ropa:racing':{n:3,t:'3 arreglos apuntados'},'ropa:cross':{d:1,t:'1 tarea de «Hazlo tú mismo»'},
+ 'extra:aleron':{n:2,t:'2 arreglos apuntados'},'extra:antena':{m:'cadena',t:'la medalla «Cadena feliz»'},
+ 'acabado:cromo':PREM,'acabado:oro':PREM,'acabado:holo':PREM,'acabado:neon':PREM,
+ 'extra:cuernos':PREM,'extra:gato':PREM,'extra:cresta':PREM,'extra:corona':PREM,'fondo:#15191B':PREM,'pelo:#FF2D95':PREM,'pelo:#4DA3FF':PREM};
+const AV0={genero:'chico',pelo:'#5A3A24',tipo:'integral',casco:'#1B2023',acabado:'brillo',deco:'raya',acento:'#C62828',visor:'ahumada',marca:'TRUENO',ropa:'sudadera',chaqueta:'#C62828',extra:'nada',fondo:'#F2C200',num:'7'};
 let avN=0;
 function avatarSVG(a,size){
- a=Object.assign({},AV0,a||{});if(a.visor==='clara')a.visor='ahumada';
+ a=Object.assign({},AV0,a||{});
  const id='av'+(++avN),u=s=>s.replace(/ID-/g,id+'-');
- const dk=c=>['#1B2023','#2E363B','#1F4FA8','#7B1FA2','#C62828','#2E7D32','#586165','#3A2A20'].includes(c);
- const sh=(c,k)=>{const n=parseInt(c.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(x*k)));return '#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
- const C=a.casco,Cd=sh(C,.72),Cl=sh(C,1.18),J=a.chaqueta,Jd=sh(J,.72);
- /* casco en vista 3/4 mirando a la derecha */
- const SH={integral:'M27 47C25 27 39 14 56 14S83 26 81 45L80 59C79 69 72 75 63 77L46 78C35 78 29 70 28 60Z',
-  jet:'M27 47C25 27 39 14 56 14S83 26 81 45L81 62C80 66 77 67 75 66L74 50C70 46 58 46 46 50L44 74C35 74 29 68 28 60Z',
-  cross:'M27 47C25 27 39 14 56 14S82 25 81 43L82 57C81 68 74 75 64 78L46 78C35 78 29 70 28 60Z'}[a.tipo]||'';
- const VIS={ahumada:['#2A3236','#0B0E10'],iridiscente:['#2F6FE0','#21C7A8','#9B4DD6'],verde:['#1E8F6A','#0D3B2E'],dorada:['#F5CB2A','#6B4E00']}[a.visor]||['#2A3236','#0B0E10'];
- const ink=dk(a.acento)?'#fff':'#1B2023';
- const deco={raya:`<path d="M50 10C54 30 56 50 54 80H62C64 50 62 30 58 10Z" fill="${a.acento}"/>`,
-  doble:`<path d="M44 10C47 30 48 50 46 80H50C52 50 51 30 48 10ZM58 10C62 30 63 50 61 80H65C67 50 66 30 62 10Z" fill="${a.acento}"/>`,
-  numero:`<g transform="translate(37 52) skewY(-6)"><circle r="8" fill="${a.acento}" stroke="#fff" stroke-width="1.2"/><text y="3.6" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="10.5" text-anchor="middle" fill="${ink}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text></g>`,
-  estrellas:[[38,26,1],[52,20,.8],[33,40,.8],[36,62,.9]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-5 1.5-1.6 5.2-1.5 2.3.9 3.2 4.6 0 2.5-3.2 4.6-2.3.9-5.2-1.5-1.5-1.6Z" fill="${a.acento}"/>`).join(''),
-  llamas:`<path d="M26 80C31 70 29 62 35 55 35 63 39 65 40 59 43 65 46 62 46 56 50 62 52 69 50 80Z" fill="${a.acento}"/>`,
-  cuadros:`<g fill="${a.acento}">${Array.from({length:33},(_,k)=>{const c=k%11,r=Math.floor(k/11);return (c+r)%2?'':`<rect x="${24+c*6}" y="${13+r*5}" width="6" height="5"/>`}).join('')}</g>`}[a.deco]||'';
- const vg=VIS.length>2?`<linearGradient id="ID-v" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="${VIS[0]}"/><stop offset=".5" stop-color="${VIS[2]}"/><stop offset="1" stop-color="${VIS[1]}"/></linearGradient>`:`<linearGradient id="ID-v" x1="0" x2=".3" y1="0" y2="1"><stop offset="0" stop-color="${VIS[0]}"/><stop offset="1" stop-color="${VIS[1]}"/></linearGradient>`;
- let front='';
- if(a.tipo==='integral')front=`<path d="M45 57L80 55 78 65C73 73 65 76 52 76 47 72 45 64 45 57Z" fill="${Cd}"/>
-  <path d="M38 38C46 32 66 31 80 36L81 52C70 55 52 56 41 54 36 50 35 43 38 38Z" fill="url(#ID-v)"/>
-  <path d="M60 33L68 33 60 55 52 55Z" fill="#fff" opacity=".22"/><path d="M71 34L74 34.5 67 54 64 54Z" fill="#fff" opacity=".18"/>
-  <path d="M38 38C46 32 66 31 80 36" stroke="${Cl}" stroke-width="1.4" fill="none"/><circle cx="40" cy="46" r="2.6" fill="${Cd}"/>
-  <path d="M60 64h12M61 68h10" stroke="#0006" stroke-width="2" stroke-linecap="round"/>`;
- if(a.tipo==='jet')front=`<path d="M46 50C58 46 70 46 74 50L75 66C66 70 54 70 46 68Z" fill="#1B2023"/><path d="M48 58C56 56 66 56 74 58L75 70C66 74 54 74 47 72Z" fill="${sh(J,.5)}"/>
-  <path d="M43 36C52 31 68 31 80 37L80 56C68 58 54 58 44 56 40 50 40 42 43 36Z" fill="url(#ID-v)" opacity=".88"/><path d="M62 33L69 33 62 56 55 56Z" fill="#fff" opacity=".22"/><circle cx="42" cy="44" r="2.6" fill="${Cd}"/>`;
- if(a.tipo==='cross')front=`<path d="M50 57L86 56 82 70C77 77 67 79 56 77 52 71 50 64 50 57Z" fill="${Cd}"/><path d="M68 62h10M68 66h9M68 70h8" stroke="#0006" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M30 43C40 40 48 39 52 40" stroke="#1B2023" stroke-width="5" fill="none"/>
-  <rect x="44" y="37" width="40" height="17" rx="7" fill="#1B2023"/><rect x="47" y="40" width="34" height="11" rx="5" fill="url(#ID-v)"/><path d="M62 40L68 40 63 51 57 51Z" fill="#fff" opacity=".3"/>
-  <path d="M42 24C58 15 80 18 94 29L89 36C77 29 60 27 47 31Z" fill="${a.acento}"/><path d="M42 24C58 15 80 18 94 29" stroke="#fff" stroke-opacity=".35" stroke-width="1.2" fill="none"/>`;
- /* ropa */
- const torso='M6 104C8 88 22 81 38 79L70 79C86 81 94 90 96 104Z';
- let ropa=`<path d="${torso}" fill="${J}"/><path d="M6 104C8 88 22 81 38 79L44 79C30 84 24 94 24 104Z" fill="#000" opacity=".18"/>`;
- if(a.ropa==='sudadera')ropa+=`<path d="M32 82C34 75 43 72 54 72S73 75 75 82C67 87 42 87 32 82Z" fill="${Jd}"/><path d="M48 85L47 97M60 85L61 97" stroke="#ECEFEA" stroke-width="1.6" stroke-linecap="round"/><path d="M34 100H74" stroke="${Jd}" stroke-width="2" opacity=".6"/>`;
- if(a.ropa==='cuero')ropa+=`<path d="M40 79L50 90 44 104H34L38 88Z" fill="${Jd}"/><path d="M68 79L58 88 66 104H76L72 88Z" fill="${Jd}"/><path d="M60 82L50 104" stroke="#C9CFCB" stroke-width="1.6"/><circle cx="73" cy="92" r="1.2" fill="#C9CFCB"/><circle cx="37" cy="92" r="1.2" fill="#C9CFCB"/>`;
- if(a.ropa==='racing')ropa+=`<path d="M40 76H68L70 84C60 86 48 86 38 84Z" fill="${Jd}"/><path d="M14 92C20 84 30 81 38 80L36 86C28 88 22 92 18 98Z" fill="${a.acento}"/><path d="M90 92C84 84 76 81 70 80L72 86C80 88 86 92 88 98Z" fill="${a.acento}"/><ellipse cx="20" cy="94" rx="8" ry="6" fill="#000" opacity=".2"/><ellipse cx="86" cy="94" rx="8" ry="6" fill="#000" opacity=".15"/><path d="M54 86V104" stroke="#0005" stroke-width="1.5"/>`;
- if(a.ropa==='cross')ropa+=`<path d="M42 79L54 90 66 79" fill="none" stroke="${a.acento}" stroke-width="3"/><path d="M10 96C14 90 18 87 22 85L26 100ZM94 96C90 90 86 87 82 85L78 100Z" fill="${a.acento}"/><text x="56" y="102" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="13" fill="${dk(J)?'#fff':'#1B2023'}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text>`;
- const neck=`<path d="M47 56L65 56 68 84C60 86 50 86 43 84Z" fill="${a.ropa==='sudadera'?'#E9A77E':'#1B2023'}"/>`;
- const pose={recto:'',ladeado:'rotate(-7 54 60)',arriba:'rotate(6 54 60) translate(0 -1)'}[a.pose]||'';
- const flip=a.lado==='izq'?'translate(100 0) scale(-1 1)':'';
- return u(`<svg viewBox="0 0 100 100" width="${size||48}" height="${size||48}" role="img" aria-label="Avatar de piloto" style="display:block;flex:none"><defs>
- <clipPath id="ID-o"><circle cx="50" cy="50" r="50"/></clipPath><clipPath id="ID-c"><path d="${SH}"/></clipPath>${vg}
- <radialGradient id="ID-bg" cx=".65" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
- <g clip-path="url(#ID-o)"><rect width="100" height="100" fill="${a.fondo}"/><rect width="100" height="100" fill="url(#ID-bg)"/>
- <g transform="${flip}"><g transform="translate(-3 -11) scale(1.06 1.12)">${neck}${ropa}</g><g transform="translate(7 9) scale(.82) ${pose}">
- <ellipse cx="56" cy="78" rx="20" ry="3.5" fill="#000" opacity=".25"/>
- <path d="${SH}" fill="${C}"/><g clip-path="url(#ID-c)">${deco}<path d="M27 47C25 27 39 14 56 14 44 18 36 30 36 46S40 70 46 78C35 78 29 70 28 60Z" fill="#000" opacity=".22"/></g>
- <path d="M44 20C52 16 62 16 70 19" stroke="#fff" stroke-opacity=".55" stroke-width="3" fill="none" stroke-linecap="round"/>
- ${front}</g></g></g></svg>`);
+ const hx=c=>{const n=parseInt(c.slice(1),16);return[n>>16,(n>>8)&255,n&255]};
+ const sh=(c,k)=>'#'+hx(c).map(v=>Math.max(0,Math.min(255,Math.round(k>1?v+(255-v)*(k-1):v*k))).toString(16).padStart(2,'0')).join('');
+ const lum=c=>{const [r,g,b]=hx(c);return .3*r+.59*g+.11*b};
+ const C=a.casco,J=a.chaqueta,A=a.acento,girl=a.genero==='chica';
+ const ink=c=>lum(c)>140?'#15191B':'#fff';
+ /* ---------- casco (vista frontal, viewBox 200) ---------- */
+ const T=a.tipo;
+ const SHELL={integral:'M100 22C141 22 167 50 167 93C167 123 159 146 147 158C133 168 117 171 100 171S67 168 53 158C41 146 33 123 33 93C33 50 59 22 100 22Z',
+  cross:'M100 24C140 24 165 51 165 92C165 118 160 136 152 148L132 176C122 186 112 189 100 189S78 186 68 176L48 148C40 136 35 118 35 92C35 51 60 24 100 24Z',
+  jet:'M100 22C141 22 167 50 167 93V150C167 158 160 162 152 160L148 120C140 104 122 96 100 96S60 104 52 120L48 160C40 162 33 158 33 150V93C33 50 59 22 100 22Z'}[T];
+ const PORT={integral:'M47 86C52 67 74 60 100 60S148 67 153 86C156 99 152 110 145 114C131 120 116 122 100 122S69 120 55 114C48 110 44 99 47 86Z',
+  cross:'M50 88C54 74 76 68 100 68S146 74 150 88C152 98 149 106 143 109C130 114 116 116 100 116S70 114 57 109C51 106 48 98 50 88Z',
+  jet:''}[T];
+ const fin={brillo:[C,1],mate:[C,1],cromo:['url(#ID-cr)',1],oro:['url(#ID-au)',1],holo:['url(#ID-ho)',1],neon:[C,1]}[a.acabado]||[C,1];
+ const VZ={ahumada:['#3B4549','#07090A','#111'],iridiscente:['#2F6FE0','#21C7A8','#B14DE0'],verde:['#38D39B','#0B3B2C','#0F5A43'],dorada:['#FFE27A','#7A5600','#C9951A'],azul:['#7FD3FF','#0B2A5A','#1F5FB8'],roja:['#FF8A6B','#5A0B0B','#C0322A']}[a.visor]||['#3B4549','#07090A','#111'];
+ const deco={nada:'',
+  raya:`<path d="M90 0H110V200H90Z" fill="${A}"/><path d="M86 0H89V200H86ZM111 0H114V200H111Z" fill="#fff" opacity=".85"/>`,
+  doble:`<path d="M74 0H84V200H74ZM116 0H126V200H116Z" fill="${A}"/>`,
+  numero:`<g transform="translate(100 44)"><ellipse rx="19" ry="15" fill="${A}" stroke="#fff" stroke-width="2.5"/><text y="7" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="21" fill="${ink(A)}">${String(a.num||'7').replace(/\D/g,'').slice(0,2)||'7'}</text></g>`,
+  estrellas:[[66,44,1.3],[134,44,1.3],[100,32,1],[48,120,1.1],[152,120,1.1]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k*2})" d="M0-5 1.5-1.6 5.2-1.5 2.3.9 3.2 4.6 0 2.5-3.2 4.6-2.3.9-5.2-1.5-1.5-1.6Z" fill="${A}"/>`).join(''),
+  llamas:`<path d="M20 200C30 176 26 160 38 140 40 156 48 160 50 146 56 160 62 154 62 140 70 152 74 168 70 200ZM180 200C170 176 174 160 162 140 160 156 152 160 150 146 144 160 138 154 138 140 130 152 126 168 130 200Z" fill="${A}"/>`,
+  cuadros:`<g fill="${A}">${Array.from({length:48},(_,k)=>{const c=k%12,r=Math.floor(k/12);return (c+r)%2?'':`<rect x="${28+c*12}" y="${20+r*10}" width="12" height="10"/>`}).join('')}</g>`,
+  tribal:`<path d="M100 26C88 40 70 46 52 52 66 54 76 60 80 70 84 56 92 46 100 42 108 46 116 56 120 70 124 60 134 54 148 52 130 46 112 40 100 26Z" fill="${A}"/>`}[a.deco]||'';
+ /* marcas inventadas (no imitan a ninguna real) */
+ const BR={TRUENO:'TRUENO',PIÑON:'PIÑÓN',GASSS:'GASSS',CHISPA:'CHISPA'}[a.marca]||'';
+ let H=`<g filter="${a.acabado==='neon'?'url(#ID-glow)':''}">`;
+ H+=`<path d="${SHELL}" fill="${fin[0]}"/><g clip-path="url(#ID-c)">${deco}
+  <path d="${SHELL}" fill="url(#ID-sd)"/>${a.acabado==='mate'?'':`<path d="M58 44C70 30 86 26 102 26 86 32 72 40 64 54Z" fill="#fff" opacity=".55"/><ellipse cx="128" cy="40" rx="10" ry="4" transform="rotate(25 128 40)" fill="#fff" opacity=".35"/>`}</g>
+  <path d="${SHELL}" fill="none" stroke="${sh(C,.45)}" stroke-width="2.2"/>`;
+ if(T==='integral'){
+  H+=`<path d="M86 30Q100 26 114 30L112 40Q100 37 88 40Z" fill="${sh(C,.6)}"/><path d="M90 33h20M90 36.5h20" stroke="#000" stroke-opacity=".45" stroke-width="1.3"/>
+  <path d="M62 44Q70 38 78 38L76 46Q69 46 64 50Z M138 44Q130 38 122 38L124 46Q131 46 136 50Z" fill="${sh(C,.6)}"/>
+  <path d="M40 78C44 62 70 52 100 52S156 62 160 78L160 92C158 116 150 124 100 126S42 116 40 92Z" fill="${sh(C,.55)}"/>
+  <path d="${PORT}" fill="url(#ID-v)"/>
+  <path d="M51 82C58 68 78 63 100 63S142 68 149 82" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M60 110L78 66H96L76 118Z" fill="#fff" opacity=".16"/><path d="M84 118L100 64H106L90 119Z" fill="#fff" opacity=".12"/>
+  <path d="M120 66C132 68 142 72 147 80" stroke="#fff" stroke-opacity=".7" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="51" cy="86" r="3.2" fill="#1B2023"/><circle cx="149" cy="86" r="3.2" fill="#1B2023"/>
+  <rect x="31" y="84" width="14" height="26" rx="6" fill="${sh(C,.5)}"/><circle cx="38" cy="97" r="3.5" fill="#9AA5A8"/><rect x="155" y="84" width="14" height="26" rx="6" fill="${sh(C,.5)}"/><circle cx="162" cy="97" r="3.5" fill="#9AA5A8"/>
+  <path d="M84 132H116L112 146H88Z" fill="${sh(C,.45)}"/><path d="M88 136H112M89 140H111M90 144H110" stroke="#000" stroke-opacity=".55" stroke-width="1.6"/>
+  ${BR?`<text x="100" y="160" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-style="italic" font-size="13" letter-spacing="1" fill="${ink(C)}" opacity=".9">${BR}</text>`:''}
+  <path d="M58 158C78 168 122 168 142 158L140 166C120 175 80 175 60 166Z" fill="#15191B"/>`}
+ if(T==='cross'){
+  H+=`<path d="M64 148L100 136 136 148 126 178C116 186 84 186 74 178Z" fill="${sh(C,.8)}"/>
+  <path d="M86 150H114L110 176H90Z" fill="${sh(C,.45)}"/><path d="M89 156H111M90 162H110M91 168H109" stroke="#000" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M36 98Q36 84 50 82H150Q164 84 164 98" stroke="#15191B" stroke-width="10" fill="none"/>
+  <rect x="46" y="76" width="108" height="44" rx="20" fill="#15191B"/><rect x="53" y="82" width="94" height="32" rx="14" fill="url(#ID-v)"/>
+  <path d="M96 82L110 82 98 114 84 114Z" fill="#fff" opacity=".22"/><path d="M62 90C70 84 84 83 92 83" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M93 116Q100 124 107 116" fill="#15191B"/>
+  <path d="M18 64C40 30 160 30 182 64L172 76C150 54 50 54 28 76Z" fill="${A}" stroke="${sh(A,.6)}" stroke-width="2"/><path d="M40 52C70 40 130 40 160 52" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none"/>
+  ${BR?`<text x="100" y="63" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-style="italic" font-size="13" fill="${ink(A)}">${BR}</text>`:''}`}
+ if(T==='jet'){
+  H+=`<path d="M52 120C60 104 80 98 100 98S140 104 148 120L150 170H50Z" fill="#15191B"/>
+  <path d="M58 150C70 144 130 144 142 150L144 176H56Z" fill="${sh(J,.55)}"/><path d="M60 158C80 154 120 154 140 158" stroke="#000" stroke-opacity=".25" stroke-width="2" fill="none"/>
+  <rect x="56" y="104" width="88" height="32" rx="14" fill="#15191B"/><rect x="61" y="108" width="78" height="24" rx="11" fill="url(#ID-v)"/><path d="M98 108L108 108 100 132 90 132Z" fill="#fff" opacity=".25"/>
+  <path d="M40 70C48 58 74 52 100 52S152 58 160 70V112C152 92 128 84 100 84S48 92 40 112Z" fill="url(#ID-v)" opacity=".55"/><path d="M52 66C66 58 84 56 98 56" stroke="#fff" stroke-opacity=".6" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="40" cy="92" r="5" fill="#9AA5A8"/><circle cx="160" cy="92" r="5" fill="#9AA5A8"/>
+  ${BR?`<text x="100" y="44" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-style="italic" font-size="13" fill="${ink(C)}" opacity=".9">${BR}</text>`:''}`}
+ H+='</g>';
+ /* extras divertidos (premium) */
+ const X={nada:'',
+  cuernos:`<path d="M44 52C24 44 14 24 18 6 28 22 40 30 56 34Z M156 52C176 44 186 24 182 6 172 22 160 30 144 34Z" fill="#F3E9D2" stroke="#8C7B5A" stroke-width="2"/><path d="M22 16L30 22M178 16L170 22" stroke="#8C7B5A" stroke-width="2"/>`,
+  gato:`<path d="M50 44L46 6 82 30Z M150 44L154 6 118 30Z" fill="${C}" stroke="${sh(C,.45)}" stroke-width="2.2"/><path d="M54 36L52 16 72 30Z M146 36L148 16 128 30Z" fill="#FF9DB5"/>`,
+  cresta:`<path d="M80 26L74 0 88 20 92 -4 100 18 108 -4 112 20 126 0 120 26Z" fill="${A}" stroke="${sh(A,.55)}" stroke-width="2"/>`,
+  aleron:`<path d="M44 34C70 14 130 14 156 34L162 26C132 2 68 2 38 26Z" fill="${sh(C,.4)}"/><path d="M52 30L60 22M148 30L140 22" stroke="${sh(C,.3)}" stroke-width="4"/>`,
+  antena:`<path d="M126 32Q140 10 150 2" stroke="#15191B" stroke-width="3" fill="none"/><circle cx="151" cy="2" r="8" fill="${A}" stroke="#15191B" stroke-width="2"/>`,
+  corona:`<path d="M66 30L70 2 86 18 100 -2 114 18 130 2 134 30Z" fill="#F2C200" stroke="#8A6400" stroke-width="2"/><circle cx="100" cy="14" r="4" fill="#E8392F"/><circle cx="80" cy="20" r="3" fill="#2F6FE0"/><circle cx="120" cy="20" r="3" fill="#2F6FE0"/>`}[a.extra]||'';
+ /* cuerpo frontal */
+ const torso=girl?'M30 204C32 182 54 170 78 166L122 166C146 170 168 182 170 204Z':'M8 204C10 180 38 166 70 162L130 162C162 166 190 180 192 204Z';
+ const hair=girl?`<path d="M52 128C38 150 36 184 52 204H76C62 184 62 156 70 140Z M148 128C162 150 164 184 148 204H124C138 184 138 156 130 140Z" fill="${a.pelo}"/><path d="M50 150C46 170 50 190 58 200M150 150C154 170 150 190 142 200" stroke="#000" stroke-opacity=".2" stroke-width="2" fill="none"/>`:'';
+ let R=`<rect x="${girl?31:9}" y="200" width="${girl?138:182}" height="30" fill="${J}"/><path d="${torso}" fill="${J}"/><path d="${torso}" fill="url(#ID-bd)"/>`;
+ const cx1=girl?78:70,cx2=girl?122:130;
+ if(a.ropa==='sudadera')R+=`<path d="M${cx1-6} 168C${cx1} 158 ${cx2} 158 ${cx2+6} 168C${cx2} 182 ${cx1} 182 ${cx1-6} 168Z" fill="${sh(J,.7)}"/><path d="M92 178L90 198M108 178L110 198" stroke="#ECEFEA" stroke-width="2.4" stroke-linecap="round"/><circle cx="90" cy="199" r="2.4" fill="#ECEFEA"/><circle cx="110" cy="199" r="2.4" fill="#ECEFEA"/>`;
+ if(a.ropa==='cuero')R+=`<path d="M${cx1} 166L96 186 86 204H${girl?60:44}L${cx1-4} 180Z" fill="${sh(J,.75)}"/><path d="M${cx2} 166L104 186 114 204H${girl?140:156}L${cx2+4} 180Z" fill="${sh(J,.75)}"/><path d="M110 170L94 204" stroke="#C9CFCB" stroke-width="2.2"/><circle cx="${girl?60:48}" cy="190" r="2" fill="#C9CFCB"/><circle cx="${girl?140:152}" cy="190" r="2" fill="#C9CFCB"/>`;
+ if(a.ropa==='racing')R+=`<path d="M${cx1} 160H${cx2}L${cx2+2} 174C112 178 88 178 ${cx1-2} 174Z" fill="${sh(J,.7)}"/><path d="M100 176V204" stroke="#C9CFCB" stroke-width="2"/><path d="M${girl?36:16} 192C${girl?44:26} 178 ${cx1-10} 170 ${cx1} 168L${cx1-2} 178C${cx1-14} 182 ${girl?52:36} 190 ${girl?46:28} 200Z" fill="${A}"/><path d="M${girl?164:184} 192C${girl?156:174} 178 ${cx2+10} 170 ${cx2} 168L${cx2+2} 178C${cx2+14} 182 ${girl?148:164} 190 ${girl?154:172} 200Z" fill="${A}"/>`;
+ if(a.ropa==='cross')R+=`<path d="M${cx1+4} 166L100 186 ${cx2-4} 166" fill="none" stroke="${A}" stroke-width="5"/><path d="M${girl?32:12} 200C${girl?40:22} 186 ${girl?50:36} 176 ${cx1-6} 170L${cx1-2} 184Z M${girl?168:188} 200C${girl?160:178} 186 ${girl?150:164} 176 ${cx2+6} 170L${cx2+2} 184Z" fill="${A}"/>`;
+ const neck=`<path d="M80 138H120L126 170C112 176 88 176 74 170Z" fill="#15191B"/>`;
+ const pr=['cuernos','gato','cresta','corona'].includes(a.extra)||['cromo','oro','holo','neon'].includes(a.acabado);
+ return u(`<svg viewBox="0 0 200 200" width="${size||48}" height="${size||48}" role="img" aria-label="Avatar de ${girl?'piloto chica':'piloto chico'}" style="display:block;flex:none"><defs>
+ <clipPath id="ID-o"><circle cx="100" cy="100" r="100"/></clipPath><clipPath id="ID-c"><path d="${SHELL}"/></clipPath>
+ <radialGradient id="ID-sd" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></radialGradient>
+ <linearGradient id="ID-bd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient>
+ <linearGradient id="ID-v" x1=".2" x2=".8" y1="0" y2="1"><stop offset="0" stop-color="${VZ[0]}"/><stop offset=".55" stop-color="${VZ[2]}"/><stop offset="1" stop-color="${VZ[1]}"/></linearGradient>
+ <linearGradient id="ID-cr" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F4F6F7"/><stop offset=".45" stop-color="#8E9AA0"/><stop offset=".55" stop-color="#3A4448"/><stop offset="1" stop-color="#C9D2D6"/></linearGradient>
+ <linearGradient id="ID-au" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FFF1A8"/><stop offset=".4" stop-color="#E0A800"/><stop offset=".7" stop-color="#8A6400"/><stop offset="1" stop-color="#F5CB2A"/></linearGradient>
+ <linearGradient id="ID-ho" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#FF7EB6"/><stop offset=".33" stop-color="#7EC8FF"/><stop offset=".66" stop-color="#9DFFB0"/><stop offset="1" stop-color="#C69BFF"/></linearGradient>
+ <filter id="ID-glow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="${C}" flood-opacity=".9"/></filter>
+ <radialGradient id="ID-bg" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+ <g clip-path="url(#ID-o)"><rect width="200" height="200" fill="${a.fondo}"/><rect width="200" height="200" fill="url(#ID-bg)"/>
+ ${pr?'<g opacity=".35" fill="#fff"><path d="M30 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M168 150l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M170 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>':''}
+ <g transform="translate(0 -18)">${hair}${R}${neck}</g><ellipse cx="100" cy="${T==='cross'?150:137}" rx="36" ry="6" fill="#000" opacity=".25"/>
+ <g transform="translate(100 ${T==='cross'?8:12}) scale(.74) translate(-100 0)">${X&&a.extra!=='aleron'?'':''}${['cuernos','gato'].includes(a.extra)?X:''}${H}${['cuernos','gato'].includes(a.extra)?'':X}</g>
+ </g></svg>`);
 }
 /* Estadísticas y medallas (solo cuentan las motos propias, no la de ejemplo) */
 function stats(){
@@ -774,7 +826,7 @@ function renderProf(){
  <p style="margin:6px 0 0"><b>Nivel ${lv.t}</b> · ${lv.k} de ${M.length} medallas</p></div><button class="btn sm" data-p="close" aria-label="Cerrar">✕</button></div>
  <div class="chips ptabs">${[['av','Avatar'],['md','Medallas'],['inv','Invita'],['dt','Tus datos']].map(([k,l])=>`<button class="chip" data-p="tab" data-id="${k}" aria-pressed="${profTab===k}">${l}</button>`).join('')}</div>
  <div class="pcont">${
-  profTab==='av'?`<p class="mute" style="margin:0">Lo que tiene candado se desbloquea apuntando mantenimientos y ganando medallas.</p>${row('tipo','Casco')}${row('casco','Color del casco',1)}${row('deco','Decoración')}${a.deco==='numero'||a.ropa==='cross'?`<label class="avr">Dorsal<input id="pnum" inputmode="numeric" maxlength="2" value="${esc(a.num)}" style="max-width:90px"></label>`:''}${row('acento','Color de la decoración',1)}${row('visor','Visera')}${row('ropa','Ropa')}${row('chaqueta','Color de la ropa',1)}${row('pose','Pose')}${row('lado','Mira hacia')}${row('fondo','Fondo',1)}`:
+  profTab==='av'?`<p class="mute" style="margin:0">Lo que tiene candado se desbloquea apuntando mantenimientos y ganando medallas. Lo marcado con ⭐ es estilo Premium.</p>${row('genero','Piloto')}${a.genero==='chica'?row('pelo','Pelo',1):''}${row('tipo','Casco')}${row('casco','Color del casco',1)}${row('acabado','Acabado')}${row('deco','Decoración')}${a.deco==='numero'||a.ropa==='cross'?`<label class="avr">Dorsal<input id="pnum" inputmode="numeric" maxlength="2" value="${esc(a.num)}" style="max-width:90px"></label>`:''}${row('acento','Color de la decoración',1)}${row('visor','Visera')}${row('marca','Marca del casco')}${row('extra','Extras')}${row('ropa','Ropa')}${row('chaqueta','Color de la ropa',1)}${row('fondo','Fondo',1)}`:
   profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small></div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p>`:
   profTab==='inv'?`<h3 style="margin:0">Invita a tus amigos moteros</h3><p style="margin:0">Pásales tu enlace: MotoAlDía es gratis y les avisa de la ITV, el seguro y el mantenimiento.</p>
    <div class="row" style="gap:8px"><button class="btn pri" data-p="share">Compartir invitación</button><a class="btn" data-p="wa" href="https://wa.me/?text=${encodeURIComponent('Mira MotoAlDía, te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis: '+link)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn" data-p="copyl">Copiar enlace</button></div>
