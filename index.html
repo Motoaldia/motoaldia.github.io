@@ -101,6 +101,8 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 .fbar{height:8px;background:var(--line);border-radius:6px;overflow:hidden}.fbar b{display:block;height:100%;background:var(--sign);transition:width .4s}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
 @media (prefers-reduced-motion:reduce){.mico,.plate.fun .shine{animation:none}}
+.it .ft{flex-wrap:wrap}.it .ft>.row{flex:1 1 100%!important;flex-wrap:wrap}.ago .chips{flex-wrap:wrap;overflow:visible}
+.ago{display:grid;gap:8px;margin-top:10px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--sign) 14%,transparent)}
 </style>
 </head>
 <body>
@@ -380,6 +382,13 @@ function tstat(m,t){
  if(t.mo){const d=pd(last.f);d.setMonth(d.getMonth()+t.mo);const left=Math.round((d-pd(today()))/864e5);p=Math.max(p,1-left/(t.mo*30.4));txt.push(left>0?(left<=60?left+' días':'hasta '+d.toLocaleDateString('es-ES',{month:'short',year:'numeric'})):'vencida hace '+(-left)+' días')}
  return{p:Math.max(0,p),txt:txt.join(' · '),last};
 }
+let agoOpen=null;
+const KMMES={ciudad:500,rutas:350,viaje:1200,mixto:600};
+function agoHTML(m,t){const km=+m.km>0;
+ return `<div class="ago"><p style="margin:0"><b>¿Cuándo fue, más o menos?</b> <span class="mute">No hace falta ser exacto: calculamos con lo que recuerdes.</span></p>
+ <div class="chips" style="margin:0">${[[1,'Hace 1 mes'],[2,'2 meses'],[3,'3 meses'],[6,'6 meses'],[12,'1 año'],[24,'Más de 1 año']].map(([n,l])=>`<button class="chip" data-a="agoset" data-id="${t.id}" data-mo="${n}">${l}</button>`).join('')}</div>
+ <div class="chips" style="margin:0">${[[1000,'Hace 1.000 km'],[2000,'2.000 km'],[4000,'4.000 km'],[8000,'8.000 km']].map(([n,l])=>`<button class="chip" data-a="agoset" data-id="${t.id}" data-km="${n}"${km?'':' disabled title="Pon antes los km de tu moto"'}>${l}</button>`).join('')}</div>
+ ${km?'':'<p class="mute" style="margin:0;font-size:13px">Para calcular por kilómetros, escribe arriba los km que tiene ahora tu moto.</p>'}</div>`}
 const tc=p=>p>=1?'bad':p>=.8?'warn':'ok',tl=p=>p>=1?'Toca ya':p>=.8?'Pronto':'Bien';
 const P={
  aceite:{cat:'Aceite de motor',why:'En casi todas las motos el aceite lubrica también el embrague, así que debe ser específico de moto.',base:['Norma JASO MA o MA2 (embrague en baño de aceite)','Viscosidad la del manual, a menudo 10W-40'],naked:['Sintético si apuras el régimen alto'],trail:['Sintético o semisintético; aguanta bien el calor en pistas'],scooter:['Muchos scooters automáticos usan JASO MB: compruébalo'],custom:['Semisintético suele bastar en motores de giro bajo'],pr:'desde 12 € el litro'},
@@ -1028,7 +1037,7 @@ function render(){
   if(!m.km)h+='<div class="alert warn">Pon los kilómetros de tu moto arriba para calcular lo que falta.</div>';
   h+='<p class="mute">Pulsa «Hecho hoy» cuando hagas una tarea: se apunta sola en el historial y la barra vuelve a verde.</p>';
   h+=healthGrid(m);
-  R.forEach(({t,s})=>{const H=health(m,t),g=DIY.find(x=>x.tk===t.id);h+=`<div class="card it" id="tk-${t.id}"><div class="hd"><span class="row" style="gap:10px;align-items:center;flex:1 1 auto;min-width:0"><span class="hi ${H.c}">${picon(t.id)}</span><h3 style="margin:0">${t.n}</h3></span><b class="${H.c}">${H.h===null?'Sin datos':hl(H.h)+' · '+H.h+' %'}</b></div><div class="bar" role="img" aria-label="Salud ${H.h===null?'sin datos':H.h+' por ciento'}"><b style="width:${H.h===null?0:Math.max(3,H.h)}%;background:var(--${H.c||'line'})"></b></div><div class="ft"><span>${esc(s.txt)}${s.last?' · última: '+fmt(s.last.f):''}</span><span class="row" style="gap:8px;flex:none">${g?`<button class="btn sm" data-a="diygo" data-id="${g.id}">Hazlo tú</button>`:''}${TASK_CAT[t.id]?`<button class="btn sm" data-a="shop" data-id="${TASK_CAT[t.id]}">Ver productos</button>`:''}<button class="btn sm" data-a="done" data-id="${t.id}">Hecho hoy</button></span></div></div>`});
+  R.forEach(({t,s})=>{const H=health(m,t),g=DIY.find(x=>x.tk===t.id);h+=`<div class="card it" id="tk-${t.id}"><div class="hd"><span class="row" style="gap:10px;align-items:center;flex:1 1 auto;min-width:0"><span class="hi ${H.c}">${picon(t.id)}</span><h3 style="margin:0">${t.n}</h3></span><b class="${H.c}">${H.h===null?'Sin datos':hl(H.h)+' · '+H.h+' %'}</b></div><div class="bar" role="img" aria-label="Salud ${H.h===null?'sin datos':H.h+' por ciento'}"><b style="width:${H.h===null?0:Math.max(3,H.h)}%;background:var(--${H.c||'line'})"></b></div><div class="ft"><span>${esc(s.txt)}${s.last?' · última: '+fmt(s.last.f):''}</span><span class="row" style="gap:8px;flex:none">${g?`<button class="btn sm" data-a="diygo" data-id="${g.id}">Hazlo tú</button>`:''}${TASK_CAT[t.id]?`<button class="btn sm" data-a="shop" data-id="${TASK_CAT[t.id]}">Ver productos</button>`:''}<button class="btn sm" data-a="done" data-id="${t.id}">Hecho hoy</button><button class="btn sm" data-a="ago" data-id="${t.id}" aria-expanded="${agoOpen===t.id}">Lo hice hace…</button></span></div>${agoOpen===t.id?agoHTML(m,t):''}</div>`});
  }
  if(S.tab==='y')h+=diyHTML(m);
  if(S.tab==='c'){
@@ -1127,6 +1136,12 @@ function handle(b){
   toast(m.id==='demo'?'Apuntado en la moto de ejemplo. Añade la tuya para ganar medallas.':'✓ Apuntado en el historial');}
  else if(a==='useitv'){m.dates.itv=b.dataset.id;S.tab='v'}
  else if(a==='rm')m.log=m.log.filter(x=>x.i!==b.dataset.id);
+ else if(a==='ago'){agoOpen=agoOpen===b.dataset.id?null:b.dataset.id;render();return}
+ else if(a==='agoset'){const t=TASKS.find(x=>x.id===b.dataset.id),per=KMMES[m.use]||600,km=+m.km||0;let mo,dk;
+  if(b.dataset.km){dk=+b.dataset.km;mo=Math.max(0,Math.round(dk/per))}else{mo=+b.dataset.mo;dk=mo*per}
+  const d=new Date();d.setMonth(d.getMonth()-mo);const f=d.toISOString().slice(0,10);
+  m.log.push({i:'l'+Date.now(),f,t:t.n,tk:t.id,k:km?String(Math.max(0,km-dk)):'',c:'',n:'Fecha y km aproximados',aprox:1});
+  agoOpen=null;trk('arreglo-apuntado',{tarea:t.id,via:b.dataset.km?'hace-km':'hace-meses'});toast('✓ Apuntado. Te avisaremos cuando toque');}
  else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);trk('arreglo-apuntado',{tarea:t.id,via:'hecho-hoy'});m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''})}
  else if(a==='shop'){S.tab='p';cat=b.dataset.id;render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='cat'){cat=b.dataset.id;render();return}
