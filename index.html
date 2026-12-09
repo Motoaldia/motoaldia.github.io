@@ -74,6 +74,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 #toast.on{transform:translate(-50%,0)}
 .pcta{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcta p{margin:0;flex:1}
 .ws{display:grid;gap:10px}.wsc{display:grid;gap:10px;margin:0}.wsc .row a{white-space:nowrap}
+
+.tab.tshop{display:inline-flex;align-items:center;gap:6px;position:relative;background:linear-gradient(135deg,#FF7B70,#F2C200);color:#1B2023;border-color:transparent;font-weight:700;padding-right:16px;box-shadow:0 3px 10px rgba(242,194,0,.35)}
+.tab.tshop[aria-selected=true]{background:#1B2023;color:#F2C200;border-color:#1B2023}
+.tab.tshop .bag{animation:bagw 3.2s ease-in-out infinite;transform-origin:50% 20%}
+.tab.tshop .spark{position:absolute;top:-6px;right:2px;font-style:normal;font-size:13px;color:#fff;text-shadow:0 0 4px #F2C200;animation:spark 2.4s ease-in-out infinite}
+@keyframes bagw{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}82%{transform:rotate(12deg)}88%{transform:rotate(-8deg)}94%{transform:rotate(4deg)}}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.1)}}
+@media (prefers-reduced-motion:reduce){.tab.tshop .bag,.tab.tshop .spark{animation:none}.tab.tshop .spark{opacity:1}}
 </style>
 </head>
 <body>
@@ -311,7 +319,7 @@ const TASKS=[
  {id:'bateria',n:'Batería',mo:12}];
 const OLD={'Aceite y filtros':'aceite','Neumáticos':'neum','Frenos':'frenos','Cadena y transmisión':'kit','Batería':'bateria'};
 const DL=[['itv','ITV'],['seg','Seguro'],['rev','Revisión']];
-const TABS=[['f','Ficha'],['v','Vencimientos'],['m','Mantenimiento'],['y','Hazlo tú mismo'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['p','Tienda'],['t','Talleres'],['h','Historial'],['q','Pasaporte']];
+const TABS=[['f','Ficha'],['p','Tienda'],['v','Vencimientos'],['m','Mantenimiento'],['y','Hazlo tú mismo'],['t','Talleres'],['d','¿Qué le pasa?'],['c','Antes de la ITV'],['h','Historial'],['q','Pasaporte']];
 let S={sel:null,tab:'v',motos:[]};
 try{const r=localStorage.getItem(KEY);if(r){const p=JSON.parse(r);if(p&&Array.isArray(p.motos))S=Object.assign(S,p)}}catch(e){}
 var trk=(n,d)=>{try{if(window.umami&&umami.track)d?umami.track(n,d):umami.track(n)}catch(e){}};
@@ -964,7 +972,7 @@ function render(){
  <div class="row"><label>Tipo<select data-f="type">${Object.entries(TYPE_N).map(([k,v])=>`<option value="${k}"${m.type===k?' selected':''}>${v}</option>`).join('')}</select></label><label>Uso principal<select data-f="use">${Object.entries(USE_N).map(([k,v])=>`<option value="${k}"${m.use===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
  ${modelById(m.model)?`<p style="margin:0"><b>Modelo:</b> ${esc(modelById(m.model).b+' '+modelById(m.model).n)} · <button class="link" data-a="tab" data-id="f">Ver ficha</button></p>`:'<p class="mute" style="margin:0">Busca tu modelo arriba para ver su ficha y productos exactos.</p>'}
  ${m.id==='demo'?'<div class="alert warn" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px">Esta es una <b>moto de ejemplo</b> con datos inventados.</span><button class="btn sm" data-a="add" type="button">+ Añadir la mía</button><button class="btn sm" data-a="del" type="button">🗑️ Quitar ejemplo</button></div>':`<div class="row" style="justify-content:flex-end;margin:0"><button class="link" data-a="del" type="button">🗑️ Quitar esta moto del garaje</button></div>`}</div>`;
- h+='<div class="tabs" role="tablist">'+TABS.map(t=>`<button class="tab" role="tab" data-a="tab" data-id="${t[0]}" aria-selected="${S.tab===t[0]}">${t[1]}</button>`).join('')+'</div>';
+ h+='<div class="tabs" role="tablist">'+TABS.map(t=>`<button class="tab${t[0]==='p'?' tshop':''}" role="tab" data-a="tab" data-id="${t[0]}" aria-selected="${S.tab===t[0]}">${t[0]==='p'?'<svg class="bag" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z" fill="currentColor"/><path d="M9 10V7a3 3 0 0 1 6 0v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="11" r="1.1" fill="#fff"/><circle cx="15" cy="11" r="1.1" fill="#fff"/></svg><span>Tienda</span><i class="spark" aria-hidden="true">✦</i>':t[1]}</button>`).join('')+'</div>';
  if(S.tab==='v'){
   const urg=DL.map(([k,n])=>({n,d:days(m.dates[k])})).filter(x=>x.d!==null&&x.d<=30).sort((a,b)=>a.d-b.d);
   urg.forEach(u=>{const s=st(u.d);h+=`<div class="alert ${s.c==='bad'?'':'warn'}"><b>${u.n}:</b> ${u.d<0?'caducada '+s.s:u.d===0?'vence hoy':'vence en '+u.d+(u.d===1?' día':' días')}.</div>`});
