@@ -1259,19 +1259,23 @@ const RARM={manos:'rara',cadena:'rara',papeles:'rara',fechas:'rara',cuentas:'rar
 const rarOf=id=>RAR[RARM[id]||'comun'];
 let celPend=[],celT=null,actx=null;
 function celebrate(o){celPend.push(o);clearTimeout(celT);celT=setTimeout(celFlush,450)}
-function sfx(stars,combo){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==='suspended')c.resume();const t0=c.currentTime+.02,out=c.createGain();out.gain.value=.9;out.connect(c.destination);
- const noise=(t,d,f1,f2,g,q)=>{const n=c.createBufferSource(),b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,2);n.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=q||1.2;f.frequency.setValueAtTime(f1,t);f.frequency.exponentialRampToValueAtTime(f2,t+d);const v=c.createGain();v.gain.value=g;n.connect(f).connect(v).connect(out);n.start(t)};
- const tone=(f,t,d,type,g,f2)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.006);v.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(v).connect(out);o.start(t);o.stop(t+d+.03)};
- // estilo "takedown": aire que sube, golpetazo grave distorsionado, crujido de chapa y cristales
- const big=stars>=3||combo,ti=t0+(big?.3:.18);
- {const n=c.createBufferSource(),d=big?.32:.2,bb=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=bb.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(i/x.length,2.2);n.buffer=bb;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.9;f.frequency.setValueAtTime(400,t0);f.frequency.exponentialRampToValueAtTime(3500,t0+d);const v=c.createGain();v.gain.value=.45;n.connect(f).connect(v).connect(out);n.start(t0)}
- {const ws=c.createWaveShaper(),cv=new Float32Array(1024);for(let i=0;i<1024;i++){const x=i/512-1;cv[i]=Math.tanh(x*4)}ws.curve=cv;const o=c.createOscillator(),v=c.createGain();o.type='sine';o.frequency.setValueAtTime(big?110:140,ti);o.frequency.exponentialRampToValueAtTime(28,ti+(big?.7:.4));v.gain.setValueAtTime(big?.9:.6,ti);v.gain.exponentialRampToValueAtTime(.001,ti+(big?.8:.45));const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=900;o.connect(ws).connect(lp).connect(v).connect(out);o.start(ti);o.stop(ti+.9)}
- noise(ti,big?.35:.2,1800,400,big?.5:.3,1.5);noise(ti+.01,.12,5000,2500,.25,4);
- [523,1187,1789,2533].forEach((f,k)=>tone(f*(big?.75:1),ti+.005,big?.7:.35,'sine',.05/(k+1)));
- if(big)for(let k=0;k<7;k++){const t=ti+.05+Math.random()*.35;tone(4000+Math.random()*4000,t,.08,'sine',.025)}
- // estrellas: un "ting" por estrella, cada vez más agudo
- const base=ti+(big?.35:.25),st=combo?Math.min(8,stars):stars;for(let i=0;i<st;i++){const t=base+i*(combo?.11:.18),f=[988,1175,1397,1568,1760,1976,2349,2637][i];tone(f,t,.35,'square',.045);tone(f*2,t,.25,'sine',.05);tone(f*3.01,t,.12,'sine',.02)}
- if(stars>=4||combo){const t=base+st*(combo?.11:.18)+.05;[1047,1319,1568,2093].forEach((f,k)=>tone(f,t+k*.015,.9,'triangle',.05));noise(t,.6,6000,9000,.08,2)}
+function sfx(stars,combo){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==='suspended')c.resume();const t0=c.currentTime+.02;
+ // salida con eco corto, para que brille como en los menús arcade
+ const out=c.createGain();out.gain.value=.8;const dl=c.createDelay();dl.delayTime.value=.13;const fb=c.createGain();fb.gain.value=.28;const wet=c.createGain();wet.gain.value=.35;
+ out.connect(c.destination);out.connect(dl);dl.connect(fb).connect(dl);dl.connect(wet).connect(c.destination);
+ const bell=(f,t,d,g)=>{[[1,1],[2.01,.35],[3.02,.15],[4.2,.07]].forEach(([m,a])=>{const o=c.createOscillator(),v=c.createGain();o.type='sine';o.frequency.value=f*m;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*a,t+.004);v.gain.exponentialRampToValueAtTime(.0005,t+d/(m*.7));o.connect(v).connect(out);o.start(t);o.stop(t+d+.05)})};
+ const pad=(f,t,d,g)=>{[-7,0,7].forEach(dt=>{const o=c.createOscillator(),v=c.createGain(),lp=c.createBiquadFilter();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;lp.type='lowpass';lp.frequency.setValueAtTime(500,t);lp.frequency.exponentialRampToValueAtTime(6000,t+.25);lp.frequency.exponentialRampToValueAtTime(1500,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.03);v.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(lp).connect(v).connect(out);o.start(t);o.stop(t+d+.05)})};
+ // 1) barrido brillante que sube ("fiuuu")
+ {const n=c.createBufferSource(),d=.28,b=c.createBuffer(1,c.sampleRate*d,c.sampleRate),x=b.getChannelData(0);for(let k=0;k<x.length;k++)x[k]=(Math.random()*2-1)*Math.sin(Math.PI*k/x.length);n.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=2.5;f.frequency.setValueAtTime(800,t0);f.frequency.exponentialRampToValueAtTime(9000,t0+d);const v=c.createGain();v.gain.value=.22;n.connect(f).connect(v).connect(out);n.start(t0)}
+ {const o=c.createOscillator(),v=c.createGain();o.type='triangle';o.frequency.setValueAtTime(400,t0);o.frequency.exponentialRampToValueAtTime(1600,t0+.25);v.gain.setValueAtTime(.0,t0);v.gain.linearRampToValueAtTime(.06,t0+.05);v.gain.exponentialRampToValueAtTime(.001,t0+.3);o.connect(v).connect(out);o.start(t0);o.stop(t0+.32)}
+ // 2) acorde de premio ("chiiiing"): campanas + pad brillante
+ const ti=t0+.24,big=stars>=3||combo,root=big?523.25:587.33,ch=big?[1,1.26,1.5,2,2.52]:[1,1.26,1.5,2];
+ ch.forEach((r,k)=>bell(root*r,ti+k*.012,big?1.6:1.1,.09));pad(root,ti,big?1.2:.8,.035);pad(root*1.5,ti,big?1.2:.8,.025);
+ if(big){bell(root*4,ti+.08,1.2,.05);bell(root*3,ti+.14,1.2,.04)}
+ // 3) estrellas: un destello por estrella, escala que sube
+ const base=ti+.35,st=combo?Math.min(8,stars):stars,sc=[1,1.125,1.26,1.5,1.68,2,2.25,2.52];
+ for(let k=0;k<st;k++){const t=base+k*(combo?.11:.18),f=root*2*sc[k];bell(f,t,.6,.08);bell(f*2,t+.01,.3,.03)}
+ if(stars>=4||combo){const t=base+st*(combo?.11:.18);ch.forEach((r,k)=>bell(root*2*r,t+k*.03,1.4,.06));for(let k=0;k<8;k++)bell(3000+Math.random()*3000,t+.05+k*.04,.25,.02)}
 }catch(e){}}
 function ntHost(){let h=document.getElementById('notif');if(!h){h=document.createElement('div');h.id='notif';h.setAttribute('role','status');h.setAttribute('aria-live','polite');document.body.appendChild(h)}return h}
 const starsHTML=(n,max,d0)=>`<span class="nts">${Array.from({length:max},(_,i)=>`<i class="${i<n?'on':''}" style="animation-delay:${(d0||.6)+i*.18}s">★</i>`).join('')}</span>`;
