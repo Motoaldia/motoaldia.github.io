@@ -73,6 +73,14 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:80;transition:transform .3s;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 .pcta{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcta p{margin:0;flex:1}
+.wsst{display:grid;justify-items:center;text-align:center;gap:8px;padding:20px 16px;background:var(--card);border:2px dashed var(--line);border-radius:12px;color:var(--ink)}
+.wsst svg{width:150px;max-width:100%;height:auto;overflow:visible}.wsst h3{font-size:24px}.wsst p{margin:0;color:var(--mute);max-width:38ch}.wsst p b{color:var(--ink)}
+.wsst .row{justify-content:center;margin-top:4px}.wsst .btn{min-height:48px}
+.wsst.err{border-style:solid;border-color:color-mix(in srgb,#E8392F 45%,var(--line))}.wsst.busy{border-color:color-mix(in srgb,#F2C200 60%,var(--line))}
+.wsst .lupa{animation:wslupa 2.6s ease-in-out infinite}.wsst .ping{transform-box:fill-box;transform-origin:center;animation:wsping 1.3s ease-out infinite}
+.wsst .wsdots{white-space:nowrap}.wsst .wsdots i{display:inline-block;font-style:normal;animation:wsdot 1.2s ease-in-out infinite}.wsst .wsdots i:nth-child(2){animation-delay:.2s}.wsst .wsdots i:nth-child(3){animation-delay:.4s}
+@keyframes wslupa{0%,100%{transform:translate(0,0)}50%{transform:translate(-40px,8px)}}@keyframes wsping{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.8);opacity:0}}@keyframes wsdot{0%,100%{opacity:.25}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.wsst .lupa,.wsst .ping,.wsst .wsdots i{animation:none!important}.wsst .ping{opacity:0}.wsst .wsdots i{opacity:1}}
 .ws{display:grid;gap:10px}.wsc{display:grid;gap:10px;margin:0}.wsc .row a{white-space:nowrap}.ws .row a[data-wc="google-maps"]{white-space:normal;max-width:100%;padding-block:6px}
 
 .tab.tshop{display:inline-flex;align-items:center;gap:6px;position:relative;background:linear-gradient(135deg,#FF7B70,#F2C200);color:#1B2023;border-color:transparent;font-weight:700;padding-right:16px;box-shadow:0 3px 10px rgba(242,194,0,.35)}
@@ -987,6 +995,9 @@ const MODELS=[
 {id:'yamaha-mt03',dgt:['MT-03 (MTN320)'],b:'Yamaha',n:'MT-03',t:'naked',k:'Naked',cc:321,lic:'A2',y:'2016–hoy',tf:'110/70 R17',tr:'140/70 R17',oil:'10W-40, JASO MA (API SG o superior)',tx:'Cadena',used:['Moto muy elegida por quien acaba de sacarse el A2: busca señales de caídas (manetas, estriberas, extremos del manillar, escape)','Pide el historial de mantenimiento y comprueba que los cambios de aceite y filtro se hicieron a su intervalo','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
 {id:'suzuki-gsx8s',dgt:['GSX-8S'],b:'Suzuki',n:'GSX-8S',t:'naked',k:'Naked',cc:776,lic:'A, o A2 con versión limitada',y:'2023–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA (MA1 o MA2), API SJ, SL, SM o SN',tx:'Cadena',used:['Si se vende como A2, la limitación a 35 kW debe constar en la ficha técnica','Comprueba que los modos de conducción, el control de tracción y el cuadro de instrumentos funcionan sin avisos de error','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
 {id:'honda-cbr650r',dgt:['CBR650R'],b:'Honda',n:'CBR650R',t:'naked',k:'Deportiva',cc:649,lic:'A, o A2 con versión 35 kW',y:'2019–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena',used:['Si se vende como A2, la limitación a 35 kW debe constar en la ficha técnica','Carenado: busca arañazos, piezas repintadas o anclajes rotos que delaten caídas; revisa también manetas, estriberas y extremos del manillar','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'honda-cl500',dgt:[],b:'Honda',n:'CL500',t:'naked',k:'Scrambler',cc:471,lic:'A2',y:'2023–hoy',tf:'110/80 R19',tr:'150/70 R17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena, cambio de 6 marchas',used:['Si se ha usado fuera del asfalto: golpes en llantas, cárter y estriberas, y estado de los retenes de la horquilla','Pide el historial de mantenimiento y comprueba que los cambios de aceite y filtro se hicieron a su intervalo','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'honda-nt1100',dgt:[],b:'Honda',n:'NT1100',t:'naked',k:'Turismo',cc:1084,lic:'A',y:'2022–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena; cambio manual de 6 marchas o automático DCT de 6 velocidades',used:['Kilometraje alto habitual: es moto de viaje; pide el libro de revisiones del concesionario','Si es DCT, prueba en marcha que los cambios automáticos y manuales entren sin tirones ni avisos en el cuadro','Soportes de maletas y marcas de carga; kit de transmisión: cadena, piñón y corona']},
+ {id:'honda-cb1000hornet',dgt:[],b:'Honda',n:'CB1000 Hornet',t:'naked',k:'Naked',cc:1000,lic:'A',y:'2025–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena, cambio de 6 marchas',used:['Aún en garantía en muchos casos: pide el libro de revisiones del concesionario','Señales de caídas: estriberas, manetas, extremos del manillar y escape','Neumático trasero y kit de transmisión: el desgaste revela el tipo de conducción']},
 ];
 const USED=['Que el número de bastidor coincida con el permiso de circulación','Pide un informe del vehículo a la DGT: cargas, embargos y kilómetros anotados en cada ITV','ITV en vigor y sin defectos pendientes','Señales de caídas: estriberas, manetas, puños, depósito y carenados','Arranque en frío, sin humo ni ruidos raros','Neumáticos: dibujo y fecha de fabricación (código DOT)','Facturas o libro de mantenimiento','Que el vendedor sea el titular que aparece en la documentación'];
 const guessType=(b,n,tp)=>{const s=(b+' '+n).toUpperCase();
@@ -1048,18 +1059,44 @@ async function wsPlace(q){
 function wsMsg(m){const md=modelById(m.model),moto=md?md.b+' '+md.n:(m.name||'moto');
  return isITV()?`Hola, quería pedir cita para pasar la ITV de mi moto ${moto}${m.plate?' ('+m.plate+')':''}. ¿Qué días tenéis disponibles? Gracias.`
   :`Hola, quería pedir cita para ${SVC[svc][0].toLowerCase()} de mi ${moto}${+m.km>0?' ('+nf(+m.km)+' km)':''}. ¿Qué día podría llevarla y cuánto costaría más o menos? Gracias.`}
+/* Dibujos propios de los estados de Talleres: moto en el taller (inicio), lupa sobre el mapa (buscando) y cono de obras (sin resultados o error). */
+function wsArt(k){
+ const S='stroke="currentColor"',J='stroke-linejoin="round"',C='stroke-linecap="round"';
+ if(k==='idle')return `<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M6 90h138" stroke="var(--line)" stroke-width="4" ${C}/>
+  <path d="M38 70 66 60" ${S} stroke-width="4" ${C}/><path d="M50 75h30" stroke="var(--mute)" stroke-width="5" ${C}/>
+  <circle cx="38" cy="70" r="17" fill="var(--bg)" ${S} stroke-width="5"/><circle cx="38" cy="70" r="4" fill="currentColor"/>
+  <circle cx="110" cy="70" r="17" fill="var(--bg)" ${S} stroke-width="5"/><circle cx="110" cy="70" r="4" fill="currentColor"/>
+  <rect x="56" y="50" width="24" height="17" rx="3" fill="var(--mute)" ${S} stroke-width="3"/>
+  <path d="M110 70 96 28" ${S} stroke-width="5" ${C}/><path d="M89 24l13 3" ${S} stroke-width="4" ${C}/>
+  <path d="M22 44l26-4 12 4-8 6H28Z" fill="currentColor" ${S} stroke-width="3" ${J}/><rect x="17" y="42" width="8" height="5" rx="1.5" fill="#E8392F"/>
+  <path d="M58 42q4-14 22-14l8 2q4 2 2 10l-6 10H60Z" fill="#F2C200" ${S} stroke-width="3.5" ${J}/><circle cx="103" cy="38" r="5" fill="#F2C200" ${S} stroke-width="3"/>
+  <g transform="translate(6 -4) rotate(35 132 24)"><rect x="128" y="20" width="9" height="28" rx="4.5" fill="#F2C200" ${S} stroke-width="3"/><path d="M124 8a10 10 0 1 0 17 0v8h-4v-8h-9v8h-4Z" fill="#F2C200" ${S} stroke-width="3" ${J}/></g>
+  <path d="M112 8l-4-5M104 14l-6-2M118 4V-2" stroke="#E8392F" stroke-width="3" ${C}/></svg>`;
+ if(k==='busy')return `<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M8 20l40-10 42 10 40-10v68l-40 10-42-10-40 10Z" fill="var(--bg)" ${S} stroke-width="3.5" ${J}/>
+  <path d="M48 12v66M90 22v66" stroke="var(--line)" stroke-width="3"/><path d="M14 62c20-10 40 6 60-10s40-14 52-6" fill="none" stroke="var(--mute)" stroke-width="3" stroke-dasharray="6 5" ${C}/>
+  <circle class="ping" cx="106" cy="46" r="7" fill="none" stroke="#E8392F" stroke-width="3"/>
+  <path d="M106 46c-6-7-9-11-9-15a9 9 0 0 1 18 0c0 4-3 8-9 15Z" fill="#E8392F" ${S} stroke-width="2.5" ${J}/><circle cx="106" cy="31" r="3" fill="var(--bg)"/>
+  <g class="lupa"><path d="M84 58l15 15" ${S} stroke-width="13" ${C}/><path d="M84 58l15 15" stroke="#F2C200" stroke-width="7" ${C}/><circle cx="70" cy="44" r="18" fill="color-mix(in srgb,#F2C200 30%,var(--bg))" fill-opacity=".85" ${S} stroke-width="5"/><path d="M61 37a11 11 0 0 1 9-4" fill="none" stroke="var(--card)" stroke-width="3" ${C}/></g></svg>`;
+ return `<svg viewBox="0 0 150 100" aria-hidden="true"><path d="M6 90h138" stroke="var(--line)" stroke-width="4" ${C}/><path d="M100 84h36" stroke="var(--mute)" stroke-width="3" stroke-dasharray="5 5" ${C}/>
+  <rect x="34" y="79" width="64" height="10" rx="3" fill="currentColor"/><path d="M58 14h16l16 66H42Z" fill="#E8392F" ${S} stroke-width="3.5" ${J}/>
+  <path d="M53.2 34h25.6l2.9 12H50.3ZM47.3 58h37.4l2.9 12H44.4Z" fill="#fff"/>
+  <path d="M118 74c-9-10-13-16-13-23a13 13 0 0 1 26 0c0 7-4 13-13 23Z" fill="#F2C200" ${S} stroke-width="3.5" ${J}/><text x="118" y="58" text-anchor="middle" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="20" fill="#1B2023">?</text></svg>`;
+}
+const wsBox=(k,t,body,extra)=>`<div class="wsst ${k}"${k!=='idle'?' role="status" aria-live="polite"':''}>${wsArt(k)}<h3>${t}</h3>${body?`<p>${body}</p>`:''}${extra||''}</div>`;
 function wsHTML(m){
  let h=`<section class="ws" aria-labelledby="ws-h"><h2 id="ws-h" style="margin:0">${isITV()?'Estaciones ITV cerca de ti':'Talleres de motos cerca de ti'}</h2>
  <p class="mute" style="margin:0">Elige qué necesitas, busca los más cercanos y pide cita llamando o por WhatsApp con un mensaje ya escrito con los datos de tu moto.</p>
  <label>Qué necesitas<select id="svc">${SVC.map((x,i)=>`<option value="${i}"${i===svc?' selected':''}>${x[0]}</option>`).join('')}</select></label>
  <div class="row" style="gap:8px;align-items:end"><button class="btn pri" data-a="wsgeo" type="button">📍 Usar mi ubicación</button><span class="mute" style="align-self:center">o</span>
  <label style="flex:1 1 180px">Código postal o ciudad<input id="wsq" value="${esc(WS.q)}" placeholder="Ej.: 28001 o Valencia" enterkeyhint="search"></label><button class="btn" data-a="wsq" type="button">Buscar</button></div>`;
- if(WS.st==='busy')h+='<p class="mute" role="status">Buscando…</p>';
- if(WS.st==='err')h+=`<div class="alert warn" role="status">${esc(WS.msg)}</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.q?' '+WS.q:''))}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Buscar ${isITV()?'estaciones ITV':'talleres de motos'} en Google Maps</a></div>`;
+ const wsQue=isITV()?'estaciones ITV':'talleres de motos';
+ if(WS.st==='idle')h+=wsBox('idle',isITV()?'¿Dónde pasas la ITV?':'¿Dónde dejamos tu moto?',`Pulsa <b>Usar mi ubicación</b> o escribe tu código postal y te enseñamos ${isITV()?'las estaciones ITV':'los talleres de motos'} más cercanos.`);
+ if(WS.st==='busy')h+=wsBox('busy',`Buscando ${isITV()?'estaciones ITV':'talleres'}<span class="wsdots"><i>.</i><i>.</i><i>.</i></span>`,'Estamos mirando el mapa cerca de ti. Tarda unos segundos.');
+ if(WS.st==='err')h+=wsBox('err','Esta vez no ha habido suerte',esc(WS.msg),`<div class="row"><a class="btn pri" href="https://www.google.com/maps/search/${encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.q?' '+WS.q:''))}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Buscar ${wsQue} en Google Maps</a></div>`);
  if(WS.st==='ok'){
   const gq=encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.pos?'':' '+WS.where)),gm=WS.pos?`https://www.google.com/maps/search/${gq}/@${WS.pos.lat},${WS.pos.lon},13z`:`https://www.google.com/maps/search/${gq}`;
   const gbtn=`<a class="btn ${WS.list.length?'sm':'pri'}" href="${gm}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Ver ${isITV()?'estaciones ITV':'talleres de motos'} cerca en Google Maps</a>`;
-  if(!WS.list.length)h+=`<div class="card wsc"><p style="margin:0">${WS.down?'Ahora mismo nuestro buscador de talleres no responde.':'No tenemos '+(isITV()?'estaciones ITV':'talleres de motos')+' registrados cerca de '+esc(WS.where)+'.'} Ábrelos en Google Maps, ya centrados en ${esc(WS.where)}: desde allí puedes llamar, ver opiniones y horarios, y pedir cita con el mensaje de abajo.</p><div class="row">${gbtn}</div></div>
+  if(!WS.list.length)h+=wsBox('err',WS.down?'Nuestro buscador está en boxes':'Ningún '+(isITV()?'resultado':'taller')+' a la vista',`${WS.down?'Ahora mismo nuestro buscador de talleres no responde.':'No tenemos '+wsQue+' registrados cerca de '+esc(WS.where)+'.'} Ábrelos en Google Maps, ya centrados en ${esc(WS.where)}: desde allí puedes llamar, ver opiniones y horarios, y pedir cita con el mensaje de abajo.`,`<div class="row">${gbtn}</div>`)+`
    <details class="card" open><summary><b>Mensaje para pedir cita</b> (cópialo si llamas o escribes)</summary><p style="margin:8px 0">${esc(wsMsg(m))}</p><button class="btn sm" data-a="wscopy" type="button">Copiar mensaje</button> <span id="wsmsg" class="mute" role="status"></span></details>`;
   else{h+=`<p class="mute" role="status" style="margin:0">${WS.list.length} ${isITV()?'estaciones':'talleres'} cerca de ${esc(WS.where)}, del más cercano al más lejano.</p>`;
    const msg=wsMsg(m);
@@ -1970,7 +2007,7 @@ function fichaHTML(md,withActions){
  <h3>Piezas y consumibles</h3><p class="mute" style="margin:0">Las medidas de neumáticos, el aceite y las referencias de pastillas de este modelo llegarán con el catálogo de piezas. Mientras, mira qué buscar en cada caso:</p>
  <div class="row" style="gap:8px">${CATS.map(c=>`<button class="btn sm" data-a="shop" data-id="${c[0]}">${c[1]}</button>`).join('')}</div>
  <h3>Si la compras de segunda mano</h3><ul>${USED.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}
- const m=cur(),rows=[['Neumático delantero',md.tf,'neum'],['Neumático trasero',md.tr,'neum'],['Aceite',md.oil,'aceite'],['Transmisión',md.tx,md.tx.includes('Cadena')||md.tx.includes('cadena')?'cadena':''],['Pastillas de freno',PADS[md.t]+'. Referencia exacta según el año: la daría el catálogo de la tienda asociada','frenos'],['Batería','12 V; modelo según año y versión','bateria']];
+ const m=cur(),rows=[['Neumático delantero',md.tf,'neum'],['Neumático trasero',md.tr,'neum'],['Aceite',md.oil,'aceite'],['Transmisión',md.tx,md.tx.includes('Cadena')||md.tx.includes('cadena')?'cadena':''],['Pastillas de freno',PADS[md.t]+'. La referencia exacta depende del año: consúltala en el libro de la moto o pídela en tu tienda o taller','frenos'],['Batería','12 V; modelo según año y versión','bateria']];
  return `<div class="card fic"><div class="fh"><div><span class="mute">${esc(md.b)}</span><h2 style="font-size:34px">${esc(md.n)}</h2></div>${withActions?'<button class="link" data-a="close">Cerrar</button>':''}</div>
  <div class="badges"><span class="bd">${md.k}</span><span class="bd">${md.cc} cc</span><span class="bd">Carné ${md.lic}</span><span class="bd">${md.y}</span></div>
  ${(()=>{if(!md.dgt||!ALL)return '';const L=ALL.filter(x=>x[0]===(md.db||md.b)&&md.dgt.includes(x[1])&&x[3]),c=L.reduce((a,x)=>a+x[3],0);return c?`<p style="margin:0"><b>${fmtN(c)}</b> matriculadas en España de ${PER}, según la DGT${L.length>1?' (suma de sus versiones)':''}.</p>`:''})()}
