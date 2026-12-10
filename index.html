@@ -73,7 +73,7 @@ a.btn{display:inline-flex;align-items:center;text-decoration:none}a.btn:not(.pri
 #toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,160px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;z-index:80;transition:transform .3s;max-width:90vw;text-align:center}
 #toast.on{transform:translate(-50%,0)}
 .pcta{display:flex;gap:12px;align-items:center;margin-bottom:12px}.pcta p{margin:0;flex:1}
-.ws{display:grid;gap:10px}.wsc{display:grid;gap:10px;margin:0}.wsc .row a{white-space:nowrap}
+.ws{display:grid;gap:10px}.wsc{display:grid;gap:10px;margin:0}.wsc .row a{white-space:nowrap}.ws .row a[data-wc="google-maps"]{white-space:normal;max-width:100%;padding-block:6px}
 
 .tab.tshop{display:inline-flex;align-items:center;gap:6px;position:relative;background:linear-gradient(135deg,#FF7B70,#F2C200);color:#1B2023;border-color:transparent;font-weight:700;padding-right:16px;box-shadow:0 3px 10px rgba(242,194,0,.35)}
 .tab.tshop[aria-selected=true]{background:#1B2023;color:#F2C200;border-color:#1B2023}
@@ -188,9 +188,9 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 .ntmini{display:flex;gap:4px;margin:2px 0}.ntmini span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:radial-gradient(circle at 35% 30%,#fff8,var(--rc) 60%,color-mix(in srgb,var(--rc) 50%,#000));animation:ntpop .4s cubic-bezier(.2,1.8,.4,1) both}
 .ntmini span svg{width:15px;height:15px;color:#0B2A12}
 @media (prefers-reduced-motion:reduce){.nt,.nt *{animation-duration:.01s!important}}
-.prow{display:flex;gap:14px;align-items:flex-start}
+.prow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.prow>:first-child{flex:0 1 158px}
 .vit{flex:1;min-width:0;display:grid;gap:6px;justify-items:start;align-content:start;background:linear-gradient(160deg,color-mix(in srgb,#F2C200 18%,var(--card)),var(--card));border:1px solid color-mix(in srgb,#F2C200 50%,var(--line));border-radius:14px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit;text-align:left}
-.vith{font-size:13px}.vitg{display:grid;grid-template-columns:repeat(3,28px);gap:5px}
+.vit{min-width:116px}.vith{font-size:13px}.vitg{display:grid;grid-template-columns:repeat(3,minmax(0,28px));gap:5px;max-width:100%}
 .vm{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:15px;background:radial-gradient(circle at 35% 30%,#FFF6C8,#F2C200 55%,#B07800);box-shadow:0 0 0 2px #8A5A00,0 2px 4px rgba(0,0,0,.25)}
 .vm0{background:var(--line);box-shadow:none;color:var(--mute,#888);font-weight:700;font-size:12px}
 .vit small{font-size:11.5px;color:var(--mute,#667);font-weight:700}
@@ -237,6 +237,35 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 .mbg-aurora{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='80' viewBox='0 0 208 80' preserveAspectRatio='none'%3E%3Crect width='104' height='80' fill='%23061226'/%3E%3Ccircle cx='8' cy='8' r='0.8' fill='%23fff'/%3E%3Ccircle cx='20' cy='16' r='0.6' fill='%23fff'/%3E%3Ccircle cx='33' cy='6' r='0.9' fill='%23fff'/%3E%3Ccircle cx='47' cy='14' r='0.5' fill='%23fff'/%3E%3Ccircle cx='60' cy='5' r='0.7' fill='%23fff'/%3E%3Ccircle cx='74' cy='12' r='0.9' fill='%23fff'/%3E%3Ccircle cx='88' cy='7' r='0.6' fill='%23fff'/%3E%3Ccircle cx='97' cy='18' r='0.8' fill='%23fff'/%3E%3Ccircle cx='14' cy='28' r='0.5' fill='%23fff'/%3E%3Ccircle cx='40' cy='24' r='0.6' fill='%23fff'/%3E%3Ccircle cx='68' cy='26' r='0.5' fill='%23fff'/%3E%3Ccircle cx='92' cy='30' r='0.6' fill='%23fff'/%3E%3Cpath d='M-4 30Q20 10 40 26T80 18T108 24V40Q80 30 60 40T20 38T-4 44Z' fill='%233CF5A0' opacity='.45'/%3E%3Cpath d='M-4 40Q30 24 52 36T108 30V44Q76 40 54 48T-4 52Z' fill='%234DBFE8' opacity='.35'/%3E%3Cpath d='M-4 70L24 48L44 62L70 42L108 64V80H-4Z' fill='%23020812'/%3E%3Cg transform='translate(208 0) scale(-1 1)'%3E%3Crect width='104' height='80' fill='%23061226'/%3E%3Ccircle cx='8' cy='8' r='0.8' fill='%23fff'/%3E%3Ccircle cx='20' cy='16' r='0.6' fill='%23fff'/%3E%3Ccircle cx='33' cy='6' r='0.9' fill='%23fff'/%3E%3Ccircle cx='47' cy='14' r='0.5' fill='%23fff'/%3E%3Ccircle cx='60' cy='5' r='0.7' fill='%23fff'/%3E%3Ccircle cx='74' cy='12' r='0.9' fill='%23fff'/%3E%3Ccircle cx='88' cy='7' r='0.6' fill='%23fff'/%3E%3Ccircle cx='97' cy='18' r='0.8' fill='%23fff'/%3E%3Ccircle cx='14' cy='28' r='0.5' fill='%23fff'/%3E%3Ccircle cx='40' cy='24' r='0.6' fill='%23fff'/%3E%3Ccircle cx='68' cy='26' r='0.5' fill='%23fff'/%3E%3Ccircle cx='92' cy='30' r='0.6' fill='%23fff'/%3E%3Cpath d='M-4 30Q20 10 40 26T80 18T108 24V40Q80 30 60 40T20 38T-4 44Z' fill='%233CF5A0' opacity='.45'/%3E%3Cpath d='M-4 40Q30 24 52 36T108 30V44Q76 40 54 48T-4 52Z' fill='%234DBFE8' opacity='.35'/%3E%3Cpath d='M-4 70L24 48L44 62L70 42L108 64V80H-4Z' fill='%23020812'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100% repeat-x!important}
 .mbg-llamas{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='80' viewBox='0 0 208 80' preserveAspectRatio='none'%3E%3Crect width='104' height='80' fill='%2315191B'/%3E%3Cg transform='translate(0 8)'%3E%3Cpath d='M-4 80Q4 50 12 62Q14 40 26 30Q24 52 34 56Q36 40 46 34Q44 54 56 58Q60 36 72 28Q70 50 80 56Q84 44 94 40Q90 58 108 60V80Z' fill='%23E8392F'/%3E%3Cpath d='M-4 80Q8 60 16 68Q20 52 30 46Q30 62 40 64Q44 52 52 48Q52 64 62 66Q66 50 76 44Q76 62 86 64Q90 56 100 54Q98 68 108 70V80Z' fill='%23FF8A1F'/%3E%3Cpath d='M-4 80Q12 70 22 74Q28 64 36 62Q38 72 48 72Q54 64 60 62Q62 72 72 72Q78 64 86 62Q88 72 108 76V80Z' fill='%23FFC93C'/%3E%3C/g%3E%3Cg transform='translate(208 0) scale(-1 1)'%3E%3Crect width='104' height='80' fill='%2315191B'/%3E%3Cg transform='translate(0 8)'%3E%3Cpath d='M-4 80Q4 50 12 62Q14 40 26 30Q24 52 34 56Q36 40 46 34Q44 54 56 58Q60 36 72 28Q70 50 80 56Q84 44 94 40Q90 58 108 60V80Z' fill='%23E8392F'/%3E%3Cpath d='M-4 80Q8 60 16 68Q20 52 30 46Q30 62 40 64Q44 52 52 48Q52 64 62 66Q66 50 76 44Q76 62 86 64Q90 56 100 54Q98 68 108 70V80Z' fill='%23FF8A1F'/%3E%3Cpath d='M-4 80Q12 70 22 74Q28 64 36 62Q38 72 48 72Q54 64 60 62Q62 72 72 72Q78 64 86 62Q88 72 108 76V80Z' fill='%23FFC93C'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100% repeat-x!important}
 .mbg-oro{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='80' viewBox='0 0 208 80' preserveAspectRatio='none'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23FFF4C2'/%3E%3Cstop offset='1' stop-color='%23C8900A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='104' height='80' fill='url(%23g)'/%3E%3Cg fill='%23FFF8DC' opacity='.35'%3E%3Cpath d='M52 40L141.55037487502233 31.014992501785464L141.55037487502233 48.985007498214536Z'/%3E%3Cpath d='M52 40L121.67503706292518 96.96831760092624L108.96831760092624 109.67503706292518Z'/%3E%3Cpath d='M52 40L60.98500749821455 129.55037487502233L43.014992501785464 129.55037487502233Z'/%3E%3Cpath d='M52 40L-4.968317600926227 109.67503706292518L-17.675037062925185 96.96831760092624Z'/%3E%3Cpath d='M52 40L-37.550374875022314 48.98500749821455L-37.55037487502233 31.01499250178547Z'/%3E%3Cpath d='M52 40L-17.6750370629252 -16.968317600926213L-4.968317600926277 -29.675037062925156Z'/%3E%3Cpath d='M52 40L43.014992501785486 -49.55037487502233L60.985007498214486 -49.55037487502233Z'/%3E%3Cpath d='M52 40L108.96831760092624 -29.675037062925185L121.67503706292516 -16.968317600926277Z'/%3E%3C/g%3E%3Ccircle cx='14' cy='12' r='1.4' fill='%23fff'/%3E%3Ccircle cx='90' cy='14' r='1.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='60' r='1.2' fill='%23fff'/%3E%3Ccircle cx='88' cy='62' r='1.4' fill='%23fff'/%3E%3Cg transform='translate(208 0) scale(-1 1)'%3E%3Cdefs%3E%3CradialGradient id='g2'%3E%3Cstop offset='0' stop-color='%23FFF4C2'/%3E%3Cstop offset='1' stop-color='%23C8900A'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='104' height='80' fill='url(%23g2)'/%3E%3Cg fill='%23FFF8DC' opacity='.35'%3E%3Cpath d='M52 40L141.55037487502233 31.014992501785464L141.55037487502233 48.985007498214536Z'/%3E%3Cpath d='M52 40L121.67503706292518 96.96831760092624L108.96831760092624 109.67503706292518Z'/%3E%3Cpath d='M52 40L60.98500749821455 129.55037487502233L43.014992501785464 129.55037487502233Z'/%3E%3Cpath d='M52 40L-4.968317600926227 109.67503706292518L-17.675037062925185 96.96831760092624Z'/%3E%3Cpath d='M52 40L-37.550374875022314 48.98500749821455L-37.55037487502233 31.01499250178547Z'/%3E%3Cpath d='M52 40L-17.6750370629252 -16.968317600926213L-4.968317600926277 -29.675037062925156Z'/%3E%3Cpath d='M52 40L43.014992501785486 -49.55037487502233L60.985007498214486 -49.55037487502233Z'/%3E%3Cpath d='M52 40L108.96831760092624 -29.675037062925185L121.67503706292516 -16.968317600926277Z'/%3E%3C/g%3E%3Ccircle cx='14' cy='12' r='1.4' fill='%23fff'/%3E%3Ccircle cx='90' cy='14' r='1.6' fill='%23fff'/%3E%3Ccircle cx='20' cy='60' r='1.2' fill='%23fff'/%3E%3Ccircle cx='88' cy='62' r='1.4' fill='%23fff'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100% repeat-x!important}
+.mbg-cine{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='208' height='80' viewBox='0 0 208 80' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='c' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2314181A'/%3E%3Cstop offset='1' stop-color='%232C2A3A'/%3E%3C/linearGradient%3E%3ClinearGradient id='l' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE680' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23F2C200' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='104' height='80' fill='url(%23c)'/%3E%3Cpath d='M36 15L8 62H66Z' fill='url(%23l)'/%3E%3Ccircle cx='7' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='22' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='37' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='52' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='67' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='82' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='97' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Crect width='104' height='12' fill='%232A3033'/%3E%3Crect x='3' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='16' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='29' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='42' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='55' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='68' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='81' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='94' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='31' y='12' width='10' height='4' rx='1' fill='%234A5357'/%3E%3Crect y='62' width='104' height='18' fill='%237A1E28'/%3E%3Cpath d='M0 71H104' stroke='%235E151E' stroke-width='6'/%3E%3Cpath d='M0 62.5H104' stroke='%23F2C200' stroke-width='1.5'/%3E%3Cg transform='translate(208 0) scale(-1 1)'%3E%3Cdefs%3E%3ClinearGradient id='c2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2314181A'/%3E%3Cstop offset='1' stop-color='%232C2A3A'/%3E%3C/linearGradient%3E%3ClinearGradient id='l2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23FFE680' stop-opacity='.5'/%3E%3Cstop offset='1' stop-color='%23F2C200' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='104' height='80' fill='url(%23c2)'/%3E%3Cpath d='M36 15L8 62H66Z' fill='url(%23l2)'/%3E%3Ccircle cx='7' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='22' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='37' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='52' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='67' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Ccircle cx='82' cy='16' r='1.4' fill='%23FFE680' opacity='0.55'/%3E%3Ccircle cx='97' cy='16' r='1.4' fill='%23FFE680' opacity='0.9'/%3E%3Crect width='104' height='12' fill='%232A3033'/%3E%3Crect x='3' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='16' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='29' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='42' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='55' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='68' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='81' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='94' y='3' width='7' height='6' rx='1' fill='%230E1112'/%3E%3Crect x='31' y='12' width='10' height='4' rx='1' fill='%234A5357'/%3E%3Crect y='62' width='104' height='18' fill='%237A1E28'/%3E%3Cpath d='M0 71H104' stroke='%235E151E' stroke-width='6'/%3E%3Cpath d='M0 62.5H104' stroke='%23F2C200' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 0/auto 100% repeat-x!important}
+/* ===== Tu año motero (acceso, vista y tarjeta) ===== */
+.anob{position:relative;overflow:hidden;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:18px 12px 12px;background:#1B2023 linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) 0 0/18px 18px;border:1px solid light-dark(#1B2023,#4A5357);border-radius:12px;color:#F7F8F6;font:inherit;text-align:left;cursor:pointer;min-height:72px;transition:transform .15s,box-shadow .15s}
+.anob::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:repeating-linear-gradient(-45deg,#F2C200 0 10px,#1B2023 10px 20px)}
+.anob:hover{box-shadow:0 0 0 2px var(--sign)}.anob:active{transform:scale(.98)}.anob:focus-visible{outline:3px solid var(--sign);outline-offset:2px}
+.anob .anoi{flex:none;display:grid;place-items:center;background:#F2C200;color:#1B2023;border-radius:8px;padding:4px 8px 3px;transform:rotate(-4deg);box-shadow:3px 3px 0 #0E1112;font:700 28px/1 "Barlow Condensed","Arial Narrow",sans-serif}.anob .anoi small{font:700 10px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;color:#1B2023}
+.anob .anobv{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.anob>span:nth-child(2){flex:1;display:grid;gap:2px;line-height:1.2;min-width:0}
+.anob b{font:700 23px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.01em}.anob small{color:#C9CFCB;font-size:13px}.anob .anoar{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#F2C200;color:#1B2023;font-size:24px;line-height:1;padding-bottom:3px}
+@media (prefers-reduced-motion:reduce){.anob{transition:none}.anob:active{transform:none}}
+#ano{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.55);display:grid;place-items:end center}
+@media(min-width:700px){#ano{place-items:center}}
+#ano .pbox{animation:anoin .28s ease-out}@keyframes anoin{from{transform:translateY(24px);opacity:0}}
+.anoh{display:flex;align-items:center;gap:10px}.anoh h2{flex:1;font-size:28px}
+.anoc{background:#1B2023;color:#F7F8F6;border-radius:14px;padding:16px;display:grid;gap:12px;border:1px solid var(--line);position:relative;overflow:hidden}
+.anoc::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:repeating-linear-gradient(-45deg,#F2C200 0 12px,#1B2023 12px 24px)}
+.anok{font:700 14px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#F2C200;margin-top:6px}
+.anoy{font:700 64px/.9 "Barlow Condensed","Arial Narrow",sans-serif}
+.anom{display:flex;align-items:center;gap:12px;background:#DDE1DE;color:#1B2023;border-radius:12px;padding:8px 12px}.anom svg{flex:none}.anom>div{display:grid;line-height:1.15;min-width:0}
+.anom b{font:700 20px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;overflow-wrap:anywhere}.anom small{font-size:13px;color:#3A4448}
+.anog{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.anos{background:#262D30;border-radius:10px;padding:10px 12px;display:grid;gap:2px}.anos.w{grid-column:1/-1}
+.anos b{font:700 32px/1 "Barlow Condensed","Arial Narrow",sans-serif;color:#F2C200;overflow-wrap:anywhere}.anos span{font-size:13px;color:#C9CFCB;line-height:1.2}
+.anomd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:14px;color:#C9CFCB}.anomd b{color:#F7F8F6}.anomd .ems{font-size:22px;letter-spacing:2px}
+.anoe{display:grid;justify-items:center;text-align:center;gap:8px;padding:22px 16px;border:2px dashed var(--line);border-radius:12px}.anoe p{margin:0}
+.anoa{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.anoa .btn{min-height:48px}
+.anopv{display:flex;gap:12px;align-items:center}.anopv img{width:72px;height:128px;border-radius:8px;border:1px solid var(--line);object-fit:cover;flex:none;background:#1B2023}
+.anopr{margin:0;font-size:13px}
+@media (prefers-reduced-motion:reduce){#ano .pbox{animation:none}}
 
 </style>
 </head>
@@ -306,7 +335,7 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 .row{display:flex;gap:12px;flex-wrap:wrap}
 label{display:grid;gap:4px;font-size:14px;color:var(--mute);flex:1 1 150px}
 input,select{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;width:100%;min-height:44px}
-.tabs{display:flex;gap:8px;margin:18px 0 12px;overflow-x:auto;padding-bottom:4px}
+.tabs{display:flex;gap:8px;margin:18px 0 12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-padding-inline:16px;padding-bottom:4px;max-width:100%}.tabs>.tab{flex:none;white-space:nowrap}
 .tab[aria-selected=true]{background:var(--sign);color:#1B2023;border-color:var(--sign);font-weight:600}
 .alert{border-left:6px solid var(--bad);background:var(--card);padding:10px 14px;border-radius:6px;margin-bottom:10px}
 .alert.warn{border-color:var(--warn)}.alert.okk{border-color:var(--ok)}
@@ -325,6 +354,35 @@ input,select{background:var(--bg);border:1px solid var(--line);border-radius:6px
 .it .ft{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
 .it .bar{margin:2px 0}
 .log{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.presu{margin-top:14px;display:grid;gap:10px;color:var(--ink)}.presu h3{margin:0;font-size:17px}.presu p{margin:0}
+.presu .ptgl{min-height:44px;width:100%;text-align:left;white-space:normal;display:flex;align-items:center;gap:8px;font-weight:700;border-color:var(--sign)}
+.presu .ptgl::after{content:'▾';margin-left:auto;transition:transform .2s}.presu .ptgl[aria-expanded="true"]::after{transform:rotate(180deg)}
+.presu .row{display:flex;flex-wrap:wrap;gap:10px}.presu .btn{min-height:44px}
+.pres{--st:var(--mute);border:1px solid color-mix(in srgb,var(--st) 40%,var(--line));border-left:6px solid var(--st);border-radius:10px;padding:14px;display:grid;gap:8px;background:color-mix(in srgb,var(--st) 10%,var(--card));color:var(--ink)}
+.pres:empty{display:none}.pres p{margin:0}.pres b.big{font:700 22px/1.1 "Barlow Condensed","Arial Narrow",sans-serif;color:var(--ink)}.pres ul{margin:0;padding-left:18px}.pres li{margin:2px 0}
+.pres.verde{--st:var(--ok)}.pres.amarillo{--st:var(--warn)}.pres.rojo{--st:var(--bad)}.pres.sin{--st:light-dark(#8A6D00,var(--sign))}
+.pres.verde b.big,.pres.amarillo b.big,.pres.rojo b.big{color:light-dark(color-mix(in srgb,var(--st) 85%,#000),var(--st))}
+.presh{display:flex;align-items:center;gap:10px}.presi{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--st);color:var(--card)}
+.pres .tip{font-size:14px;color:var(--mute);margin:0}.pres .row .btn{background:var(--card)}
+.hist{display:grid;gap:16px}
+.hhd{display:grid;gap:2px}.hhd h2{margin:0;font-size:26px}.hhd p{margin:0}
+.hform{display:grid;gap:12px}.hform .row{gap:10px 12px}.hform .row label{flex-basis:128px}
+.hform .hgo{min-height:48px;width:100%;font-size:17px}
+.presu{margin:0}.presu .ptgl{background:color-mix(in srgb,var(--sign) 14%,var(--card));border-width:2px;border-radius:10px;padding:8px 14px;min-height:56px}
+.ptgl .ptt{display:grid;gap:0;line-height:1.25}.ptgl small{font-weight:400;font-size:14px;color:var(--mute)}
+.hlh{display:flex;justify-content:space-between;align-items:baseline;gap:4px 12px;flex-wrap:wrap}.hlh h2{margin:0;font-size:26px}
+.hsum{font-size:14px;color:var(--mute)}.hsum b{font:700 20px "Barlow Condensed",sans-serif;color:var(--ink)}
+.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.hli{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 10px 10px 12px}
+.hld{display:grid;justify-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:4px 0;line-height:1.05;font-size:12px;color:var(--mute);text-transform:uppercase}
+.hvh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.hld{position:relative}.hld b{font:700 24px/1.05 "Barlow Condensed",sans-serif;color:var(--ink)}.hld i{font-style:normal;font-size:11px}
+.hlb{display:grid;gap:2px;padding-top:2px}.hlb b{line-height:1.2}.hlb .mute{overflow-wrap:anywhere}
+.hlp{display:grid;justify-items:end;gap:4px}.hlp .price{font:700 20px/1.1 "Barlow Condensed",sans-serif;padding-top:2px}.hlp .nc{font-size:13px;color:var(--mute);white-space:nowrap;padding-top:4px}
+.hrm{display:inline-flex;align-items:center;gap:4px;min-height:40px;min-width:40px;padding:0 8px;margin-right:-4px;background:none;border:1px solid transparent;border-radius:8px;color:var(--mute);font:inherit;font-size:14px;cursor:pointer}
+.hrm:hover{border-color:var(--line);color:var(--bad)}
+.hempty{display:grid;justify-items:center;text-align:center;gap:8px;padding:22px 18px;border:2px dashed var(--line);border-radius:12px;color:var(--ink)}
+.hempty svg{width:112px;height:auto}.hempty h3{font-size:24px}.hempty p{margin:0;color:var(--mute);max-width:36ch}.hempty .btn{margin-top:6px;min-height:44px}
+@media (prefers-reduced-motion:reduce){.presu .ptgl::after{transition:none}}
 .log:first-of-type{border-top:0}
 .log b:last-child,.price{white-space:nowrap}
 .link{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;padding:4px;min-height:auto}
@@ -652,13 +710,13 @@ function bikeSVG(sub,col,sz,mood){
  if(B.fair==='full'){o+=`<path d="M44 ${Y(27)}L62 ${Y(16)}Q71 ${Y(14)} 76 ${Y(19)}L80 ${Y(24)}L77 ${Y(28)}L70 ${Y(30)}L64 ${Y(38)}L56 ${Y(47)}L42 ${Y(47)}L40 ${Y(38)}Z" fill="${col}"/><path d="M50 ${Y(32)}L62 ${Y(26)}L60 ${Y(33)}L52 ${Y(36)}Z" fill="${dk2}"/><path d="M44 ${Y(42)}L72 ${Y(26)}" stroke="#fff" stroke-width="${B.stripe?2.4:1.2}" opacity=".85"/>${B.stripe?`<path d="M45 ${Y(45)}L74 ${Y(28)}" stroke="${dk2}" stroke-width="1.4"/>`:''}`}
  if(B.fair==='half')o+=`<path d="M54 ${Y(26)}L64 ${Y(16)}Q72 ${Y(14)} 77 ${Y(19)}L80 ${Y(24)}L76 ${Y(28)}L68 ${Y(30)}L62 ${Y(36)}L56 ${Y(36)}Z" fill="${col}"/><path d="M60 ${Y(32)}L72 ${Y(25)}" stroke="#fff" stroke-width="1" opacity=".8"/>`;
  if(B.fair==='tour')o+=`<path d="M50 ${Y(28)}L62 ${Y(14)}Q72 ${Y(10)} 79 ${Y(16)}L83 ${Y(24)}L78 ${Y(30)}L70 ${Y(32)}L64 ${Y(42)}L52 ${Y(44)}L48 ${Y(36)}Z" fill="${col}"/><path d="M56 ${Y(34)}L74 ${Y(24)}" stroke="#fff" stroke-width="1.2" opacity=".8"/>`;
- if(B.fair==='bubble')o+=`<path d="M${head[0]-2} ${Y(22)}Q${head[0]+4} ${Y(14)}${head[0]+11} ${Y(17)}L${head[0]+12} ${Y(25)}L${head[0]+2} ${Y(27)}Z" fill="${col}"/><path d="M${head[0]+2} ${Y(16)}Q${head[0]+7} ${Y(11)}${head[0]+10} ${Y(14)}L${head[0]+10} ${Y(17)}Z" fill="${glass}" opacity=".85"/>`;
- if(B.fair==='batwing')o+=`<path d="M${head[0]-6} ${Y(30)}Q${head[0]-4} ${Y(16)}${head[0]+8} ${Y(15)}Q${head[0]+15} ${Y(17)}${head[0]+14} ${Y(26)}Q${head[0]+10} ${Y(33)}${head[0]-2} ${Y(33)}Z" fill="${col}"/><path d="M${head[0]-2} ${Y(16)}L${head[0]+2} ${Y(7)}L${head[0]+9} ${Y(8)}L${head[0]+8} ${Y(15.5)}Z" fill="${glass}" opacity=".85"/>`;
+ if(B.fair==='bubble')o+=`<path d="M${head[0]-2} ${Y(22)}Q${head[0]+4} ${Y(14)} ${head[0]+11} ${Y(17)}L${head[0]+12} ${Y(25)}L${head[0]+2} ${Y(27)}Z" fill="${col}"/><path d="M${head[0]+2} ${Y(16)}Q${head[0]+7} ${Y(11)} ${head[0]+10} ${Y(14)}L${head[0]+10} ${Y(17)}Z" fill="${glass}" opacity=".85"/>`;
+ if(B.fair==='batwing')o+=`<path d="M${head[0]-6} ${Y(30)}Q${head[0]-4} ${Y(16)} ${head[0]+8} ${Y(15)}Q${head[0]+15} ${Y(17)} ${head[0]+14} ${Y(26)}Q${head[0]+10} ${Y(33)} ${head[0]-2} ${Y(33)}Z" fill="${col}"/><path d="M${head[0]-2} ${Y(16)}L${head[0]+2} ${Y(7)}L${head[0]+9} ${Y(8)}L${head[0]+8} ${Y(15.5)}Z" fill="${glass}" opacity=".85"/>`;
  if(B.beak)o+=`<path d="M${head[0]+2} ${Y(22)}L${head[0]+18} ${Y(26)}L${head[0]+12} ${Y(29)}L${head[0]+3} ${Y(27)}Z" fill="${col}"/><path d="M${head[0]-4} ${Y(18)}L${head[0]+8} ${Y(13)}L${head[0]+12} ${Y(20)}L${head[0]+2} ${Y(26)}Z" fill="${cd}"/>`;
  if(B.light==='rally')o+=`<path d="M${head[0]-6} ${Y(20)}L${head[0]+8} ${Y(10)}L${head[0]+14} ${Y(18)}L${head[0]+6} ${Y(28)}L${head[0]-2} ${Y(28)}Z" fill="${col}"/><rect x="${head[0]+7}" y="${Y(15)}" width="5" height="4" rx="1" fill="${lamp}" transform="rotate(30 ${head[0]+9} ${Y(17)})"/>`;
  if(B.num)o+=`<path d="M${head[0]-2} ${Y(18)}L${head[0]+6} ${Y(15)}L${head[0]+9} ${Y(25)}L${head[0]+2} ${Y(28)}Z" fill="#fff"/><path d="M22 ${Y(22)}L36 ${Y(24)}L34 ${Y(30)}L24 ${Y(28)}Z" fill="#fff"/><text x="29" y="${Y(28)}" font-size="5" font-family="Arial" font-weight="700" text-anchor="middle" fill="${dk2}">46</text>`;
  // pantallas
- const scr={sport:`<path d="M${head[0]+4} ${Y(15)}Q${head[0]+9} ${Y(9)}${head[0]+15} ${Y(13)}L${head[0]+12} ${Y(17)}Z" fill="${glass}" opacity=".9"/>`,
+ const scr={sport:`<path d="M${head[0]+4} ${Y(15)}Q${head[0]+9} ${Y(9)} ${head[0]+15} ${Y(13)}L${head[0]+12} ${Y(17)}Z" fill="${glass}" opacity=".9"/>`,
   mid:`<path d="M${head[0]+2} ${Y(15)}L${head[0]+6} ${Y(6)}L${head[0]+12} ${Y(8)}L${head[0]+10} ${Y(16)}Z" fill="${glass}" opacity=".85"/>`,
   tall:`<path d="M${head[0]} ${Y(15)}L${head[0]+3} ${Y(0)}L${head[0]+11} ${Y(2)}L${head[0]+9} ${Y(16)}Z" fill="${glass}" opacity=".85"/>`,
   rally:`<path d="M${head[0]+2} ${Y(11)}L${head[0]+4} ${Y(0)}L${head[0]+12} ${Y(2)}L${head[0]+10} ${Y(12)}Z" fill="${glass}" opacity=".85"/>`,
@@ -679,7 +737,7 @@ function bikeSVG(sub,col,sz,mood){
   flat:`<path d="M${hx} ${hy}L${hx-3} ${hy-4}L${hx-9} ${hy-4}" stroke="${dk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
   flatlow:`<path d="M${hx} ${hy+2}L${hx-8} ${hy+1}" stroke="${dk2}" stroke-width="2" stroke-linecap="round"/>`,
   wide:`<path d="M${hx} ${hy}L${hx-2} ${hy-6}L${hx-9} ${hy-7}" stroke="${dk2}" stroke-width="2" fill="none" stroke-linecap="round"/>`,
-  pull:`<path d="M${hx} ${hy}L${hx-2} ${hy-6}Q${hx-6} ${hy-9}${hx-12} ${hy-6}" stroke="${mt}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
+  pull:`<path d="M${hx} ${hy}L${hx-2} ${hy-6}Q${hx-6} ${hy-9} ${hx-12} ${hy-6}" stroke="${mt}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`,
   ape:`<path d="M${hx} ${hy}L${hx-1} ${hy-16}L${hx-8} ${hy-16}" stroke="${mt}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`}[B.bar]||'';
  o+=bar;
  if(B.guards)o+=`<path d="M${hx-10} ${hy-7}l-2 3l4 1" fill="${col}"/>`;
@@ -707,7 +765,7 @@ const LK_COL=['#E8392F','#F2C200','#EF6C00','#1F4FA8','#4DBFA8','#2E7D32','#7B1F
 const LK_PL=[['es','Clásica'],['retro','Retro negra'],['racing','Carreras'],['neon','Neón'],['carbon','Carbono'],['oro','Oro'],['palmeras','Palmeras'],['azul','Azul eléctrico'],['camuflaje','Camuflaje'],['rojigualda','Rojigualda'],
  ['llamas','Llamas'],['tigre','Tigre'],['pixel','Pixel 8-bit'],['cromo','Cromo'],['holo','Holográfica'],['galaxia','Galaxia'],['lava','Lava'],['arcoiris','Arcoíris'],['diamante','Diamante'],['leyenda','Leyenda']];
 const LK_BG=[['auto','Tu color'],['asfalto','Asfalto'],['cielo','Cielo'],['atardecer','Atardecer'],['montana','Montaña'],['ciudad','Ciudad'],['desierto','Desierto'],['bosque','Bosque'],['playa','Playa'],['garaje','Garaje'],
- ['noche','Noche'],['circuito','Circuito'],['tormenta','Tormenta'],['nieve','Nieve'],['neon','Neón'],['volcan','Volcán'],['galaxia','Galaxia'],['aurora','Aurora'],['llamas','Infierno'],['oro','Trofeo']];
+ ['noche','Noche'],['circuito','Circuito'],['tormenta','Tormenta'],['nieve','Nieve'],['neon','Neón'],['volcan','Volcán'],['galaxia','Galaxia'],['aurora','Aurora'],['llamas','Infierno'],['oro','Trofeo'],['cine','Cine']];
 const look=m=>{const L=Object.assign({fam:{trail:'trail',scooter:'scooter',custom:'custom'}[m.type]||'naked',col:'#E8392F',pl:'es',bg:'auto',band:'E'},m.look||{});const F=famOf(L.fam);const sub=F[4].find(x=>x[0]===L.sub)||F[4][0];return Object.assign(L,{F,subo:sub,ic:F[2],mods:sub[2],label:sub[1]})};
 function plateLines(p){const q=String(p||'').toUpperCase().replace(/[^0-9A-Z]/g,''),n=q.replace(/[^0-9]/g,'').slice(0,4),l=q.replace(/[^A-Z]/g,'').slice(0,3);return `<span class="${n?'':'ph'}">${n||'0000'}</span><span class="${l?'':'ph'}">${l||'BBB'}</span>`}
 const PALMS='<svg class="palms" viewBox="0 0 100 60" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><circle cx="70" cy="34" r="16" fill="#FFE38A" opacity=".55"/><g fill="#1B0B2E" opacity=".5"><path d="M18 60 Q20 40 24 22 L26 22 Q23 40 22 60Z"/><path d="M25 22 Q14 14 4 18 Q14 18 25 24Z M25 22 Q30 10 42 10 Q32 14 26 24Z M25 22 Q34 18 44 24 Q34 22 25 25Z M25 22 Q18 8 10 6 Q20 12 24 24Z"/><path d="M84 60 Q86 46 90 34 L92 34 Q89 46 88 60Z"/><path d="M91 34 Q82 28 74 31 Q82 31 91 35Z M91 34 Q96 26 100 26 L100 30 Q96 30 92 36Z"/></g></svg>';
@@ -732,6 +790,49 @@ function lookHTML(m){const L=look(m);
  <label style="max-width:220px">Texto de la banda (hasta 3)<input data-lkband maxlength="3" value="${esc(L.band)}" placeholder="E"></label>
  <button class="btn sm pri" data-a="lkclose" type="button" style="justify-self:start">Listo</button></div>`}
 let agoOpen=null;
+/* Comprobador de presupuestos: compara un presupuesto SOLO con el historial propio (arreglos con coste) */
+const PRESU={open:false,key:'',amt:'',show:false,moto:null};
+function presuOpts(m){return [...tasks(m).map(t=>['k:'+t.id,t.n]),...['Revisión general','ITV','Otro'].map(n=>['n:'+n,n])]}
+function presuRecs(m,key){
+ const [ty,v]=[key.slice(0,2),key.slice(2)],t=ty==='k:'?TASKS.find(x=>x.id===v):null;
+ const all=(m.log||[]).filter(x=>t?(x.tk===t.id||(!x.tk&&x.t===t.n)):x.t===v);
+ const L=all.filter(x=>+x.c>0&&x.f).sort((a,b)=>b.f.localeCompare(a.f));
+ return{all,L,name:t?t.n:v}}
+function presuEval(m,key,amt){
+ const R=presuRecs(m,key);if(!R.L.length)return Object.assign(R,{r:'sin_datos'});
+ const last=R.L[0],avg=R.L.reduce((a,x)=>a+(+x.c),0)/R.L.length,d=amt-avg,p=d/avg;
+ const mo=Math.floor((Date.now()-new Date(last.f+'T12:00:00'))/(864e5*30.44));
+ return Object.assign(R,{last,avg,d,p,mo,r:p<=0.005?'verde':p<=0.25?'amarillo':'rojo'})}
+function presuIc(k){const d={verde:'<path d="M6 12.5l4 4 8-9" stroke-width="3"/>',amarillo:'<path d="M12 6v7" stroke-width="3"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/>',rojo:'<path d="M7 7l10 10M17 7L7 17" stroke-width="3"/>'}[k]||'<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7" stroke-width="2.6"/><circle cx="12" cy="17.5" r="1.6" fill="currentColor" stroke="none"/>';
+ return `<span class="presi" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}
+function presuResHTML(m){
+ if(!PRESU.show||PRESU.moto!==m.id)return '';
+ const amt=parseFloat(String(PRESU.amt).replace(',','.'));if(!(amt>0))return '<p><b>Escribe el importe del presupuesto en euros.</b> Por ejemplo: 120.</p>';
+ const e=presuEval(m,PRESU.key,amt),nm=esc(e.name);
+ if(e.r==='sin_datos')return `<div class="presh">${presuIc('?')}<b class="big">Sin datos para comparar</b></div>
+  <p>No tienes «${nm}» con coste en tu historial${e.all.length?` (tienes ${e.all.length} ${e.all.length>1?'registros':'registro'} sin importe)`:''}, así que no podemos decirte si te cuadra.</p>
+  <p class="tip">Cuando lo hagas, apúntalo con lo que pagaste y la próxima vez lo comparamos. Mientras, pide el desglose de mano de obra y piezas.</p>
+  <div class="row"><button class="btn" type="button" data-a="presuapunta">Apuntar «${nm}»</button></div>`;
+ const pc=Math.round(Math.abs(e.p)*100),de=eur(Math.abs(e.d)),n=e.L.length,km=e.last.k&&+e.last.k?(+e.last.k).toLocaleString('es-ES')+' km':'';
+ const head={verde:'Te cuadra',amarillo:'Un poco más caro',rojo:'Bastante más caro'}[e.r];
+ const msg=e.r==='verde'?(pc===0?'Igual que lo que sueles pagar.':`${de} menos (−${pc} %) que lo que sueles pagar.`)
+  :e.r==='amarillo'?`${de} más (+${pc} %) que lo que sueles pagar. Puede ser normal: pregunta qué incluye.`
+  :`${de} más (+${pc} %) que lo que sueles pagar. Antes de aceptar, pregunta el motivo o pide otro presupuesto.`;
+ const yrs=Math.floor(e.mo/12),old=e.mo>=18?`<p class="tip">⏳ Tu último pago es de hace ${yrs>=2?yrs+' años':'más de un año'}: los precios suben con los años, así que algo más puede ser razonable.</p>`:'';
+ return `<div class="presh">${presuIc(e.r)}<b class="big">${head}</b></div><p>Presupuesto: <b>${eur(amt)}</b>. ${msg}</p>
+  <ul><li><b>La última vez:</b> ${eur(+e.last.c)} el ${fmt(e.last.f)}${km?' · '+km:''}</li><li><b>Tu media:</b> ${eur(e.avg)} (${n} ${n>1?'registros':'registro'})</li></ul>${old}
+  <p class="tip">💡 Pide el desglose de mano de obra y piezas, y que te digan la marca de las piezas.</p>`}
+function presuHTML(m){
+ if(PRESU.moto!==m.id){PRESU.moto=m.id;PRESU.show=false;PRESU.amt=''}
+ const O=presuOpts(m);if(!O.some(o=>o[0]===PRESU.key))PRESU.key=O[0][0];
+ let h=`<section class="card presu" aria-labelledby="presu-h"><button class="btn ptgl" type="button" id="presu-h" data-a="presu" aria-expanded="${PRESU.open}" aria-controls="presu-b"><span class="ptt">🧾 ¿Te cuadra este presupuesto?<small>Compáralo con lo que ya pagaste</small></span></button>`;
+ if(PRESU.open){const a=parseFloat(String(PRESU.amt).replace(',','.')),e=PRESU.show&&a>0?presuEval(m,PRESU.key,a):null;
+  h+=`<div id="presu-b" class="presu" style="margin:0"><p class="mute">Elige el arreglo y escribe lo que te piden. Lo comparamos solo con lo que tú has pagado antes.</p>
+  <div class="row"><label>Arreglo<select id="presut">${O.map(o=>`<option value="${esc(o[0])}"${o[0]===PRESU.key?' selected':''}>${esc(o[1])}</option>`).join('')}</select></label>
+  <label>Presupuesto (€)<input id="presua" type="text" inputmode="decimal" autocomplete="off" placeholder="Ej.: 120" value="${esc(PRESU.amt)}"></label></div>
+  <button class="btn pri" type="button" data-a="presugo" style="min-height:48px">Comprobar presupuesto</button>
+  <div class="pres${e&&e.r?' '+(e.r==='sin_datos'?'sin':e.r):''}" id="presur" role="status" aria-live="polite">${presuResHTML(m)}</div></div>`}
+ return h+'</section>'}
 const KMMES={ciudad:500,rutas:350,viaje:1200,mixto:600};
 function agoHTML(m,t){const km=+m.km>0;
  return `<div class="ago"><p style="margin:0"><b>¿Cuándo fue, más o menos?</b> <span class="mute">No hace falta ser exacto: calculamos con lo que recuerdes.</span></p>
@@ -807,7 +908,14 @@ const MODELS=[
  {id:'voge-125r',dgt:['R125'],b:'Voge',n:'125R (R125)',t:'naked',k:'Naked',cc:125,lic:'B con 3 años de carné, o A1',y:'2023–hoy',tf:'110/70 R17',tr:'140/60 R17',oil:'10W-40, API SJ o superior (manual del fabricante); norma JASO no indicada',tx:'Cadena, cambio de 6 marchas',used:['Que el testigo del ABS de doble canal se apague al arrancar','Que vengan las llaves del inmovilizador y que la toma USB cargue el móvil','Luces LED y luz diurna; tensión y desgaste de la cadena, piñón y corona']},
  {id:'voge-525dsx',dgt:['DS525X'],b:'Voge',n:'525DSX (DS525X)',t:'trail',k:'Trail',cc:494,lic:'A2',y:'2023–hoy',tf:'110/80-19',tr:'150/70-17',oil:'10W-40, API SJ o superior (manual del fabricante); norma JASO no indicada',tx:'Cadena, cambio de 6 marchas',used:['Que el ABS trasero y el control de tracción se desconecten y vuelvan a activarse sin dejar testigos encendidos','Llantas de radios: radios tensos, sin óxido y aros sin golpes','Que la pantalla regulable funcione y, en unidades de 2025 en adelante, que la pantalla a color se empareje con el móvil por Bluetooth']},
  {id:'honda-forza750',dgt:['Forza 750 (NSS750)','Forza 750'],b:'Honda',n:'Forza 750',t:'scooter',k:'Maxiscooter',cc:745,lic:'A, o A2 con la versión de 35 kW',y:'2021–hoy',tf:'120/70 R17',tr:'160/60 R15',oil:'10W-30, JASO MA (manual del propietario)',tx:'Cambio automático DCT de 6 velocidades y cadena',used:['Llave inteligente: que arranque y abra asiento y depósito, y que vengan las dos','Que el DCT cambie suave en automático y que funcionen los botones de cambio del modo manual','Que la pantalla eléctrica suba y baje y que el control de par (HSTC) no deje testigos; desde 2025, que la TFT se empareje con el móvil']},
- {id:'zontes-703rr',dgt:['703RR'],b:'Zontes',n:'703RR',t:'naked',k:'Deportiva',cc:699,lic:'A, o A2 con versión limitada',y:'2025–hoy',tf:'120/70-17',tr:'180/55-17',oil:'Pendiente de verificar: consulta el manual',tx:'Cadena, cambio de 6 marchas con cambio rápido',used:['Arranque y tapón de depósito sin llave: que funcionen y que vengan todos los mandos','Que el cambio rápido suba marchas sin embrague y que los testigos de ABS y control de tracción se apaguen','Que la pantalla TFT funcione entera y que el sensor de presión de neumáticos marque bien; si es versión A2, que conste en la ficha técnica']}];
+ {id:'zontes-703rr',dgt:['703RR'],b:'Zontes',n:'703RR',t:'naked',k:'Deportiva',cc:699,lic:'A, o A2 con versión limitada',y:'2025–hoy',tf:'120/70-17',tr:'180/55-17',oil:'Pendiente de verificar: consulta el manual',tx:'Cadena, cambio de 6 marchas con cambio rápido',used:['Arranque y tapón de depósito sin llave: que funcionen y que vengan todos los mandos','Que el cambio rápido suba marchas sin embrague y que los testigos de ABS y control de tracción se apaguen','Que la pantalla TFT funcione entera y que el sensor de presión de neumáticos marque bien; si es versión A2, que conste en la ficha técnica']},
+ {id:'yamaha-tenere700',dgt:['Ténéré 700 (XTZ690)'],b:'Yamaha',n:'Ténéré 700',t:'trail',k:'Trail',cc:689,lic:'A, o A2 con versión limitada',y:'2019–hoy',tf:'90/90-21',tr:'150/70 R18',oil:'10W-40, JASO MA',tx:'Cadena',used:['Si se vende como A2, la limitación debe constar en la ficha técnica','Golpes de uso fuera del asfalto: cubrecárter, protecciones, llantas de radios y manetas','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'yamaha-tmax560',dgt:['TMAX 560 (XP560)'],b:'Yamaha',n:'TMAX 560',t:'scooter',k:'Scooter',cc:562,lic:'A2',y:'2020–hoy',tf:'120/70 R15',tr:'160/60 R15',oil:'10W-40, JASO MA',tx:'Automática por correa (variador)',used:['Tirones o ruidos al arrancar: correa, embrague o variador; pide el historial de mantenimiento','Plásticos y estribos: busca roces o arañazos de caídas','Neumáticos y frenos: con su peso se gastan antes']},
+ {id:'honda-transalp750',dgt:['XL750 Transalp (XL750C)'],b:'Honda',n:'XL750 Transalp',t:'trail',k:'Trail',cc:755,lic:'A, o A2 con versión limitada',y:'2023–hoy',tf:'90/90-21',tr:'150/70 R18',oil:'10W-30, JASO MA',tx:'Cadena',used:['Si se vende como A2, la limitación debe constar en la ficha técnica','Golpes de uso fuera del asfalto: protecciones, llantas de radios y manetas','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'honda-nc750x',dgt:['NC750X'],b:'Honda',n:'NC750X',t:'trail',k:'Trail',cc:745,lic:'A, o A2 con versión 35 kW',y:'2014–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena',used:['Si se vende como A2, la limitación a 35 kW debe constar en la ficha técnica','Si es DCT, comprueba en marcha que los cambios entran suaves y pide el historial de mantenimiento en servicio oficial','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'yamaha-mt09',dgt:['MT-09 (MTN890)'],b:'Yamaha',n:'MT-09',t:'naked',k:'Naked',cc:890,lic:'A',y:'2021–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA (API SG o superior)',tx:'Cadena',used:['Motor potente: busca señales de caídas o uso agresivo (estriberas, manetas, tapas de motor, desgaste anómalo del neumático trasero)','Comprueba que las ayudas electrónicas y el cuadro TFT funcionan sin avisos de error','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+ {id:'honda-cb650r',dgt:['CB650R'],b:'Honda',n:'CB650R',t:'naked',k:'Naked',cc:649,lic:'A, o A2 con versión 35 kW',y:'2019–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-30, JASO MA (API SJ o superior)',tx:'Cadena',used:['Si se vende como A2, la limitación a 35 kW debe constar en la ficha técnica','Revisa señales de caídas: manetas, estriberas, extremos del manillar y escape','Kit de transmisión: estado y tensión de la cadena, desgaste de piñón y corona']},
+];
 const USED=['Que el número de bastidor coincida con el permiso de circulación','Pide un informe del vehículo a la DGT: cargas, embargos y kilómetros anotados en cada ITV','ITV en vigor y sin defectos pendientes','Señales de caídas: estriberas, manetas, puños, depósito y carenados','Arranque en frío, sin humo ni ruidos raros','Neumáticos: dibujo y fecha de fabricación (código DOT)','Facturas o libro de mantenimiento','Que el vendedor sea el titular que aparece en la documentación'];
 const guessType=(b,n,tp)=>{const s=(b+' '+n).toUpperCase();
  if(/VESPA|PCX|NMAX|XMAX|TMAX|\bSH ?\d|SH125|FORZA|ADV350|AGILITY|SYMPHONY|LIBERTY|VISION|SKYTOWN|\bJET\b|SR GT|BEVERLY|MEDLEY|PEOPLE|DOWNTOWN|X-?TOWN|MAXSYM|CRUISYM|BURGMAN|ADDRESS|KISBEE|TWEET|DJANGO|SXR|TRICITY|PRIMAVERA|\bGTS\b|SPRINT|\bWW1|GPD1|\bYP\d|\bXP\d|\bNSC|\bNSS|SCOOTER|DTX|AK 550|ZIP\b|TYPHOON/.test(s))return 'scooter';
@@ -875,7 +983,7 @@ function wsHTML(m){
  <div class="row" style="gap:8px;align-items:end"><button class="btn pri" data-a="wsgeo" type="button">📍 Usar mi ubicación</button><span class="mute" style="align-self:center">o</span>
  <label style="flex:1 1 180px">Código postal o ciudad<input id="wsq" value="${esc(WS.q)}" placeholder="Ej.: 28001 o Valencia" enterkeyhint="search"></label><button class="btn" data-a="wsq" type="button">Buscar</button></div>`;
  if(WS.st==='busy')h+='<p class="mute" role="status">Buscando…</p>';
- if(WS.st==='err')h+=`<div class="alert warn" role="status">${esc(WS.msg)}</div>`;
+ if(WS.st==='err')h+=`<div class="alert warn" role="status">${esc(WS.msg)}</div><div class="row"><a class="btn" href="https://www.google.com/maps/search/${encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.q?' '+WS.q:''))}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Buscar ${isITV()?'estaciones ITV':'talleres de motos'} en Google Maps</a></div>`;
  if(WS.st==='ok'){
   const gq=encodeURIComponent((isITV()?'estación ITV':'taller de motos')+(WS.pos?'':' '+WS.where)),gm=WS.pos?`https://www.google.com/maps/search/${gq}/@${WS.pos.lat},${WS.pos.lon},13z`:`https://www.google.com/maps/search/${gq}`;
   const gbtn=`<a class="btn ${WS.list.length?'sm':'pri'}" href="${gm}" target="_blank" rel="noopener" data-wc="google-maps">🗺️ Ver ${isITV()?'estaciones ITV':'talleres de motos'} cerca en Google Maps</a>`;
@@ -1092,7 +1200,7 @@ const LOCK={
  'extra:aleron':{n:2,t:'2 arreglos apuntados'},'extra:antena':{m:'cadena',t:'la medalla «Cadena feliz»'},
  'acabado:cromo':PREM,'acabado:oro':PREM,'acabado:holo':PREM,'acabado:neon':PREM,
  'extra:cuernos':PREM,'extra:gato':PREM,'extra:cresta':PREM,'extra:corona':PREM,'fondo:#15191B':PREM,
- 'pl:llamas':{m:'racha',t:'la medalla «En racha»'},'pl:tigre':{m:'neum1',t:'la medalla «Gomas nuevas»'},'pl:pixel':{d:1,t:'1 tarea de «Hazlo tú mismo»'},'pl:cromo':{m:'papeles',t:'la medalla «Papeles al día»'},'pl:holo':{m:'cadena',t:'la medalla «Cadena feliz»'},'pl:galaxia':{m:'km50',t:'la medalla «Devorakilómetros»'},'pl:lava':{m:'diez',t:'la medalla «Moto mimada»'},'pl:arcoiris':{m:'verde',t:'la medalla «Todo en verde»'},'pl:diamante':{m:'amigo',t:'la medalla «Buen compañero»'},'pl:leyenda':{m:'veinte',t:'la medalla «Leyenda del taller»'},'bg:noche':{n:1,t:'1 arreglo apuntado'},'bg:circuito':{m:'frenos1',t:'la medalla «Frena, fiera»'},'bg:tormenta':{m:'bateria1',t:'la medalla «Chispazo»'},'bg:nieve':{m:'cadena',t:'la medalla «Cadena feliz»'},'bg:neon':{m:'tienda1',t:'la medalla «Cliente de la casa»'},'bg:volcan':{m:'diy3',t:'la medalla «Mecánico de garaje»'},'bg:galaxia':{m:'km100',t:'la medalla «Club de los 100.000»'},'bg:aurora':{m:'diez',t:'la medalla «Moto mimada»'},'bg:llamas':{m:'amigo',t:'la medalla «Buen compañero»'},'bg:oro':{m:'veinte',t:'la medalla «Leyenda del taller»'},'pelo:#FF2D95':PREM,'pelo:#4DA3FF':PREM};
+ 'pl:llamas':{m:'racha',t:'la medalla «En racha»'},'pl:tigre':{m:'neum1',t:'la medalla «Gomas nuevas»'},'pl:pixel':{d:1,t:'1 tarea de «Hazlo tú mismo»'},'pl:cromo':{m:'papeles',t:'la medalla «Papeles al día»'},'pl:holo':{m:'cadena',t:'la medalla «Cadena feliz»'},'pl:galaxia':{m:'km50',t:'la medalla «Devorakilómetros»'},'pl:lava':{m:'diez',t:'la medalla «Moto mimada»'},'pl:arcoiris':{m:'verde',t:'la medalla «Todo en verde»'},'pl:diamante':{m:'amigo',t:'la medalla «Buen compañero»'},'pl:leyenda':{m:'veinte',t:'la medalla «Leyenda del taller»'},'bg:noche':{n:1,t:'1 arreglo apuntado'},'bg:circuito':{m:'frenos1',t:'la medalla «Frena, fiera»'},'bg:tormenta':{m:'bateria1',t:'la medalla «Chispazo»'},'bg:nieve':{m:'cadena',t:'la medalla «Cadena feliz»'},'bg:neon':{m:'tienda1',t:'la medalla «Cliente de la casa»'},'bg:volcan':{m:'diy3',t:'la medalla «Mecánico de garaje»'},'bg:galaxia':{m:'km100',t:'la medalla «Club de los 100.000»'},'bg:aurora':{m:'diez',t:'la medalla «Moto mimada»'},'bg:llamas':{m:'amigo',t:'la medalla «Buen compañero»'},'bg:oro':{m:'veinte',t:'la medalla «Leyenda del taller»'},'pelo:#FF2D95':PREM,'pelo:#4DA3FF':PREM,'bg:cine':{m:'cine',t:'la medalla «Año de cine»'}};
 const AV0={genero:'chico',pelo:'#5A3A24',tipo:'integral',casco:'#1B2023',acabado:'brillo',deco:'raya',acento:'#C62828',visor:'ahumada',marca:'TRUENO',ropa:'sudadera',chaqueta:'#C62828',extra:'nada',fondo:'#F2C200',num:'7'};
 let avN=0;
 function avatarSVG(a,size){
@@ -1245,7 +1353,9 @@ const MEDALS=[
  ['anio','🎂','Un año en ruta','Un año apuntando arreglos.',s=>s.span>=365],
  ['buho','🦉','Búho mecánico','Apunta un arreglo de madrugada.',s=>s.noche],
  ['domingo','☀️','Mecánico de domingo','Apunta un arreglo en domingo.',s=>s.domingo],
- ['manada','🐺','Líder de la manada','Invita a amigos 3 veces.',s=>(s.ev['invitacion']||0)>=3]];
+ ['manada','🐺','Líder de la manada','Invita a amigos 3 veces.',s=>(s.ev['invitacion']||0)>=3],
+ ['presu','🧾','Ojo de halcón','Comprueba un presupuesto con tu historial.',s=>(s.ev['presupuesto_comprobado']||0)>=1],
+ ['cine','🎬','Año de cine','Comparte tu año motero.',s=>(s.ev['ano_motero_compartido']||0)>=1]];
 const LEVELS=['Novato','Rodador','Motero','Veterano','Mecánico','Leyenda'];
 function medals(){const s=stats();return MEDALS.map(m=>({id:m[0],ic:m[1],n:m[2],d:m[3],ok:!!m[4](s)}))}
 function unlocked(key){const r=LOCK[key];if(!r)return true;const s=stats();
@@ -1269,9 +1379,13 @@ function rewardsOf(id){return Object.keys(LOCK).filter(k=>LOCK[k].m===id).map(k=
 const RAR={comun:['Común','#D08A4C',1],rara:['Rara','#4DBFE8',2],epica:['Épica','#B07BFF',3],legend:['Legendaria','#F2C200',4]};
 const RARM={manos:'rara',cadena:'rara',papeles:'rara',fechas:'rara',cuentas:'rara',taller1:'rara',itvguia:'rara',app:'rara',tienda1:'rara',flota:'rara',amigo:'rara',buho:'rara',cinco:'rara',km10:'rara',
  verde:'epica',todo:'epica',diez:'epica',diy3:'epica',racha:'epica',flota3:'epica',tienda5:'epica',manada:'epica',cadena10:'epica',km50:'epica',
- veinte:'legend',cincuenta:'legend',diy10:'legend',anio:'legend',km100:'legend'};
+ veinte:'legend',cincuenta:'legend',diy10:'legend',anio:'legend',km100:'legend',cine:'rara'};
 const rarOf=id=>RAR[RARM[id]||'comun'];
 let celPend=[],celT=null,actx=null;
+const FIXW=['¡{p} AL DÍA!','¡{p} A PUNTO!','¡TRABAJO LIMPIO!','¡MÁQUINA A PUNTO!','¡ASÍ SE HACE!'];
+function fixWin(m,t,pts){if(m.id==='demo'){celebrate({icon:picon(t.id,30),top:'¡ASÍ SE HACE!',big:SHORT[t.id]||t.n,sub:'Moto de ejemplo: añade la tuya para sumar puntos.'});return}
+ const p=prof();p.pts=(p.pts||0)+pts;const n=stats().n,w=FIXW[n%FIXW.length].replace('{p}',(SHORT[t.id]||t.n).toUpperCase());
+ celebrate({icon:picon(t.id,30),top:w,big:SHORT[t.id]||t.n,sub:`Llevas ${n} arreglo${n===1?'':'s'} apuntado${n===1?'':'s'}.`,pts})}
 function celebrate(o){celPend.push(o);clearTimeout(celT);celT=setTimeout(celFlush,450)}
 function sfx(stars,combo){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const c=actx;if(c.state==='suspended')c.resume();const t0=c.currentTime+.02;
  // salida con eco corto, para que brille como en los menús arcade
@@ -1414,7 +1528,7 @@ function renderProf(){
  <div class="chips ptabs">${[['av','Avatar'],['md','Medallas'],['inv','Invita'],['dt','Tus datos']].map(([k,l])=>`<button class="chip" data-p="tab" data-id="${k}" aria-pressed="${profTab===k}">${l}</button>`).join('')}</div>
  <div class="pcont">${
   profTab==='av'?`<p class="mute" style="margin:0">Lo que tiene candado se desbloquea apuntando mantenimientos y ganando medallas. Lo marcado con ⭐ es estilo Premium.</p>${row('genero','Piloto')}${a.genero==='chica'?row('pelo','Pelo',1):''}${row('tipo','Casco')}${row('casco','Color del casco',1)}${row('acabado','Acabado')}${row('deco','Decoración')}${a.deco==='numero'||a.ropa==='cross'?`<label class="avr">Dorsal<input id="pnum" inputmode="numeric" maxlength="2" value="${esc(a.num)}" style="max-width:90px"></label>`:''}${row('acento','Color de la decoración',1)}${row('visor','Visera')}${row('marca','Marca del casco')}${row('extra','Extras')}${row('ropa','Ropa')}${row('chaqueta','Color de la ropa',1)}${row('fondo','Fondo',1)}`:
-  profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small>${rewardsOf(x.id).length?`<small class="rw">🎁 ${rewardsOf(x.id).map(esc).join(' · ')}</small>`:''}</div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p>`:
+  profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small>${rewardsOf(x.id).length?`<small class="rw">🎁 ${rewardsOf(x.id).map(esc).join(' · ')}</small>`:''}</div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p><button class="btn" data-p="ano" type="button" style="justify-self:start">🏁 Ver tu año motero ${new Date().getFullYear()}</button>`:
   profTab==='inv'?`<h3 style="margin:0">Invita a tus amigos moteros</h3><p style="margin:0">Pásales tu enlace: MotoAlDía es gratis y les avisa de la ITV, el seguro y el mantenimiento.</p>
    <div class="row" style="gap:8px"><button class="btn pri" data-p="share">Compartir invitación</button><a class="btn" data-p="wa" href="https://wa.me/?text=${encodeURIComponent('Mira MotoAlDía, te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis: '+link)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn" data-p="copyl">Copiar enlace</button></div>
    <p class="mute" style="margin:0;word-break:break-all">${esc(link)}</p><span id="invmsg" class="mute" role="status"></span>
@@ -1433,6 +1547,7 @@ function profClick(ev){
  if(k==='close')closeProf();
  else if(k==='tab'){profTab=b.dataset.id;renderProf()}
  else if(k==='inst'){closeProf();window.maInstall&&maInstall(true)}
+ else if(k==='ano'){closeProf();openAno()}
  else if(k==='share'){const d={title:'MotoAlDía',text:'Te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis:',url:link};
   const ok=()=>{p.shared=true;trk('invitacion',{via:'compartir'});save();medalCheck();renderProf()};
   if(navigator.share)navigator.share(d).then(ok,()=>{});else{try{navigator.clipboard.writeText(d.text+' '+link).then(()=>{ok();msg('invmsg','Enlace copiado: pégalo donde quieras.')},()=>msg('invmsg','Cópialo a mano: '+link))}catch(e){msg('invmsg','Cópialo a mano.')}}}
@@ -1448,6 +1563,114 @@ function profChange(ev){const t=ev.target;
  if(t.id==='pimp'&&t.files&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result),d=j&&j.datos;if(!d||!Array.isArray(d.motos))throw 0;
    S=Object.assign({sel:null,tab:'v',motos:[]},d);S.motos=S.motos.map(fix);if(!S.motos.length){S.motos=[demo()];S.sel='demo'}medKnown=null;save();render();renderMe();renderProf();const e=document.getElementById('bkmsg');if(e)e.textContent='Copia restaurada: '+S.motos.length+(S.motos.length===1?' moto.':' motos.')}
   catch(e){const x=document.getElementById('bkmsg');if(x)x.textContent='Ese archivo no es una copia de MotoAlDía.'}};r.readAsText(t.files[0])}}
+
+/* ===== Tu año motero: resumen del año con los datos guardados en el móvil (no sale nada del dispositivo) ===== */
+let anoPrep=null,anoBack=null,anoUrl=null;
+function anoData(){
+ const y=new Date().getFullYear(),pre=y+'-',prev=(y-1)+'-',M=S.motos.filter(m=>m.id!=='demo');
+ const per=M.map(m=>({m,L:(m.log||[]).filter(x=>x&&typeof x.f==='string'&&x.f.startsWith(pre))}));
+ const L=per.flatMap(p=>p.L),n=L.length,gasto=L.reduce((a,x)=>a+Math.max(0,+x.c||0),0),diy=L.filter(x=>x.diy).length;
+ // km aproximados: lo que sube el cuentakilómetros desde el último dato del año pasado (o el primero de este año) hasta hoy
+ let km=0;per.forEach(({m,L:Ly})=>{const inY=Ly.map(x=>+x.k).filter(v=>v>0),last=(m.log||[]).filter(x=>x&&typeof x.f==='string'&&x.f.startsWith(prev)&&+x.k>0).map(x=>+x.k);
+  const now=Math.max(+m.km||0,0,...inY),base=last.length?Math.max(...last):inY.length?Math.min(...inY):0,dk=now-base;if(base>0&&dk>0&&dk<100000)km+=dk});
+ const cnt={};L.forEach(x=>{if(x.tk&&TASKS.some(t=>t.id===x.tk))cnt[x.tk]=(cnt[x.tk]||0)+1});
+ const tk=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a])[0],pieza=tk?{tk,n:SHORT[tk]||TASKS.find(t=>t.id===tk).n,c:cnt[tk]}:null;
+ const seen=S.medSeen||[],med=medals().filter(x=>x.ok).sort((a,b)=>seen.indexOf(b.id)-seen.indexOf(a.id));
+ const best=per.slice().sort((a,b)=>b.L.length-a.L.length||(b.m.id===S.sel)-(a.m.id===S.sel))[0];
+ let moto=null;if(best){const lk=look(best.m),md=modelById(best.m.model);moto={model:md?String(md.b+' '+md.n).trim():'',tipo:lk.label,sub:lk.subo[0],col:lk.col}}
+ return{y,n,gasto,diy,km,pieza,med,medTot:MEDALS.length,pts:Math.max(0,+(S.prof&&S.prof.pts)||0),moto,own:M.length,empty:!n};
+}
+function anoBtnHTML(){const y=new Date().getFullYear();return `<button class="anob" id="anoBtn" type="button" data-a="ano"><span class="anoi" aria-hidden="true"><small>AÑO</small>${y}</span><span><b>Tu año motero<span class="anobv"> ${y}</span></b><small>Tus cifras del año en una imagen, lista para tus historias</small></span><span class="anoar" aria-hidden="true">›</span></button>`}
+function anoTiles(d){const T=[[nf(d.n),d.n===1?'arreglo apuntado':'arreglos apuntados']];
+ if(d.gasto>0)T.push([nf(d.gasto)+' €','gastados en tu moto']);if(d.km>0)T.push([nf(d.km),'km este año (aprox.)']);T.push([nf(d.pts),'puntos de motero']);return T}
+function anoHTML(d){
+ const head=`<div class="anoh"><h2 id="ano-h">🏁 Tu año motero ${d.y}</h2><button class="btn sm" data-n="close" type="button" aria-label="Cerrar">✕</button></div>`;
+ if(d.empty)return head+`<div class="anoe"><span style="font-size:40px" aria-hidden="true">🔧</span><h3 style="margin:0">Tu ${d.y} está por escribir</h3><p>${d.own?'Aún no has apuntado ningún arreglo este año. Apunta':'Añade tu moto y apunta'} un cambio de aceite, un engrase de cadena o una revisión: aquí verás tu resumen del año, listo para compartir.</p><button class="btn pri" data-n="first" type="button">${d.own?'Apuntar mi primer arreglo':'Añadir mi moto'}</button></div><p class="mute anopr">🔒 Solo usamos los datos guardados en tu móvil.</p>`;
+ const T=anoTiles(d),mo=d.moto,t=(v,l,w)=>`<div class="anos${w?' w':''}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`;
+ return head+`<div class="anoc" id="anoCard"><div><div class="anok">Tu año motero</div><div class="anoy">${d.y}</div></div>
+ ${mo?`<div class="anom">${bikeSVG(mo.sub,mo.col,96)}<div><b>${esc(mo.model||mo.tipo)}</b><small>${esc(mo.model?mo.tipo:'Tu moto principal')}</small></div></div>`:''}
+ <div class="anog">${T.map((x,i)=>t(x[0],x[1],T.length%2&&i===T.length-1)).join('')}${d.pieza?t(d.pieza.n,'pieza más cuidada · '+d.pieza.c+(d.pieza.c===1?' vez':' veces'),1):''}</div>
+ ${d.diy?`<div class="anomd">🛠️ <b>${nf(d.diy)}</b> ${d.diy===1?'arreglo hecho':'arreglos hechos'} por ti</div>`:''}
+ <div class="anomd">🏆 <b>${d.med.length} de ${d.medTot}</b> medallas${d.med.length?`<span class="ems" aria-hidden="true">${d.med.slice(0,8).map(x=>x.ic).join('')}</span>`:''}</div></div>
+ <div class="anoa"><button class="btn pri" data-n="share" type="button" id="anoShare">📤 Compartir</button><button class="btn" data-n="dl" type="button">Descargar imagen</button></div>
+ <div class="anopv"><img id="anoPrev" alt="Vista previa de la imagen para compartir" hidden><p class="mute anopr">🔒 La imagen se crea en tu móvil; no enviamos tus datos. No lleva tu matrícula ni tu nombre.</p></div>
+ <span id="anomsg" class="mute" role="status"></span>`;
+}
+function openAno(op){anoBack=op||document.activeElement;trk('ano_motero_abierto');const d=anoData();
+ let e=document.getElementById('ano');
+ if(!e){e=document.createElement('div');e.id='ano';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-labelledby','ano-h');document.body.appendChild(e);
+  e.addEventListener('click',anoClick);e.addEventListener('keydown',ev=>{if(ev.key==='Escape')closeAno()})}
+ e.innerHTML=`<div class="pbox">${anoHTML(d)}</div>`;const c=e.querySelector('[data-n="close"]');if(c)c.focus();
+ anoPrep=null;if(!d.empty){anoPrep=anoBlob(d).catch(()=>null);anoPrep.then(b=>{const i=document.getElementById('anoPrev');if(i&&b){if(anoUrl)URL.revokeObjectURL(anoUrl);anoUrl=URL.createObjectURL(b);i.src=anoUrl;i.hidden=false}})}}
+function closeAno(){const e=document.getElementById('ano');if(e)e.remove();if(anoUrl){URL.revokeObjectURL(anoUrl);anoUrl=null}anoPrep=null;if(anoBack&&!anoBack.isConnected&&anoBack.id)anoBack=document.getElementById(anoBack.id);if(anoBack&&anoBack.isConnected)try{anoBack.focus()}catch(e){}anoBack=null}
+function anoClick(ev){const t=ev.target;if(t.id==='ano'){closeAno();return}const b=t.closest('[data-n]');if(!b)return;const k=b.dataset.n;
+ if(k==='close')closeAno();
+ else if(k==='first'){closeAno();if(!S.motos.some(m=>m.id!=='demo'))newMoto();S.tab='h';save();render();setTimeout(()=>{const x=document.querySelector('#app .tabs');if(x)x.scrollIntoView({block:'start'})},60)}
+ else if(k==='share')anoShare(false);else if(k==='dl')anoShare(true)}
+async function anoShare(dl){const msg=s=>{const e=document.getElementById('anomsg');if(e)e.textContent=s};
+ const d=anoData();if(d.empty)return;
+ let blob=null;try{blob=await(anoPrep||(anoPrep=anoBlob(d)))}catch(e){}
+ if(!blob){msg('No hemos podido crear la imagen en este navegador.');return}
+ const name='mi-ano-motero-'+d.y+'.png',done=modo=>{trk('ano_motero_compartido',{modo});save();try{render()}catch(e){}};
+ if(!dl&&navigator.share&&window.File){let f=null;try{f=new File([blob],name,{type:'image/png'})}catch(e){}
+  if(f&&(!navigator.canShare||navigator.canShare({files:[f]}))){
+   try{await navigator.share({files:[f],title:'Mi año motero '+d.y});done('share');msg('¡Compartida! Gracias por correr la voz.');return}
+   catch(e){if(e&&e.name==='AbortError')return;if(e&&e.name==='NotAllowedError'){msg('Imagen lista: pulsa «Compartir» otra vez.');return}}}}
+ try{const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);done('descarga');msg('Imagen descargada: súbela a tus historias desde la galería.')}
+ catch(e){msg('Tu navegador no deja descargar desde aquí.')}}
+/* Imagen 1080×1920 para historias. Solo cifras, modelo de moto y medallas: nada de matrícula ni nombre. */
+function anoFonts(){try{if(!document.fonts||!document.fonts.load)return Promise.resolve();
+ return Promise.race([Promise.all(['700 100px "Barlow Condensed"','600 40px Barlow','500 40px Barlow'].map(f=>document.fonts.load(f))),new Promise(r=>setTimeout(r,1500))]).catch(()=>{})}catch(e){return Promise.resolve()}}
+function anoImg(svg){return new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);setTimeout(()=>r(null),2500);i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '))})}
+async function anoCanvas(d,noBike){d=d||anoData();await anoFonts();
+ const W=1080,H=1920,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const INK='#1B2023',YEL='#F2C200',GR='#DDE1DE',TL='#262D30',MU='#9AA5A8',WH='#F7F8F6',LB='#C9CFCB';
+ const FC='"Barlow Condensed","Arial Narrow",sans-serif',FB='Barlow,system-ui,sans-serif',EM='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+ const sp=v=>{try{if('letterSpacing' in x)x.letterSpacing=v}catch(e){}};
+ const fit=(t,max,sz,w,fam)=>{do{x.font=`${w} ${sz}px ${fam}`;if(x.measureText(t).width<=max)break;sz-=4}while(sz>24);return sz};
+ const rr=(X,Y,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(X,Y,w,h,r);else{x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.closePath()}};
+ const haz=(y0,h)=>{x.save();x.beginPath();x.rect(0,y0,W,h);x.clip();x.fillStyle=YEL;x.fillRect(0,y0,W,h);x.fillStyle=INK;for(let i=-h;i<W+h;i+=56){x.beginPath();x.moveTo(i,y0+h);x.lineTo(i+28,y0+h);x.lineTo(i+28+h,y0);x.lineTo(i+h,y0);x.closePath();x.fill()}x.restore()};
+ // fondo tinta con rejilla de taller muy suave
+ x.fillStyle=INK;x.fillRect(0,0,W,H);x.strokeStyle='rgba(255,255,255,.035)';x.lineWidth=2;
+ for(let i=60;i<W;i+=60){x.beginPath();x.moveTo(i,0);x.lineTo(i,H);x.stroke()}for(let i=60;i<H;i+=60){x.beginPath();x.moveTo(0,i);x.lineTo(W,i);x.stroke()}
+ // zona segura de historias: los 220 px de arriba y de abajo solo llevan decoración
+ haz(0,36);x.fillStyle='rgba(242,194,0,.16)';for(let i=0;i<9;i++){x.beginPath();x.arc(100+i*110,128,9,0,7);x.fill()}
+ const RY=1716;x.fillStyle='#2E3538';x.fillRect(0,RY,W,H-RY);x.fillStyle='rgba(236,239,234,.45)';x.fillRect(0,RY,W,4);
+ x.fillStyle=YEL;for(let i=-30;i<W;i+=120)x.fillRect(i,1806,70,12);haz(H-36,36);
+ const wrap=(t,max,sz,w,fam,n)=>{let L=[t];for(;sz>=20;sz-=2){x.font=`${w} ${sz}px ${fam}`;L=[];let cur='';
+  t.split(' ').forEach(p=>{const tt=cur?cur+' '+p:p;if(!cur||x.measureText(tt).width<=max)cur=tt;else{L.push(cur);cur=p}});L.push(cur);
+  if(L.length<=n&&L.every(l=>x.measureText(l).width<=max))break}return L};
+ // cabecera: rótulo + web a la derecha, año enorme
+ x.textBaseline='alphabetic';x.textAlign='left';x.fillStyle=YEL;sp('10px');fit('TU AÑO MOTERO',560,54,'700',FC);x.fillText('TU AÑO MOTERO',80,292);sp('0px');
+ x.font=`700 34px ${FC}`;sp('2px');const uw=x.measureText('motoaldia.es').width+40;rr(1000-uw,250,uw,56,28);x.fillStyle=YEL;x.fill();x.fillStyle=INK;x.textAlign='center';x.fillText('motoaldia.es',1000-uw/2,290);sp('0px');
+ x.textAlign='left';x.fillStyle=WH;fit(String(d.y),920,270,'700',FC);x.fillText(String(d.y),72,540);
+ // bloques de contenido, centrados en el hueco libre (580–1690)
+ const T=anoTiles(d),ki=T.findIndex(t=>/km/.test(t[1])),ei=T.findIndex(t=>/€/.test(t[0])),si=ki>=0?ki:ei>=0?ei:0,
+  star=T[si],rest=T.filter((t,i)=>i!==si).slice(0,3),B=[];
+ if(d.moto)B.push([400,async Y=>{rr(80,Y,920,280,32);x.fillStyle=GR;x.fill();x.save();rr(80,Y,920,280,32);x.clip();
+  const g=x.createRadialGradient(540,Y+130,20,540,Y+130,380);g.addColorStop(0,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(80,Y,920,280);
+  x.fillStyle=LB;x.fillRect(80,Y+232,920,48);x.fillStyle=YEL;x.fillRect(80,Y+228,920,6);
+  if(!noBike){const im=await anoImg(bikeSVG(d.moto.sub,d.moto.col,560));if(im)x.drawImage(im,340,Y+232-238,400,250)}x.restore();
+  x.textAlign='center';const t1=d.moto.model||d.moto.tipo;x.fillStyle=WH;fit(t1,900,76,'700',FC);x.fillText(t1,540,Y+346);
+  x.fillStyle=MU;x.font=`500 34px ${FB}`;x.fillText(d.moto.model?d.moto.tipo:'Mi moto',540,Y+388)}]);
+ if(star)B.push([220,Y=>{rr(80,Y,920,220,30);x.fillStyle=YEL;x.fill();x.fillStyle=INK;x.textAlign='left';
+  const km=/km/.test(star[1]),v=km?star[0]+' km':star[0],l=km?'recorridos este año (aprox.)':star[1];
+  fit(v,856,150,'700',FC);x.fillText(v,112,Y+142);fit(l,856,36,'600',FB);x.fillText(l,112,Y+192)}]);
+ if(rest.length)B.push([186,Y=>{const n=rest.length,g=20,w=(920-g*(n-1))/n;rest.forEach((t,i)=>{const X=80+i*(w+g);rr(X,Y,w,186,26);x.fillStyle=TL;x.fill();x.textAlign='left';
+  x.fillStyle=YEL;fit(t[0],w-48,n>2?88:104,'700',FC);x.fillText(t[0],X+24,Y+96);x.fillStyle=LB;const L=wrap(t[1],w-48,30,'500',FB,2);L.forEach((s,j)=>x.fillText(s,X+24,Y+136+j*34))})}]);
+ if(d.pieza)B.push([110,Y=>{rr(80,Y,920,110,26);x.fillStyle=TL;x.fill();x.fillStyle=YEL;x.fillRect(80,Y+20,8,70);x.textAlign='left';
+  x.fillStyle=MU;sp('4px');x.font=`700 26px ${FC}`;x.fillText('PIEZA MÁS CUIDADA',116,Y+42);sp('0px');
+  const v=d.pieza.n+' · '+d.pieza.c+(d.pieza.c===1?' vez':' veces');x.fillStyle=WH;fit(v,860,48,'700',FC);x.fillText(v,116,Y+92)}]);
+ B.push([110,Y=>{rr(80,Y,920,110,26);x.fillStyle=TL;x.fill();const E=d.med.slice(0,5).map(m=>m.ic),es=80;x.textAlign='left';
+  const mt=d.med.length?d.med.length+(d.med.length===1?' MEDALLA':' MEDALLAS'):'PRIMERAS MEDALLAS EN CAMINO';
+  x.fillStyle=WH;sp('3px');fit(mt,856-E.length*es,54,'700',FC);x.fillText(mt,112,Y+74);sp('0px');
+  x.textAlign='center';x.font=`56px ${EM}`;E.forEach((e,i)=>x.fillText(e,1000-32-es/2-(E.length-1-i)*es,Y+76))}]);
+ const GAP=20,tot=B.reduce((a,b)=>a+b[0],0)+GAP*(B.length-1);let yy=578+Math.min(60,Math.max(0,(1690-578-tot)/2));
+ for(const b of B){await b[1](yy);yy+=b[0]+GAP}
+ return c}
+function anoBlob(d){const toB=c=>new Promise((res,rej)=>{try{c.toBlob(b=>b?res(b):rej(new Error('png')),'image/png')}catch(e){rej(e)}});
+ return anoCanvas(d).then(toB).catch(()=>anoCanvas(d,true).then(toB))}
+window.maAno={data:anoData,canvas:anoCanvas,blob:anoBlob,open:openAno};// para pruebas y para pulir el diseño desde la consola
 
 function render(){
  const app=document.getElementById('app');
@@ -1465,6 +1688,7 @@ function render(){
  <div class="row"><label>Uso principal<select data-f="use">${Object.entries(USE_N).map(([k,v])=>`<option value="${k}"${m.use===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
  ${modelById(m.model)?`<p style="margin:0"><b>Modelo:</b> ${esc(modelById(m.model).b+' '+modelById(m.model).n)} · <button class="link" data-a="tab" data-id="f">Ver ficha</button></p>`:'<p class="mute" style="margin:0">Busca tu modelo arriba para ver su ficha y productos exactos.</p>'}
  ${m.id==='demo'?'<div class="alert warn" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px">Esta es una <b>moto de ejemplo</b> con datos inventados.</span><button class="btn sm" data-a="add" type="button">+ Añadir la mía</button><button class="btn sm" data-a="del" type="button">🗑️ Quitar ejemplo</button></div>':`<div class="row" style="justify-content:flex-end;margin:0"><button class="link" data-a="del" type="button">🗑️ Quitar esta moto del garaje</button></div>`}</div>`;
+ h+=anoBtnHTML();
  if(m.id!=='demo'){const miss=DL.filter(([k])=>!m.dates[k]);const noKm=!(+m.km>0);const tot=DL.length+1,done=tot-miss.length-(noKm?1:0);
   if(done<tot)h+=`<section class="card fill" aria-labelledby="fill-h"><div class="fillh"><h2 id="fill-h" style="margin:0">Completa tu moto</h2><b>${done} de ${tot}</b></div><div class="fbar"><b style="width:${Math.round(done/tot*100)}%"></b></div>
   <p class="mute" style="margin:0">Con estos datos te avisamos antes de que caduque nada. Si no sabes alguno, déjalo para luego.</p>
@@ -1511,14 +1735,21 @@ function render(){
  }
  if(S.tab==='t')h+=wsHTML(m);
  if(S.tab==='h'){
-  h+=`<div class="card moto"><div class="row"><label>Fecha<input type="date" id="lf" value="${today()}"></label><label>Tipo<select id="lt">${[...tasks(m).map(t=>t.n),'Revisión general','ITV','Otro'].map(t=>`<option>${t}</option>`).join('')}</select></label></div>
-  <div class="row"><label>Kilómetros<input id="lk" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label><label>Coste (€)<input id="lc" type="number" min="0" step="0.01" inputmode="decimal"></label></div>
+  h+=`<div class="hist"><section class="card hform" id="hform" aria-labelledby="hf-h"><div class="hhd"><h2 id="hf-h">Apuntar un arreglo</h2><p class="mute">Qué se hizo, cuándo y cuánto costó.</p></div>
+  <label>¿Qué se hizo?<select id="lt">${[...tasks(m).map(t=>t.n),'Revisión general','ITV','Otro'].map(t=>`<option>${t}</option>`).join('')}</select></label>
+  <div class="row"><label>Fecha<input type="date" id="lf" value="${today()}"></label><label>Coste (€)<input id="lc" type="number" min="0" step="0.01" inputmode="decimal" placeholder="Opcional"></label></div>
+  <label>Kilómetros de la moto<input id="lk" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label>
   <label>Nota<input id="ln" maxlength="120" placeholder="Taller, marca del aceite, medida del neumático…"></label>
-  <button class="btn pri" data-a="log">Guardar arreglo</button></div>`;
+  <button class="btn pri hgo" data-a="log">Guardar arreglo</button></section>`;
+  h+=presuHTML(m);
   const L=[...m.log].sort((a,b)=>b.f.localeCompare(a.f)),sum=L.reduce((a,x)=>a+(+x.c||0),0);
-  h+=`<h2 style="margin-top:18px">${L.length?'Gastado en total: '+eur(sum):'Aún no hay arreglos'}</h2>`;
-  if(!L.length)h+='<div class="empty">Apunta cada cambio de aceite o de neumáticos. Te servirá para vender la moto y para tus reclamaciones.</div>';
-  L.forEach(x=>{h+=`<div class="log"><b>${fmt(x.f)}</b><span>${esc(x.t)}${x.k?' · '+esc(x.k)+' km':''}<br><span class="mute">${esc(x.n)}</span></span><span style="text-align:right"><b>${x.c?eur(+x.c):''}</b><br><button class="link" data-a="rm" data-id="${esc(x.i)}">Borrar</button></span></div>`});
+  const MES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  h+=`<section class="hlist" aria-labelledby="hl-h" style="display:grid;gap:10px"><div class="hlh"><h2 id="hl-h">Tus arreglos</h2>${L.length?`<span class="hsum"><b>${eur(sum)}</b> en ${L.length} ${L.length>1?'arreglos':'arreglo'}</span>`:''}</div>`;
+  if(!L.length)h+=`<div class="hempty"><svg viewBox="0 0 120 96" aria-hidden="true"><rect x="16" y="12" width="56" height="74" rx="6" fill="var(--bg)" stroke="currentColor" stroke-width="3.5"/><path d="M30 32h30M30 44h30M30 56h18" stroke="var(--mute)" stroke-width="3" stroke-linecap="round"/><path d="M10 24h12M10 40h12M10 56h12M10 72h12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="54" y="8" width="10" height="20" fill="#F2C200" stroke="currentColor" stroke-width="2.5"/><g transform="rotate(38 86 54)"><rect x="80" y="44" width="12" height="44" rx="6" fill="#F2C200" stroke="currentColor" stroke-width="3.5"/><path d="M77 24a14 14 0 1 0 18 0v11h-5v-11h-8v11h-5Z" fill="#F2C200" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/></g></svg>
+  <h3>Tu libreta de taller está en blanco</h3><p>Apunta cada cambio de aceite, neumáticos o revisión. Te servirá para vender la moto, reclamar garantías y saber si un presupuesto te cuadra.</p><button class="btn pri" type="button" data-a="hfirst">Apuntar el primero</button></div>`;
+  else h+='<ol class="hl">'+L.map(x=>{const d=/^(\d{4})-(\d\d)-(\d\d)$/.exec(x.f||''),nt=[x.k?esc(+x.k>=0?(+x.k).toLocaleString('es-ES'):x.k)+' km':'',esc(x.n||'')].filter(Boolean).join(' · ');
+   return `<li class="hli"><span class="hld">${d?`<span class="hvh">${esc(fmt(x.f))}</span><b aria-hidden="true">${+d[3]}</b><span aria-hidden="true">${MES[+d[2]-1]}</span><i aria-hidden="true">${d[1]}</i>`:esc(fmt(x.f))}</span><div class="hlb"><b>${esc(x.t)}</b>${nt?`<span class="mute">${nt}</span>`:''}</div><div class="hlp">${x.c&&+x.c?`<b class="price">${eur(+x.c)}</b>`:'<span class="nc">sin importe</span>'}<button class="hrm" type="button" data-a="rm" data-id="${esc(x.i)}" aria-label="Borrar ${esc(x.t)} del ${esc(fmt(x.f))}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>Borrar</button></div></li>`}).join('')+'</ol>';
+  h+='</section></div>';
  }
  if(S.tab==='q'){
   const o=passData(m),sv=k=>{const d=days(m.dates[k]);if(d===null||!/^\d{4}-\d\d-\d\d$/.test(m.dates[k]||''))return '';const s=st(d);return `<small class="${s.c}">${s.t}</small>`};
@@ -1564,8 +1795,11 @@ function render(){
  app.innerHTML=h;
 }
 const app=document.getElementById('app');
-app.addEventListener('focusin',e=>{const t=e.target;if(t.classList&&t.classList.contains('pin'))setTimeout(()=>{try{const n=t.value.length;t.setSelectionRange(n,n)}catch(x){}},30)});
+app.addEventListener('focusin',e=>{const t=e.target;if(t.classList&&t.classList.contains('pin'))setTimeout(()=>{try{const q=t.value.toUpperCase().replace(/[^0-9A-Z]/g,'');if(/\d{4}/.test(q)&&/[A-Z]{3}/.test(q.replace(/\d/g,'')))t.select();else{const n=t.value.length;t.setSelectionRange(n,n)}}catch(x){}},30)});
 app.addEventListener('input',e=>{const t=e.target;if(t.classList&&t.classList.contains('pin')){const sp=t.parentNode.querySelector('.mpl');if(sp)sp.innerHTML=plateLines(t.value)}});
+app.addEventListener('input',e=>{const t=e.target;if(t.id==='presua')PRESU.amt=t.value;else if(t.id==='presut')PRESU.key=t.value});
+app.addEventListener('change',e=>{const t=e.target;if(t.id==='presut')PRESU.key=t.value});
+app.addEventListener('keydown',e=>{if(e.target.id==='presua'&&e.key==='Enter'){e.preventDefault();const b=document.querySelector('[data-a="presugo"]');if(b)handle(b)}});
 app.addEventListener('keydown',e=>{if(e.target.id==='wsq'&&e.key==='Enter'){e.preventDefault();wsPlace(e.target.value)}});
 app.addEventListener('click',e=>{const af=e.target.closest('[data-aff]');if(af){trk('afiliado-clic',{tienda:af.dataset.aff,cat:af.dataset.cat});return}const wc=e.target.closest('[data-wc]');if(wc){trk('taller-contacto',{via:wc.dataset.wc});return}const y=e.target.closest('a.yt');if(y){trk('diy-youtube',{guia:diyOpen||''});return}const b=e.target.closest('[data-a]');if(b)handle(b)});
 function handle(b){
@@ -1576,6 +1810,7 @@ function handle(b){
  else if(a==='reset')m.checks={};
  else if(a==='prof'){openProf();return}
  else if(a==='vit'){profTab='md';openProf();return}
+ else if(a==='ano'){openAno(b);return}
  else if(a==='plateclr'){m.plate='';save();render();setTimeout(()=>{const i=document.querySelector('.mplate .pin');if(i)i.focus()},50);return}
  else if(a==='lkopen'){lookOpen=!lookOpen;if(lookOpen)trk('moto-personalizar');render();return}
  else if(a==='lkclose'){lookOpen=false}
@@ -1586,17 +1821,23 @@ function handle(b){
  else if(a==='diyo'){diyOpen=diyOpen===b.dataset.id?null:b.dataset.id;render();return}
  else if(a==='diygo'){S.tab='y';diyOpen=b.dataset.id;save();render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='diydone'){const g=DIY.find(x=>x.id===b.dataset.id),t=g.tk&&TASKS.find(x=>x.id===g.tk);
-  m.log.push({i:'l'+Date.now(),f:today(),t:t?t.n:'Otro',tk:t?t.id:'',k:m.km,c:'',n:'Hazlo tú mismo: '+g.n,diy:1});trk('diy-hecho',{guia:g.id});fixWin(m,t||{id:'kit',n:g.n},150);
+  m.log.push({i:'l'+Date.now(),f:today(),t:t?t.n:'Otro',tk:t?t.id:'',k:m.km,c:'',n:'Hazlo tú mismo: '+g.n,diy:1});trk('diy-hecho',{guia:g.id});if(typeof fixWin==='function')fixWin(m,t||{id:'kit',n:g.n},150);
   toast(m.id==='demo'?'Apuntado en la moto de ejemplo. Añade la tuya para ganar medallas.':'✓ Apuntado en el historial');}
  else if(a==='useitv'){m.dates.itv=b.dataset.id;S.tab='v'}
+ else if(a==='presu'){PRESU.open=!PRESU.open;render();if(PRESU.open){const s=document.getElementById('presut');if(s)s.focus()}return}
+ else if(a==='presugo'){const s=document.getElementById('presut'),i=document.getElementById('presua');if(s)PRESU.key=s.value;if(i)PRESU.amt=i.value.trim();PRESU.show=true;PRESU.moto=m.id;
+  const v=parseFloat(String(PRESU.amt).replace(',','.'));if(v>0)trk('presupuesto_comprobado',{r:presuEval(m,PRESU.key,v).r});
+  save();render();const r=document.getElementById('presur');if(v>0&&r){r.setAttribute('tabindex','-1');r.focus({preventScroll:true});r.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}else{const j=document.getElementById('presua');if(j)j.focus()}return}
+ else if(a==='presuapunta'){const n=presuRecs(m,PRESU.key).name,s=document.getElementById('lt');if(s){s.value=n;s.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus()}return}
+ else if(a==='hfirst'){const s=document.getElementById('lt');if(s){document.getElementById('hform').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});s.focus({preventScroll:true})}return}
  else if(a==='rm')m.log=m.log.filter(x=>x.i!==b.dataset.id);
  else if(a==='ago'){agoOpen=agoOpen===b.dataset.id?null:b.dataset.id;render();return}
  else if(a==='agoset'){const t=TASKS.find(x=>x.id===b.dataset.id),per=KMMES[m.use]||600,km=+m.km||0;let mo,dk;
   if(b.dataset.km){dk=+b.dataset.km;mo=Math.max(0,Math.round(dk/per))}else{mo=+b.dataset.mo;dk=mo*per}
   const d=new Date();d.setMonth(d.getMonth()-mo);const f=d.toISOString().slice(0,10);
   m.log.push({i:'l'+Date.now(),f,t:t.n,tk:t.id,k:km?String(Math.max(0,km-dk)):'',c:'',n:'Fecha y km aproximados',aprox:1});
-  agoOpen=null;trk('arreglo-apuntado',{tarea:t.id,via:b.dataset.km?'hace-km':'hace-meses'});fixWin(m,t,50);}
- else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);trk('arreglo-apuntado',{tarea:t.id,via:'hecho-hoy'});m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''});fixWin(m,t,100)}
+  agoOpen=null;trk('arreglo-apuntado',{tarea:t.id,via:b.dataset.km?'hace-km':'hace-meses'});if(typeof fixWin==='function')fixWin(m,t,50);}
+ else if(a==='done'){const t=TASKS.find(x=>x.id===b.dataset.id);trk('arreglo-apuntado',{tarea:t.id,via:'hecho-hoy'});m.log.push({i:'l'+Date.now(),f:today(),t:t.n,tk:t.id,k:m.km,c:'',n:''});if(typeof fixWin==='function')fixWin(m,t,100)}
  else if(a==='shop'){S.tab='p';cat=b.dataset.id;render();scrollTo({top:document.querySelector('.tabs').offsetTop-8,behavior:'smooth'});return}
  else if(a==='cat'){cat=b.dataset.id;render();return}
  else if(a==='diag'){dsym=b.dataset.id;render();const r=document.getElementById('dg-r');if(r)r.focus();return}
@@ -1617,7 +1858,7 @@ function handle(b){
   const f=document.getElementById('lf').value;if(!f){document.getElementById('lf').focus();return}
   const t=document.getElementById('lt').value,k=document.getElementById('lk').value;
   m.log.push({i:'l'+Date.now(),f,t,tk:TASKS.find(x=>x.n===t)?.id||'',k,c:document.getElementById('lc').value,n:document.getElementById('ln').value.trim()});
-  trk('arreglo-apuntado',{tarea:TASKS.find(x=>x.n===t)?.id||'otro',via:'historial'});{const tt=TASKS.find(x=>x.n===t);fixWin(m,tt||{id:'kit',n:t||'Arreglo'},100)}
+  trk('arreglo-apuntado',{tarea:TASKS.find(x=>x.n===t)?.id||'otro',via:'historial'});{const tt=TASKS.find(x=>x.n===t);if(typeof fixWin==='function')fixWin(m,tt||{id:'kit',n:t||'Arreglo'},100);else toast('✓ Arreglo guardado en el historial')}
   if(k&&+k>(+m.km||0))m.km=k;
  }
  save();render();
@@ -1711,10 +1952,11 @@ const STEPS=[
  ['.search','Busca cualquier moto','Escribe la marca o el modelo, o pulsa una marca. Al abrir una moto ves sus neumáticos, aceite, pastillas y qué revisar si la compras usada.'],
  ['#app .moto','Tu moto','Aquí guardas tu moto: la matrícula, el nombre, los kilómetros y el tipo. Con la matrícula calculamos de qué año es y cuándo le toca la ITV.'],
  ['#app .chips','Varias motos','Si tienes más de una, cambia entre ellas aquí o añade otra con «+ Añadir».'],
- ['#app .tabs','Todo lo de tu moto, por pestañas','Vencimientos (ITV, seguro y revisión), mantenimiento por kilómetros, ayuda con averías, lista para pasar la ITV, qué comprar, talleres, historial de arreglos y el pasaporte para vender tu moto.'],
+ ['#app .tabs','Todo lo de tu moto, por pestañas','Vencimientos (ITV, seguro y revisión), mantenimiento por kilómetros, ayuda con averías, lista para pasar la ITV, qué comprar, talleres, historial de arreglos y el pasaporte para vender tu moto. En «Historial», «¿Te cuadra este presupuesto?» compara lo que te piden con lo que ya pagaste.'],
  ['#app .card.dl','Te avisamos a tiempo','Pon la fecha de la ITV y del seguro: cuando falten 30 días o menos verás un aviso arriba al abrir la app.'],
  ['#app .hg, #app .tabs','Salud de cada pieza','En «Mantenimiento» ves cada pieza con su barra: verde, amarilla o roja. En «Hazlo tú mismo» tienes guías y vídeos para hacerlo en casa.'],
  ['#meBtn','Tu perfil de piloto','Crea tu avatar, gana medallas al cuidar tu moto e invita a tus amigos. Tus datos se guardan solos.'],
+ ['#anoBtn','Tu año motero','Mira el resumen de tu año: arreglos, gasto, kilómetros y medallas. Con «Compartir» creas una imagen para tus historias. Se hace en tu móvil: no enviamos tus datos.'],
  ['#helpBtn','Siempre a mano','Si tienes dudas, vuelve a ver esta guía desde aquí.']];
 let i=0,box=null;
 const sel=k=>{const e=document.querySelector(STEPS[k][0]);return e&&e.offsetParent!==null?e:null};
@@ -1803,4 +2045,3 @@ if(!seenT){const w=setInterval(()=>{if(!document.getElementById('intro')){clearI
 
 </body>
 </html>
-
