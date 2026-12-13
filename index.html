@@ -172,13 +172,13 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 @keyframes caret{50%{opacity:0}}
 
 .linkb{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
-#notif{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:grid;justify-items:center;gap:8px;z-index:150;pointer-events:none}
+#notif{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:grid;justify-items:center;gap:8px;z-index:150;pointer-events:none;overflow-x:clip}
 .nt{--rc:#F2C200;pointer-events:auto;cursor:pointer;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;width:min(360px,94vw);padding:9px 14px 9px 10px;border-radius:14px;color:#fff;
  background:linear-gradient(100deg,#0B0D10,#1B2126 70%,color-mix(in srgb,var(--rc) 25%,#1B2126));box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 1.5px color-mix(in srgb,var(--rc) 70%,transparent),inset 4px 0 0 var(--rc);
- transform:skewX(-7deg);animation:ntin .5s cubic-bezier(.2,1.5,.4,1) both}
+ transform:skewX(-7deg);animation:ntin .5s cubic-bezier(.2,.8,.3,1) both}
 .nt>*{transform:skewX(7deg)}
 .nt.out{animation:ntout .32s ease-in forwards}
-@keyframes ntin{from{transform:translateX(110%) skewX(-20deg);opacity:0}to{transform:skewX(-7deg)}}
+@keyframes ntin{from{transform:translateX(110%) skewX(-20deg);opacity:0}55%{transform:translateX(-6px) skewX(-3deg);opacity:1}78%{transform:translateX(3px) skewX(-9deg)}to{transform:skewX(-7deg)}}
 @keyframes ntout{to{transform:translateX(-120%) skewX(-20deg);opacity:0}}
 .ntsh{position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-100%);animation:ntsh 1s .25s ease-out;pointer-events:none}
 @keyframes ntsh{to{transform:translateX(100%)}}
@@ -999,7 +999,7 @@ const MODELS=[
  {id:'yamaha-xmax125',dgt:['XMAX 125 (YP125RA)','XMAX 125 (YP125R-DA)','XMAX 125 (YP125R)','XMAX 125 (YP125RA SP)'],b:'Yamaha',n:'XMAX 125',t:'scooter',k:'Scooter',cc:125,lic:'B con 3 años de carné, o A1',y:'2006–hoy',tf:'120/70-15',tr:'140/70-14',oil:'10W-40, JASO MB',tx:'Automática por correa (variador)',used:['Variador y correa','Rodamientos de la rueda trasera','Llave inteligente: que vengan las dos']},
  {id:'vespa-primavera125',db:'Piaggio',dgt:['VESPA PRIMAVERA 125','VESPA PRIMAVERA 125 AB','VESPA PRIMAVERA 125ABS'],b:'Vespa',n:'Primavera 125',t:'scooter',k:'Scooter clásico',cc:125,lic:'B con 3 años de carné, o A1',y:'2013–hoy',tf:'110/70-12',tr:'120/70-12',oil:'5W-40, JASO MB',tx:'Automática por correa (variador)',used:['Óxido en la carrocería de acero, sobre todo bajo el piso','Silentblocks del motor','Pintura y golpes: la reparación de chapa es cara']},
  {id:'yamaha-mt07',dgt:['MT-07 (MTN690-U)','MT-07 (MTN690)','MT-07 (MTN690-SU)','MT-07 (MTN690-S)','MT-07','MT07A (MT07-ABS)'],b:'Yamaha',n:'MT-07',t:'naked',k:'Naked',cc:689,lic:'A, o A2 con versión limitada',y:'2014–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Si se vende como A2, la limitación debe constar en la ficha técnica','Kit de transmisión: suele usarse con alegría','Fugas en la horquilla, sencilla en las primeras versiones','Escape u otras piezas no originales: deben estar homologados']},
- {id:'kawasaki-z650',b:'Kawasaki',n:'Z650',t:'naked',k:'Naked',cc:649,lic:'A2',y:'2017–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Muy usada en autoescuelas: busca roces de caídas en estriberas y manetas','Kit de transmisión','Historial de revisiones']},
+ {id:'kawasaki-z650',b:'Kawasaki',n:'Z650',t:'naked',k:'Naked',cc:649,lic:'A, o A2 con versión limitada',y:'2017–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Muy usada en autoescuelas: busca roces de caídas en estriberas y manetas','Kit de transmisión','Historial de revisiones']},
  {id:'kawasaki-z900',dgt:['Z900','Z900 ABS'],b:'Kawasaki',n:'Z900',t:'naked',k:'Naked',cc:948,lic:'A, o A2 con versión limitada a 35 kW',y:'2017–hoy',tf:'120/70 ZR17',tr:'180/55 ZR17',oil:'10W-40, JASO MA',tx:'Cadena',used:['Versión A2 (limitada a 35 kW): la limitación debe constar en la ficha técnica','Señales de caídas: estriberas, manetas, extremos del manillar','Neumático trasero: el desgaste revela el tipo de conducción']},
  {id:'honda-cb500',b:'Honda',n:'CB500F / CB500 Hornet',t:'naked',k:'Naked',cc:471,lic:'A2',y:'2013–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-30, JASO MA',tx:'Cadena',used:['Muy usada para aprender: busca señales de caídas','Kit de transmisión','Ruidos de válvulas en frío']},
  {id:'honda-cb750hornet',b:'Honda',n:'CB750 Hornet',t:'naked',k:'Naked',cc:755,lic:'A, o A2 con versión limitada',y:'2023–hoy',tf:'120/70 ZR17',tr:'160/60 ZR17',oil:'10W-30, JASO MA',tx:'Cadena',used:['Aún en garantía en muchos casos: pide el libro de revisiones del concesionario','Versión A2: limitación en la ficha técnica','Accesorios no originales homologados']},

@@ -4,38 +4,48 @@
 // Lee `const MODELS=[...]` de index.html (solo lectura), lo evalúa en un sandbox de vm
 // sin acceso a nada, y escribe /motos/<slug>/index.html, /motos/index.html,
 // /sitemap-motos.xml, /sitemap-main.xml, /sitemap.xml y /robots.txt.
+// También genera /guias/ (contenido en tools/gen-guias.mjs) y /sitemap-guias.xml.
 // Para añadir motos: añade su `id` de MODELS a la lista IDS de abajo y vuelve a ejecutarlo.
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { buildGuias } from './gen-guias.mjs';
 
 const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const SITE = 'https://motoaldia.es';
-const LASTMOD = '2026-12-10';
+const LASTMOD = '2026-12-13';
 
 // Los más matriculados según ANESDOR (orden de aparición en las páginas).
 const IDS = [
   'yamaha-nmax125', 'honda-pcx125', 'honda-forza125', 'honda-sh125i', 'honda-adv350',
   'yamaha-xmax125', 'kymco-agilitys125', 'yamaha-mt07', 'kawasaki-z900', 'honda-cb500',
+  // Ampliación: scooters 125 y motos de carné A2 muy matriculadas en España.
+  'vespa-primavera125', 'piaggio-liberty125', 'sym-symphonysr125', 'kymco-skytown125', 'kymco-dtx125',
+  'zontes-125x', 'zontes-368g', 'honda-forza350', 'kawasaki-z650', 'yamaha-mt03',
+  'honda-cl500', 'honda-cb750hornet', 'triumph-trident660', 'yamaha-tracer7', 'suzuki-vstrom650',
+  'benelli-trk502', 'voge-625dsx', 'voge-ds800xrally', 'yamaha-tenere700', 'honda-nc750x',
 ];
+// Máximo de fichas en «Otras motos» de cada página (mismo tipo/carné primero).
+const OTRAS_MAX = 9;
 
 // ---------- Lectura de datos de la app ----------
 const src = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 
 // Saca el literal que empieza en el corchete tras `marker`, respetando cadenas y comentarios.
-function literal(marker) {
+function literal(marker, open = '[') {
+  const close = open === '[' ? ']' : '}';
   const i = src.indexOf(marker);
   if (i < 0) throw new Error('No encuentro ' + marker + ' en index.html');
-  const start = src.indexOf('[', i + marker.length - 1);
+  const start = src.indexOf(open, i + marker.length - 1);
   let d = 0, q = null;
   for (let j = start; j < src.length; j++) {
     const c = src[j];
     if (q) { if (c === '\\') { j++; continue; } if (c === q) q = null; continue; }
     if (c === '"' || c === "'" || c === '`') { q = c; continue; }
     if (c === '/' && src[j + 1] === '*') { j = src.indexOf('*/', j + 2) + 1; continue; }
-    if (c === '[') d++;
-    else if (c === ']' && --d === 0) {
+    if (c === open) d++;
+    else if (c === close && --d === 0) {
       const code = src.slice(start, j + 1);
       if (code.includes('${')) throw new Error('Literal con interpolación en ' + marker);
       return vm.runInNewContext('(' + code + ')', Object.create(null), { timeout: 1000 });
@@ -45,6 +55,10 @@ function literal(marker) {
 }
 const MODELS = literal('const MODELS=[');
 const TASKS = literal('const TASKS=[');
+// Tiendas afiliadas (solo lectura). Se usan las activas (on) de neumáticos, como en la app.
+const AFF = literal('const AFF={', '{');
+const awin = (st, u) => st.amz ? u : 'https://www.awin1.com/cread.php?awinmid=' + st.mid + '&awinaffid=' + AFF.id + '&ued=' + encodeURIComponent(u);
+const TIRE_STORES = (AFF.stores || []).filter(x => x.on && (x.cats || []).includes('neum'));
 // Texto de la ITV tal como lo dice la app
 const ITV_TXT = (src.match(/Las motos pasan la primera ITV a los 4 años y después cada 2\./) || [])[0];
 const ITV_CIC = (src.match(/Los ciclomotores pasan la primera ITV a los 3 años y después cada 2\./) || [])[0];
@@ -129,12 +143,15 @@ ul{margin:0;padding-left:20px}li{margin:4px 0}
 .cta h2{border-color:var(--r)}.cta p{margin:0 0 12px}
 .btn{display:inline-block;background:var(--y);color:#1B2023;font-weight:700;text-decoration:none;padding:11px 16px;border-radius:8px;margin:4px 8px 4px 0}
 .btn.o{background:transparent;color:#ECEFEA;border:2px solid var(--y)}
+.aff{margin:12px 0 0}.aff .btn{margin-right:8px}.btn.o2{background:transparent;color:var(--ink);border:2px solid var(--y)}
 .ls{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
 .ls li{margin:0}.ls a{display:block;padding:10px 12px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--ink);background:var(--bg)}
 .ls a span{display:block;color:var(--mute);font-size:14px}
+h3{font-size:18px;line-height:1.3;margin:14px 0 4px}.lead{font-size:18px}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;overflow-wrap:normal;hyphens:auto}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
 footer{color:var(--mute);font-size:14px;padding:18px 0 36px;text-align:center}footer a{color:inherit}`;
 
-function page({ title: t, desc, canon, crumbs, body }) {
+function page({ title: t, desc, canon, crumbs, body, extraLd = [] }) {
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -144,6 +161,7 @@ function page({ title: t, desc, canon, crumbs, body }) {
       '@context': 'https://schema.org', '@type': 'WebPage', name: t, description: desc, url: canon, inLanguage: 'es-ES',
       isPartOf: { '@type': 'WebSite', name: 'MotoAlDía', url: SITE + '/' },
     },
+    ...extraLd,
   ];
   const bc = crumbs.map((c, i) => i < crumbs.length - 1 ? `<a href="${esc(c[1].replace(SITE, ''))}">${esc(c[0])}</a>` : `<span aria-current="page">${esc(c[0])}</span>`).join(' › ');
   return `<!DOCTYPE html>
@@ -174,10 +192,30 @@ ${ld.map(o => `<script type="application/ld+json">${jsonLd(o)}</script>`).join('
 <nav class="bc" aria-label="Migas de pan">${bc}</nav>
 ${body}
 </main>
-<footer class="w"><p><a href="/motos/">Fichas de motos</a> · <a href="/">App MotoAlDía</a> · <a href="/legal.html">Aviso legal y privacidad</a></p><p>MotoAlDía — de moteros para moteros</p></footer>
+<footer class="w"><p><a href="/motos/">Fichas de motos</a> · <a href="/guias/">Guías</a> · <a href="/">App MotoAlDía</a> · <a href="/legal.html">Aviso legal y privacidad</a></p><p>MotoAlDía — de moteros para moteros</p></footer>
 </body>
 </html>
 `;
+}
+
+function affTires(m) {
+  if (!TIRE_STORES.length) return '';
+  const links = TIRE_STORES.map((x, i) => {
+    const u = x.q ? x.q.replace('{q}', encodeURIComponent(x.amz ? 'neumatico moto ' + m.tr : m.tr)) : x.url;
+    return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum">Buscar neumáticos para tu moto (detrás: ${esc(m.tr)}) en ${esc(x.n)}</a>`;
+  }).join('');
+  return `<p class="aff">${links}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede recibir una pequeña comisión sin que te cueste más.${TIRE_STORES.some(x => x.amz) ? ' Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
+}
+
+// Grupo de carné para agrupar «Otras motos».
+const licGroup = l => /^B|A1/.test(l) ? 'A1' : /A2/.test(l) ? 'A2' : 'A';
+function otras(m) {
+  const g = licGroup(m.lic);
+  return motos.filter(o => o.id !== m.id)
+    .map((o, i) => ({ o, i, s: (o.t === m.t ? 2 : 0) + (licGroup(o.lic) === g ? 1 : 0), d: Math.abs(o.cc - m.cc) }))
+    .sort((a, b) => b.s - a.s || a.d - b.d || a.i - b.i)
+    .slice(0, OTRAS_MAX).map(x => x.o);
 }
 
 const list = (arr) => `<ul class="ls">${arr.map(o => `<li><a href="/motos/${o.slug}/">${esc(o.full)}<span>${esc(o.k)} · ${o.cc} cc · carné ${esc(o.lic)}</span></a></li>`).join('')}</ul>`;
@@ -187,13 +225,15 @@ function fichaHTML(m) {
   const isScooter = m.t === 'scooter';
   const body = `<h1>${esc(m.full)}</h1>
 <section aria-labelledby="s-res"><h2 id="s-res">Resumen</h2>
-<dl><dt>Tipo</dt><dd>${esc(m.k)}</dd><dt>Cilindrada</dt><dd>${m.cc} cc</dd><dt>Carné</dt><dd>${esc(m.lic)}</dd><dt>Años en venta</dt><dd>${esc(m.y)}</dd></dl></section>
+<dl><dt>Tipo</dt><dd>${esc(m.k)}</dd><dt>Cilindrada</dt><dd>${m.cc} cc</dd><dt>Carné</dt><dd>${esc(m.lic)}</dd><dt>Años en venta</dt><dd>${esc(m.y)}</dd></dl>
+<p class="n">¿Dudas con el carné? <a href="/guias/carne-a2-que-moto/">Qué moto puedes llevar con el A2, el A1 o el B</a>.</p></section>
 <section aria-labelledby="s-oil"><h2 id="s-oil">Aceite recomendado</h2>
 <p class="v">${esc(m.oil)}</p>
 <p class="n">Viscosidad y norma recomendadas para el motor. La cantidad y el intervalo exactos, en el libro de mantenimiento de tu moto.</p></section>
 <section aria-labelledby="s-neu"><h2 id="s-neu">Neumáticos</h2>
 <dl><dt>Delantero</dt><dd>${esc(m.tf)}</dd><dt>Trasero</dt><dd>${esc(m.tr)}</dd></dl>
-<p class="n">Medidas de serie. Comprueba siempre la que figura en la ficha técnica de tu unidad y la presión en el manual.</p></section>
+<p class="n">Medidas de serie. Comprueba siempre la que figura en la ficha técnica de tu unidad y la presión en el manual.</p>
+${affTires(m)}</section>
 <section aria-labelledby="s-tx"><h2 id="s-tx">Transmisión</h2>
 <p class="v">${esc(m.tx)}</p>
 <p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}</p></section>
@@ -202,14 +242,14 @@ function fichaHTML(m) {
 <p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p></section>
 <section aria-labelledby="s-itv"><h2 id="s-itv">Cuándo pasa la ITV una moto</h2>
 <p>${esc(ITV_TXT)}${ITV_CIC ? ' ' + esc(ITV_CIC) : ''}</p>
-<p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo.</p></section>
+<p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</p></section>
 <section aria-labelledby="s-used"><h2 id="s-used">Qué revisar si la compras de segunda mano</h2>
 <ul>${m.used.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>
 <section class="cta" aria-labelledby="s-cta"><h2 id="s-cta">Lleva el mantenimiento de tu ${esc(m.n)} en MotoAlDía — gratis, sin registro</h2>
 <p>Avisos de ITV, seguro y revisiones, y el historial de tu moto en el móvil.</p>
 <a class="btn" href="${SITE}/">Abrir MotoAlDía</a><a class="btn o" href="${SITE}/">Tienda dentro de la app</a></section>
 <section aria-labelledby="s-otras"><h2 id="s-otras">Otras motos</h2>
-${list(motos.filter(o => o.id !== m.id))}
+${list(otras(m))}
 <p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`;
   return page({ title: t, desc: d, canon, crumbs: [['Inicio', SITE + '/'], ['Motos', SITE + '/motos/'], [m.full, canon]], body });
 }
@@ -244,11 +284,18 @@ ${urls.map(u => `<url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join(
 </urlset>
 `;
 out.push(write('sitemap-motos.xml', urlset([SITE + '/motos/', ...motos.map(url)])));
+const guias = buildGuias({ SITE, LASTMOD, esc, page, list, motos });
+for (const g of guias) {
+  out.push(write(g.rel, g.html));
+  report.push(`${g.rel.replace('index.html', '')}  title=${g.title.length}  desc=${g.desc.length}`);
+}
+out.push(write('sitemap-guias.xml', urlset(guias.map(g => g.url))));
 out.push(write('sitemap-main.xml', urlset([SITE + '/', SITE + '/legal.html'])));
 out.push(write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
 <sitemap><loc>${SITE}/sitemap-motos.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+<sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
 </sitemapindex>
 `));
 out.push(write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`));
