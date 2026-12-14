@@ -285,6 +285,7 @@ button.mico{animation:none;border:0;cursor:pointer;position:relative;padding:0;b
 .gcombo{font:900 italic 26px "Barlow Condensed",Barlow,sans-serif;color:#3EF0FF;text-shadow:2px 2px 0 #1A1326}
 .gctl{align-items:stretch}.glane{display:grid;gap:6px;flex:0 0 64px}.glane button{min-height:25px;background:#ffffff26;color:#fff;font-size:18px;font-style:normal}
 .gk{font:inherit!important;font-weight:800!important;color:#FFD84D}
+.ggore{display:block;flex:0 0 auto;height:auto;min-height:0;line-height:1.3;text-align:left;font-weight:700;font-size:14px;background:#2a0d10;color:#ffd6d6;border:1px solid #7A0A0E;border-radius:10px;padding:8px 10px}.ggore small{display:block;font-weight:400;opacity:.8;margin-top:2px}.ggore input{width:18px;height:18px;accent-color:#C81B22;vertical-align:-3px;margin:0 6px 0 0}.g18{background:#fff3f3;color:#5a0a0e;border-radius:10px;padding:8px 10px;font-weight:700;font-size:14px}.g18[hidden]{display:none}.g18 .btn{padding:6px 10px;min-height:0}
 .gstats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.gstats span{display:grid;font-size:11.5px;background:var(--bg,#F4F4F0);border-radius:10px;padding:6px 2px}.gstats b{font:900 18px "Barlow Condensed",Barlow,sans-serif}
 @media (prefers-reduced-motion:reduce){.gbi,.gturbo.full{animation:none}}
 .prow{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-start}.prow>:first-child{flex:0 1 158px}
@@ -2039,7 +2040,7 @@ function openGame(){
  el.innerHTML=`<div class="gtop"><button class="gx" type="button" aria-label="Cerrar juego">✕</button><div class="ghud"><b id="gsc">0</b><small>Récord <span id="gbe">${nf((S.game||{}).best||0)}</span></small></div><div class="gcombo" id="gcb"></div><div class="gturbo"><i id="gtb"></i></div></div>
  <div class="gstage"><canvas id="gcv" aria-label="Juego: desliza arriba o abajo para cambiar de carril y toca para saltar"></canvas><div class="gpops" id="gpops"></div><div class="gdmg" id="gdmg" hidden></div></div>
  <div class="gctl"><div class="glane"><button class="gup" type="button" aria-label="Carril de arriba">▲</button><button class="gdn" type="button" aria-label="Carril de abajo">▼</button></div><button class="gjump" type="button">SALTAR</button><button class="gboost" type="button" disabled>🔥 TURBO</button></div>
- <div class="gmsg" id="gmsg"><b>¡Corre con tu ${esc(m.name||'moto')}!</b><span>⬆⬇ Desliza o usa las flechas para cambiar de carril · toca para saltar conos, baches y barreras. Los coches no se saltan: ¡esquívalos!</span><span>Pasa rozando un coche en el último momento: <b class="gk">¡POR LOS PELOS!</b> · Con turbo, revienta coches: <b class="gk">¡TAKEDOWN!</b></span><span class="ghl ${h>=70?'ok':h>=40?'warn':'bad'}">❤️ Tu moto al ${h} %: ${h>=70?'turbo rapidísimo':'turbo más lento'}. ${h<90?'Apunta arreglos para cargar el turbo más rápido.':'¡Moto a tope!'}</span><button class="btn pri gstart" type="button">¡A rodar!</button></div>
+ <div class="gmsg" id="gmsg"><b>¡Corre con tu ${esc(m.name||'moto')}!</b><span>☝️ Arrastra el dedo arriba y abajo para cambiar de carril · toca para saltar conos, baches y barreras. Los coches no se saltan: ¡esquívalos!</span><span>Pasa rozando un coche en el último momento: <b class="gk">¡POR LOS PELOS!</b> · Con turbo, revienta coches: <b class="gk">¡TAKEDOWN!</b></span><span class="ghl ${h>=70?'ok':h>=40?'warn':'bad'}">❤️ Tu moto al ${h} %: ${h>=70?'turbo rapidísimo':'turbo más lento'}. ${h<90?'Apunta arreglos para cargar el turbo más rápido.':'¡Moto a tope!'}</span><label class="ggore"><input type="checkbox" id="gGoreChk" ${gGore()?'checked':''}> 🩸 Modo gore +18 <small>sangre, atropellos y abuelitas que explotan</small></label><div class="g18" hidden>¿Tienes 18 años o más? <button class="btn" type="button" data-g18="si">Sí, activar</button> <button class="btn" type="button" data-g18="no">No</button></div><button class="btn pri gstart" type="button">¡A rodar!</button></div>
  <div class="gmsg" id="gpause" hidden><b>⏸ En pausa</b><span>Has salido un momento: tu carrera te espera justo donde la dejaste.</span><button class="btn pri gresume" type="button">▶ Seguir</button></div>
  <div class="gover" id="gover" hidden></div>`;
  document.body.appendChild(el);document.body.style.overflow='hidden';
@@ -2048,9 +2049,9 @@ function openGame(){
  G=st;window.__g=()=>G;
  /* El lienzo se dibuja a su resolución de pixel art (240 px de alto) y el CSS lo escala sin suavizar:
     así el búfer queda por debajo de 1 px por píxel CSS, mucho menos que cualquier devicePixelRatio (tope 2). */
- const fit=()=>{const w=Math.min(innerWidth,760),hh=Math.min(Math.round(w*.75),Math.round(innerHeight*.6));cv.style.width=w+'px';cv.style.height=hh+'px';st.W=Math.round(GLH*w/hh);cv.width=st.W;cv.height=GLH;ctx.imageSmoothingEnabled=false;st.cssK=hh/GLH};fit();addEventListener('resize',fit);st.fit=fit;
+ const fit=()=>{const w=Math.min(innerWidth,760),hh=Math.min(Math.round(w*.75),Math.round(innerHeight*.6));cv.style.width=w+'px';cv.style.height=hh+'px';const CW=Math.round(GLH*w/hh);cv.width=CW;st.W=Math.round(CW/GVK);cv.height=GLH;ctx.imageSmoothingEnabled=false;st.cssK=hh/GLH*GVK};fit();addEventListener('resize',fit);st.fit=fit;
  // sprites
- const S2=st.spr;S2.cars=GCARS.map(gCar);S2.van=gVan();S2.amb=[gAmb(0),gAmb(1)];S2.str=gStretch();S2.puff=gPuffs();
+ const S2=st.spr;S2.cars=GCARS.map(gCar);S2.van=gVan();S2.amb=[gAmb(0),gAmb(1)];S2.str=gStretch();S2.puff=gPuffs();S2.abuela=(typeof MAD!=='undefined'&&MAD.ok&&MADM.abuela)?madCut('abuela'):gGranny();
  if(MAD.ok){S2.cars=GCARS.map(madCar);S2.cars.forEach(q=>q._wh=[[23,43,10],[95,43,10]]);S2.van=madCut('furgoneta');S2.van._wh=[[24,42,8],[95,42,8]];const am=madCut('ambulancia');S2.amb=[am,am];S2.ambAI=1;const md=madCut('sanitaria');S2.medAI=[[md,md,md],[md,md,md]]}
  for(const k of['cone','barrier','bache','oil','ramp','llave','gas'])S2[k]=gObj(k);
  const RS=gRS(av),HS=Object.assign({},RS,{head:y=>{gHeadSide(y,av);gLn(y,[[-13,-3],[1,-11],[15,-6]],3.4,'#F4F4F0');gRc(y,4,6,4,2,'#F2D6A8')}});
@@ -2079,14 +2080,17 @@ function openGame(){
    st.ai=m2;st.wh=m2.w.map(([cx,cy,r])=>({wx:cx,wy:cy,r}));const w0=m2.w[0];st.P=Object.assign({},st.P,{ex:[w0[0]-w0[2]*.9,57-(m2.g-(w0[1]-w0[2]*.3))]})}}
  // controles
  const sw={y:0,t:0,id:null,moved:false};
- cv.addEventListener('pointerdown',e=>{e.preventDefault();sw.y=e.clientY;sw.t=performance.now();sw.id=e.pointerId;sw.moved=false;if(st.dead&&st.cr&&st.cr.T>1.2)gSkip()});
- cv.addEventListener('pointermove',e=>{if(sw.id!==e.pointerId||sw.moved)return;const dy=e.clientY-sw.y;if(Math.abs(dy)>22){sw.moved=true;gLane(dy<0?-1:1)}});
- cv.addEventListener('pointerup',e=>{if(sw.id!==e.pointerId)return;sw.id=null;if(!sw.moved)gJump()});
+ cv.addEventListener('pointerdown',e=>{e.preventDefault();sw.y=e.clientY;sw.t=performance.now();sw.id=e.pointerId;sw.moved=false;sw.ly0=st.ly;try{cv.setPointerCapture(e.pointerId)}catch(_){}if(st.dead&&st.cr&&st.cr.T>1.2)gSkip()});
+ cv.addEventListener('pointermove',e=>{if(sw.id!==e.pointerId||!st.run||st.dead)return;const dy=e.clientY-sw.y;if(!sw.moved&&Math.abs(dy)<7)return;sw.moved=true;const lp=32*st.cssK;st.drag=Math.max(0,Math.min(2,sw.ly0+dy/lp))});
+ const up=e=>{if(sw.id!==e.pointerId)return;sw.id=null;if(st.drag!=null){st.lane=Math.round(st.drag);st.drag=null}if(!sw.moved)gJump()};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  const hold=(sel,fn)=>el.querySelector(sel).addEventListener('pointerdown',e=>{e.preventDefault();fn()});
  hold('.gup',()=>gLane(-1));hold('.gdn',()=>gLane(1));hold('.gjump',gJump);
  el.querySelector('.gboost').addEventListener('click',gBoost);
  el.querySelector('.gx').addEventListener('click',closeGame);
  el.querySelector('.gstart').addEventListener('click',()=>startRun());
+ {const ch=el.querySelector('#gGoreChk'),q=el.querySelector('.g18');
+  ch.addEventListener('change',()=>{if(ch.checked){ch.checked=false;q.hidden=false}else{S.game=S.game||{};S.game.gore=false;save()}});
+  q.addEventListener('click',e=>{const b=e.target.closest('[data-g18]');if(!b)return;q.hidden=true;if(b.dataset.g18==='si'){S.game=S.game||{};S.game.gore=true;ch.checked=true;save();trk('juego-gore')}})}
  el.querySelector('.gresume').addEventListener('click',gResume);
  st.key=e=>{const k=e.key;if(st.paused){if(k===' '||k==='Enter'){e.preventDefault();gResume()}else if(k==='Escape')closeGame();return}
   if(k===' '){e.preventDefault();if(!st.run&&!st.dead)startRun();else gJump()}else if(k==='ArrowUp'||k==='w'){e.preventDefault();gLane(-1)}else if(k==='ArrowDown'||k==='s'){e.preventDefault();gLane(1)}else if(k==='ArrowRight'||k==='t'||k==='T')gBoost();else if(k==='Escape')closeGame()};
@@ -2200,9 +2204,10 @@ function gFair(st,cand){const b=gBikeX(st),early=st.t<20;
  return true}
 function gSpawn(st){const t=st.t,x=st.W+10;
  if(t<GSTART){st.next=GSTART-t;return}
- const pick=()=>{const w=[['car',t>6?.24:0],['cone',.2],['bache',t>8?.12:0],['barrier',t>12?.12:0],['oil',t>15?.08:0],['ramp',t>10?.07:0]];let s=w.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const[k,v]of w){if((r-=v)<0)return k}return'cone'};
+ const pick=()=>{const w=[['abuela',t>7?.1:0],['car',t>6?.24:0],['cone',.2],['bache',t>8?.12:0],['barrier',t>12?.12:0],['oil',t>15?.08:0],['ramp',t>10?.07:0]];let s=w.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const[k,v]of w){if((r-=v)<0)return k}return'cone'};
  const mk=(k,l)=>{const o={k,lane:l,x:x+Math.random()*30,v:0,hit:false};
   if(k==='car'){if(Math.random()<.2){o.spr=st.spr.van;o.w=o.spr.width;o.h=74}else{o.spr=st.spr.cars[Math.floor(Math.random()*GCARS.length)];o.w=o.spr.width;o.h=70}o.v=70+Math.random()*30}
+  else if(k==='abuela'){o.spr=st.spr.abuela;o.w=o.spr.width;o.h=99;const fromTop=Math.random()<.5;o.ly=fromTop?0:2;o.lane=o.ly;o.dir=fromTop?1:-1;o.x+=40}
   else{o.spr=st.spr[k];o.w=o.spr.width;o.h={cone:24,barrier:30,bache:5,oil:0,ramp:0}[k]}
   return o};
  let wave=null,free=0;
@@ -2224,7 +2229,7 @@ function gStep(rdt){const st=G,W=st.W;
   if(st.boost>0)st.boost-=dt;
   if(st.comboT>0){st.comboT-=dt;if(st.comboT<=0)st.combo=0}
   // carril (con derrape por aceite)
-  const tgt=st.lane;st.ly+=(tgt-st.ly)*Math.min(1,dt*(st.skid>0?5:13));if(st.skid>0){st.skid-=dt;st.tilt=Math.sin(st.t*30)*.12}else st.tilt*=.8;
+  if(st.drag!=null&&st.skid<=0)st.lane=Math.round(st.drag);const tgt=st.drag!=null&&st.skid<=0?st.drag:st.lane;st.ly+=(tgt-st.ly)*Math.min(1,dt*(st.skid>0?5:st.drag!=null?22:13));if(st.skid>0){st.skid-=dt;st.tilt=Math.sin(st.t*30)*.12}else st.tilt*=.8;
   for(let l=0;l<3;l++)if(Math.abs(st.ly-l)<.5)st.occ[l]=st.t;
   // salto
   if(st.z>0||st.vz>0){st.vz-=700*dt;st.z+=st.vz*dt;if(st.z<=0){st.z=0;st.vz=0;if(st.air){st.air=0;gsnd('thud');gPuffAt(st,GBX+30,GLY[Math.round(st.ly)],3)}}}
@@ -2232,6 +2237,10 @@ function gStep(rdt){const st=G,W=st.W;
   const bx1=GBX+(st.ai?st.ai.r[2]*.3:30),bx2=GBX+(st.ai?st.ai.r[2]*.86:82);
   for(const o of st.ob){if(o.hit){o.x+=(o.vx-st.cam)*dt;o.vy+=900*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;continue}
    o.x-=(st.cam-o.v)*dt;if(o.k==='car')o.ang=(o.ang||0)+o.v*dt/10;
+   if(o.k==='abuela'){if(o.dead)continue;o.ly=Math.max(0,Math.min(2,o.ly+o.dir*.42*dt));o.lane=Math.round(o.ly);o.wt=(o.wt||0)+dt;
+    const gx1=o.x+4,gx2=o.x+o.w-4,inG=bx2>gx1&&bx1<gx2,dg=Math.abs(st.ly-o.ly);
+    if(inG&&dg<.42&&st.z<26){gGrannyHit(st,o);if(st.dead)break;continue}
+    if(inG&&dg<.95)o.close=1;if(!o.passed&&gx2<bx1){o.passed=1;if(o.close&&!gGore()){st.bonus+=50;gPop('+50 ¡Perdón, señora!','near')}}continue}
    const ox1=o.x+3,ox2=o.x+o.w-3,inX=bx2>ox1&&bx1<ox2,dl=Math.abs(st.ly-o.lane);
    if(o.k==='car'&&inX&&o.late===undefined)o.late=(st.t-st.occ[o.lane]<.55&&dl>=.45);
    if(!inX){if(o.k==='car'&&!o.passed&&ox2<bx1){o.passed=1;if(o.late){st.combo++;st.comboT=4;const mult=Math.min(5,st.combo),b=50*mult;st.bonus+=b;st.near++;st.turbo=Math.min(1,st.turbo+.1);if(st.turbo>=1)st.el.querySelector('.gboost').disabled=false;gsnd('near');gPop(`¡POR LOS PELOS! +${b}`,'near');trk('juego-porlospelos')}}continue}
@@ -2263,7 +2272,7 @@ function gShards(st,x,y,c,n){for(let i=0;i<n;i++)st.parts.push({x,y,vx:(Math.ran
 const GCRT={vuelo:'¡PIÑAZO!',plaf:'¡PLAF!',cono:'¡PIÑAZO!',volteo:'¡VOLTERETA!',clavado:'¡CLAVADO!'};
 function gCrash(st,o){st.dead=true;st.run=false;st.shake=.6;st.flash=1;gEngine(false);gsnd('crash');try{navigator.vibrate&&navigator.vibrate([80,40,160])}catch(e){}
  const lane=Math.round(st.ly),gy=GLY[lane],cam=st.cam;
- const ty=o.k==='car'?(Math.random()<.55?'plaf':'vuelo'):o.k==='cone'?'cono':o.k==='bache'?'volteo':o.k==='barrier'?'clavado':'vuelo';
+ const ty=o.k==='car'?(typeof o.x==='number'&&Math.random()<.55?'plaf':'vuelo'):o.k==='cone'?'cono':o.k==='bache'?'volteo':o.k==='barrier'?'clavado':'vuelo';
  if(o.k==='car'){o.v+=60;o.hit=false;o.bump=.4}
  const R={x:GBX+52,z:st.z+30,vx:cam+150,vz:190,r:0,vr:11,mode:'fly',bounce:0};
  if(ty==='volteo'){R.vz=330;R.vr=17;R.vx=cam+120}
@@ -2277,13 +2286,13 @@ function gCrash(st,o){st.dead=true;st.run=false;st.shake=.6;st.flash=1;gEngine(f
  if(ty!=='plaf')st.parts.push({x:GBX+70,y:gy-70-st.z,vx:90,vy:-280,l:1.5,c:'#FFFFFF',s:3,g:700});
  setTimeout(()=>{if(G===st&&st.dead)gPop(GCRT[ty],'piz')},120);
  const dm=st.el.querySelector('#gdmg');dm.hidden=false;dm.textContent='💥 DAÑOS: 0 €';
- trk('juego-piñazo',{pts:st.score,tipo:ty})}
+ if(gGore()){gBleed(st,GBX+70,gy,24,1);setTimeout(()=>{if(G===st)gScream(0)},150)}trk('juego-piñazo',{pts:st.score,tipo:ty})}
 function gCrashStep(st,dt,rdt){const c=st.cr,W=st.W;c.T+=rdt;st.cam*=Math.pow(.04,dt);const cam=st.cam;
  for(const o of st.ob){if(o.chaos)continue;if(o.hit){o.x+=(o.vx-cam)*dt;o.vy+=900*dt;o.y+=o.vy*dt;o.r+=o.vr*dt}else o.x-=(cam-o.v)*dt;if(o.bump>0)o.bump-=dt}
  st.dist+=cam*dt;gChaosStep(st,c,dt,rdt);
- const r=c.rider,toLie=()=>{r.mode='lie';r.vz=0;r.r=0;r.lt=0;r.x=Math.max(40,Math.min(r.x,W-132));if(c.ty==='cono'&&!c.hat){c.hat={z:150,vz:0,on:0};gsnd('jump')}};
+ const r=c.rider,toLie=()=>{if(gGore()&&r.mode!=='lie')gBleed(st,r.x-20,c.gy,6,1);r.mode='lie';r.vz=0;r.r=0;r.lt=0;r.x=Math.max(40,Math.min(r.x,W-132));if(c.ty==='cono'&&!c.hat){c.hat={z:150,vz:0,on:0};gsnd('jump')}};
  if(r.mode==='fly'){r.x+=(r.vx-cam)*dt;r.vz-=900*dt;r.z+=r.vz*dt;r.r+=r.vr*dt;r.vx*=Math.pow(.6,dt);if(r.x>W*.62)r.vx=Math.max(cam,r.vx*Math.pow(.02,dt));
-  if(r.z<=0){r.z=0;c.dmg+=180+Math.round(Math.random()*240);gsnd('thud');gPuffAt(st,r.x,c.gy,3);st.shake=.25;
+  if(r.z<=0){r.z=0;c.dmg+=180+Math.round(Math.random()*240);gBleed(st,r.x,c.gy,12,0);gsnd('thud');gPuffAt(st,r.x,c.gy,3);st.shake=.25;
    if(c.ty==='clavado'&&!r.bounce){r.mode='stuck';r.lt=0;r.bounce=1;gPuffAt(st,r.x,c.gy,5);return}
    r.vz=-r.vz*.45;r.vx=cam+(r.vx-cam)*.5;r.vr*=.55;r.bounce++;
    if(r.vz<60||r.bounce>2)toLie()}}
@@ -2326,12 +2335,14 @@ function gChaosStep(st,c,dt,rdt){const cam=st.cam,r=c.rider,b=c.bike;
  const ch=st.ob.filter(o=>o.chaos);
  for(const o of ch){o.x+=(o.wv-cam)*dt;o.ang+=o.wv*dt/10;
   // nunca se pasa por encima del piloto: en su carril, los coches frenan en seco antes de llegar a él
-  if(o.lane===c.lane&&r.mode!=='gone'&&o.x<r.x){const lim=r.x-60;if(o.x+o.w>lim){o.x=lim-o.w;if(o.wv>cam)o.wv=cam;
+  if(!gGore()&&o.lane===c.lane&&r.mode!=='gone'&&o.x<r.x){const lim=r.x-60;if(o.x+o.w>lim){o.x=lim-o.w;if(o.wv>cam)o.wv=cam;
    if(o.state==='drive'||o.state==='brake')o.state='stop';if(!o.sv){o.sv=1;c.saved++;if(c.saved===1)gPop('🛑 ¡Se para a tiempo!','near')}}}
   if(o.state==='stop')continue;
   if(o.state==='drive'||o.state==='brake'){
    // lo que tiene delante en su carril: la moto tirada, el piloto o el coche anterior
-   let ahead=b.x-28;if(['lie','stuck','slide'].includes(r.mode))ahead=Math.min(ahead,r.x-26);
+   let ahead=b.x-28;if(!gGore()&&['lie','stuck','slide'].includes(r.mode))ahead=Math.min(ahead,r.x-26);
+   if(gGore()&&o.lane===c.lane&&['lie','stuck','slide'].includes(r.mode)&&o.wv>40&&o.x+o.w>r.x-8&&o.x<r.x+8&&!o.ranOver){o.ranOver=1;c.runover=(c.runover||0)+1;r.flat=1;c.dmg+=2500;o.vz=70;o.vr=.15;st.shake=.45;
+    gBleed(st,r.x,c.gy,40,1);gScream(0);gsnd('thud');gPop('¡ATROPELLO! +250','take chain');try{navigator.vibrate&&navigator.vibrate([60,30,120])}catch(e){}}
    for(const p of ch)if(p!==o&&p.lane===o.lane&&p.x>o.x)ahead=Math.min(ahead,p.x);
    const gap=ahead-(o.x+o.w);
    if(o.state==='drive'&&gap<105){o.state='brake';o.sk={x0:o.x+st.dist+12,x1:0};c.skids.push(o.sk);gScreech()}
@@ -2349,6 +2360,29 @@ function gChaosHit(st,c,o,txt){o.wv*=.35;o.vz=150;o.vr=(Math.random()<.5?-1:1)*(
 // ruedas girando en los coches (rayas que giran sobre la llanta)
 function gCarWheels(c,o,X,Y){const wh=o.spr._wh;if(!wh)return;c.strokeStyle='rgba(255,255,255,.45)';c.lineWidth=1.3;const an=-(o.ang||0);c.beginPath();
  for(const[cx,cy,r]of wh){const x=X+cx,y=Y+cy;for(let q=0;q<2;q++){const a=an+q*Math.PI/2;c.moveTo(x+Math.cos(a)*r*.2,y+Math.sin(a)*r*.2);c.lineTo(x+Math.cos(a)*r*.62,y+Math.sin(a)*r*.62)}}c.stroke()}
+/* ---------- modo gore +18 (opcional, apagado por defecto), abuelitas y gritos ---------- */
+const GVK=.8;
+function gGore(){return !!(S.game&&S.game.gore)}
+function gScream(hi){const c=gac();if(!c)return;const t=c.currentTime,d=.9+Math.random()*.4,o=c.createOscillator(),v=c.createGain(),f1=c.createBiquadFilter(),f2=c.createBiquadFilter(),lfo=c.createOscillator(),lg=c.createGain();
+ const p=hi?820:520;o.type='sawtooth';o.frequency.setValueAtTime(p*.8,t);o.frequency.linearRampToValueAtTime(p*1.25,t+.12);o.frequency.exponentialRampToValueAtTime(p*.55,t+d);
+ lfo.frequency.value=7;lg.gain.value=p*.06;lfo.connect(lg).connect(o.frequency);
+ f1.type='bandpass';f1.frequency.value=hi?1100:850;f1.Q.value=5;f2.type='bandpass';f2.frequency.value=hi?2600:1250;f2.Q.value=6;
+ const m=c.createGain();m.gain.value=1;o.connect(f1).connect(m);o.connect(f2).connect(m);
+ v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(.32,t+.05);v.gain.setValueAtTime(.32,t+d*.6);v.gain.linearRampToValueAtTime(0,t+d);m.connect(v).connect(c.destination);
+ o.start(t);lfo.start(t);o.stop(t+d+.05);lfo.stop(t+d+.05)}
+const GBLOOD=['#7A0A0E','#A3121A','#C81B22','#E2333A'];
+function gBloodSpr(st){if(st.spr.splat)return st.spr.splat;const out=[];for(let k=0;k<5;k++)out.push(gSpr(40,14,x=>{const R=Math.random;gEl(x,20,7,8+R()*10,2.6+R()*2.4,GBLOOD[1]);for(let i=0;i<7;i++)gEl(x,6+R()*28,5+R()*5,1+R()*3,.8+R()*1.4,GBLOOD[R()<.5?0:2]);gRc(x,14+R()*6,5,3,1,GBLOOD[3])},null,{edge:0}));return st.spr.splat=out}
+function gBleed(st,x,y,n,big){if(!gGore())return;for(let i=0;i<n;i++)st.parts.push({x:x+(Math.random()-.5)*10,y:y-Math.random()*10,vx:(Math.random()-.4)*(big?420:260),vy:-80-Math.random()*(big?380:240),l:.6+Math.random()*.6,c:GBLOOD[Math.floor(Math.random()*4)],s:2+Math.floor(Math.random()*2),g:900});
+ st.decals=st.decals||[];const sp=gBloodSpr(st);for(let i=0;i<(big?3:1);i++)st.decals.push({wx:x+st.dist+(Math.random()-.5)*(big?50:20),y,s:sp[Math.floor(Math.random()*sp.length)],k:big?1.3:1});if(st.decals.length>40)st.decals.splice(0,st.decals.length-40)}
+function gDrawDecals(st,c){const L=st.decals;if(!L)return;for(const d of L){const x=Math.round(d.wx-st.dist-d.s.width/2*d.k);if(x>st.W+60||x<-80)continue;c.drawImage(d.s,x,Math.round(d.y-d.s.height/2*d.k),Math.round(d.s.width*d.k),Math.round(d.s.height*d.k))}}
+// abuelita: cruza la carretera de un carril a otro
+function gGranny(){return gSpr(30,44,x=>{gEl(x,15,9,6,6,'#F2D2B4');gCi(x,15,4,4.2,'#D9DDE3');gCi(x,18,2,2.6,'#C9CED6');gRc(x,10,8,10,2,'#3A3F4A');gRc(x,9,9,3,1,'#3A3F4A');
+ gPo(x,[[9,15],[21,15],[23,33],[7,33]],'#8E5BB5');gRc(x,9,20,12,2,'#7A4AA0');gRc(x,8,32,6,9,'#4A4E58');gRc(x,16,32,6,9,'#4A4E58');gRc(x,7,40,7,3,'#2A2C33');gRc(x,16,40,7,3,'#2A2C33');
+ gLn(x,[[6,18],[3,26],[2,42]],2,'#8A5A2B');gRc(x,20,20,6,7,'#C62828');gLn(x,[[21,20],[23,16],[25,20]],1,'#8A1F1F');gRc(x,12,8,2,1,'#111');gRc(x,16,8,2,1,'#111')})}
+function gGrannyHit(st,o){o.dead=1;o.x=-999;
+ if(gGore()){const gy=GLY[0]+(GLY[2]-GLY[0])*o.ly/2;st.bonus+=100;st.dmgRun=(st.dmgRun||0)+800;gBleed(st,GBX+60,gy,46,1);gShards(st,GBX+60,gy-24,'#8E5BB5',10);gShards(st,GBX+60,gy-24,'#D9DDE3',5);gScream(1);gsnd('smash');st.shake=.3;st.flash=.25;
+  gPop('¡ABUELA! +100','take');st.grans=(st.grans||0)+1;try{navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+ else{gCrash(st,{k:'abuela',v:0});gPop('¡LA ABUELA, NO!','zone')}}
 function gSkip(){const st=G;if(st&&!st.over)gameOver()}
 
 /* ---------- dibujo ---------- */
@@ -2359,7 +2393,7 @@ function gDrawTheme(c,th,W,dist,alpha){const T=gTheme(th,W);c.globalAlpha=alpha;
 function gDraw(){const st=G,c=st.ctx,W=st.W,H=GLH;if(!W)return;const th=GTH[st.th];
  c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;
  let sx=0,sy=0;if(st.shake>0){sx=Math.round((Math.random()-.5)*10*Math.min(1,st.shake*2));sy=Math.round((Math.random()-.5)*8*Math.min(1,st.shake*2))}
- if(st.zoom>1.001&&st.cr){const zx=GBX+70,zy=st.cr.gy-20,z=st.zoom;c.setTransform(z,0,0,z,zx-zx*z+sx,zy-zy*z+sy)}else c.setTransform(1,0,0,1,sx,sy);
+ {const oy=GLH*(1-GVK);c.fillStyle=th.sky[0];c.fillRect(0,0,c.canvas.width,oy+2);const K=GVK;if(st.zoom>1.001&&st.cr){const zx=GBX+70,zy=st.cr.gy-20,z=st.zoom;c.setTransform(K*z,0,0,K*z,K*(zx-zx*z+sx),oy+K*(zy-zy*z+sy))}else c.setTransform(K,0,0,K,K*sx,oy+K*sy)}
  gDrawTheme(c,th,W,st.dist,1);if(st.thFade>0&&st.thPrev>=0&&!st.lowQ)gDrawTheme(c,GTH[st.thPrev],W,st.dist,st.thFade);
  // guardarraíl (colores precalculados en la caché del escenario)
  const d=st.dist,rc=gTheme(th,W).rc;gRc(c,-12,GRT-12,W+24,5,th.rail);gRc(c,-12,GRT-12,W+24,1,rc.hi);gRc(c,-12,GRT-7,W+24,1,rc.lo);
@@ -2372,11 +2406,11 @@ function gDraw(){const st=G,c=st.ctx,W=st.W,H=GLH;if(!W)return;const th=GTH[st.t
  const kx=-Math.floor(d%32);c.fillStyle='#D62828';for(let x=kx;x<W+12;x+=32)c.fillRect(x,GLH-10,16,10);c.fillStyle='#F4F4F4';for(let x=kx;x<W+12;x+=32)c.fillRect(x+16,GLH-10,16,10);
  gRc(c,-12,GLH-10,W+24,1,'rgba(0,0,0,.25)');
  // por carriles, de fondo a delante
- const cr=st.cr,pl=Math.round(st.ly);
+ const cr=st.cr,pl=Math.round(st.ly);gDrawDecals(st,c);
  if(cr&&cr.skids)for(const k of cr.skids){if(!k.x1)continue;const gy2=GLY[cr.lane],x0=Math.round(k.x0-st.dist),x1=Math.round(k.x1-st.dist);if(x1>x0){c.fillStyle='rgba(12,10,16,.8)';c.fillRect(x0,gy2-2,x1-x0,3);c.fillStyle='rgba(12,10,16,.45)';c.fillRect(x0,gy2-5,x1-x0,2)}}
  for(let l=0;l<3;l++){const gy=GLY[l];
   for(const o of st.ob)if(o.lane===l&&!o.hit&&(o.k==='bache'||o.k==='oil'))c.drawImage(o.spr,Math.round(o.x),gy-o.spr.height+2);
-  for(const o of st.ob)if(o.lane===l&&!o.hit&&o.k!=='bache'&&o.k!=='oil'){gShadow(c,o.x+o.w/2,gy,o.w*.45);
+  for(const o of st.ob)if(o.lane===l&&!o.hit&&o.k!=='bache'&&o.k!=='oil'){if(o.k==='abuela'){if(o.dead)continue;const yy=Math.round(GLY[0]+(GLY[2]-GLY[0])*o.ly/2);gShadow(c,o.x+o.w/2,yy,10);c.drawImage(o.spr,Math.round(o.x),yy-o.spr.height+2-(Math.floor((o.wt||0)*6)%2));continue}gShadow(c,o.x+o.w/2,gy,o.w*.45);
    if(o.chaos&&(o.r||o.cz)){c.save();c.translate(Math.round(o.x+o.w/2),Math.round(gy-o.spr.height/2-o.cz));c.rotate(o.r);c.drawImage(o.spr,-Math.round(o.w/2),-Math.round(o.spr.height/2));gCarWheels(c,o,-Math.round(o.w/2),-Math.round(o.spr.height/2));c.restore();continue}
    const bob=o.item?Math.round(Math.sin(st.t*6+o.x/30)*3)-10:o.bump>0?-Math.round(o.bump*12):0;c.drawImage(o.spr,Math.round(o.x),gy-o.spr.height+bob);if(o.k==='car')gCarWheels(c,o,Math.round(o.x),gy-o.spr.height+bob)}
   if(cr&&cr.lane===l)gDrawCrash(st,c,gy);
@@ -2412,7 +2446,7 @@ function gDrawCrash(st,c,gy){const k=st.cr,S2=st.spr,W=st.W;
  if(r.mode==='fly'){gShadow(c,r.x,gy,14);c.save();c.translate(Math.round(r.x),Math.round(gy-r.z-24));c.rotate(r.r);c.drawImage(S2.fly,-40,-50);c.restore()}
  else if(r.mode==='plaf'||r.mode==='slide'){c.save();c.translate(Math.round(r.x),Math.round(gy-r.z-20));c.scale(.5,1.05);c.drawImage(S2.fly,-40,-50);c.restore()}
  else if(r.mode==='stuck'){c.save();c.beginPath();c.rect(-50,-50,W+100,gy-1+50);c.clip();c.translate(Math.round(r.x),gy-14);c.rotate(Math.PI+Math.sin(st.last/60)*.18);c.drawImage(S2.fly,-40,-50);c.restore();gEl(c,Math.round(r.x),gy-1,13,3,'#5A5560');gEl(c,Math.round(r.x),gy-2,9,2,'#77707E')}
- else if(r.mode==='lie'){gShadow(c,r.x,gy,22);c.drawImage(S2.hurt,Math.round(r.x-48),gy-42);
+ else if(r.mode==='lie'){gShadow(c,r.x,gy,22);if(r.flat){c.drawImage(S2.hurt,Math.round(r.x-48),gy-26,S2.hurt.width,Math.round(S2.hurt.height*.62))}else c.drawImage(S2.hurt,Math.round(r.x-48),gy-42);
   if(!k.hat||!k.hat.on)for(let i=0;i<3;i++){const an=st.last/250+i*2.1;gStar(c,Math.round(r.x-28+Math.cos(an)*15),Math.round(gy-46+Math.sin(an)*4))}
   if(k.hat)c.drawImage(cone,Math.round(r.x-28-cone.width/2),Math.round(gy+4-cone.height-k.hat.z))}
  if(a){c.drawImage(S2.amb[a.door],Math.round(a.x),gy-S2.amb[a.door].height+2);const on=Math.floor(a.lt*6)%2;
@@ -2427,11 +2461,11 @@ function gDrawCrash(st,c,gy){const k=st.cr,S2=st.spr,W=st.W;
 }
 function gStar(c,x,y){gRc(c,x,y-2,1,5,'#FFE04D');gRc(c,x-2,y,5,1,'#FFE04D');gRc(c,x,y,1,1,'#fff')}
 
-function gameOver(){const st=G;if(!st||st.over)return;st.over=true;const g=S.game=S.game||{best:0,runs:0,top:[]};g.runs=(g.runs||0)+1;const nb=st.score>(g.best||0);if(nb)g.best=st.score;
+function gameOver(){const st=G;if(!st||st.over)return;st.over=true;st.dmgBonus=Math.round((((st.cr&&st.cr.dmg)||0)+(st.dmgRun||0))/10);st.score+=st.dmgBonus;const g=S.game=S.game||{best:0,runs:0,top:[]};g.runs=(g.runs||0)+1;const nb=st.score>(g.best||0);if(nb)g.best=st.score;
  g.top=[...(g.top||[]),st.score].sort((a,b)=>b-a).slice(0,5);const p=prof();p.pts=(p.pts||0)+Math.min(30,Math.floor(st.score/100));save();
  const rows=[...HOUSE.map(([n,s])=>({n,s,bot:1})),...g.top.map((s,i)=>({n:(p.name||'Tú')+(i===0?' 👑':''),s,me:1,now:s===st.score&&i===g.top.indexOf(st.score)}))].sort((a,b)=>b.s-a.s).slice(0,8);
  const cr=st.cr||{dmg:0,txt:''};
- const ov=st.el.querySelector('#gover');ov.innerHTML=`<div class="gpanel"><div class="gpiz">¡PIÑAZO!</div><p class="mute" style="margin:0">${esc(cr.txt)}</p><div class="gscore">${nf(st.score)}<small>puntos</small></div>${nb?'<div class="gnew">🏆 ¡Nuevo récord!</div>':`<small class="mute">Tu récord: ${nf(g.best)}</small>`}
+ const ov=st.el.querySelector('#gover');ov.innerHTML=`<div class="gpanel"><div class="gpiz">¡PIÑAZO!</div><p class="mute" style="margin:0">${esc(cr.txt)}</p><div class="gscore">${nf(st.score)}<small>puntos</small></div>${st.dmgBonus?`<div class="gnew" style="background:#FFE9A8;color:#5A3A00">💥 Bonus por destrozo: +${nf(st.dmgBonus)}</div>`:""}${st.grans?`<small class="mute">👵 Abuelas: ${st.grans}</small>`:""}${nb?'<div class="gnew">🏆 ¡Nuevo récord!</div>':`<small class="mute">Tu récord: ${nf(g.best)}</small>`}
  <div class="gstats"><span>💥<b>${nf(cr.dmg)} €</b>daños</span><span>😱<b>${st.near}</b>por los pelos</span><span>🔥<b>${st.takes}</b>takedowns</span><span>🚗<b>${cr.pile||0}</b>coches siniestrados</span><span>🛑<b>${cr.saved||0}</b>paradas a tiempo</span></div>
  <div class="gboard"><b>Clasificación</b><small class="mute">Récords de la casa (🤖 pilotos de la máquina) y los tuyos. Pronto: ranking con tus amigos.</small><ol>${rows.map((r,i)=>`<li class="${r.me?'me':''}${r.now?' now':''}"><span>${i+1}</span><span>${esc(r.n)}</span><b>${nf(r.s)}</b></li>`).join('')}</ol></div>
  ${st.h<80?`<p class="gtip">💡 Tu moto está al ${st.h} %: apunta tus arreglos y el turbo se cargará más rápido.</p>`:''}
