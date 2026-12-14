@@ -2040,10 +2040,10 @@ function gPop(t,cls){const st=G;if(!st)return;const w=st.el.querySelector('#gpop
 let gctx=null;
 function gac(){try{gctx=gctx||new (window.AudioContext||window.webkitAudioContext)();if(gctx.state==='suspended')gctx.resume();return gctx}catch(e){return null}}
 // motor por explosiones: un ciclo con los golpes de cada cilindro, en bucle; las vueltas cambian la velocidad de reproducción
-const GENG={i4:{r0:9000,cyc:2,fires:[0,.25,.5,.75],tau:.0011,res:950,nz:.25,lp:5200,pk:1900,vol:.09,lim:[6500,14800]},
+const GENG={i4:{r0:9000,cyc:2,fires:[0,.25,.5,.75],tau:.0012,res:800,nz:.25,lp:4200,pk:1500,vol:.07,lim:[6500,14800]},
  vtwin:{r0:3000,cyc:2,fires:[0,.5625],tau:.006,res:110,nz:.45,lp:1300,pk:180,vol:.16,lim:[1700,5400]},
  scoot:{r0:7000,cyc:2,fires:[0],tau:.0028,res:420,nz:.35,lp:3000,pk:700,vol:.08,lim:[6200,8600]},
- mx:{r0:9000,cyc:1,fires:[0],tau:.0016,res:1250,nz:.55,lp:4800,pk:2300,vol:.08,lim:[6000,12800]}};
+ mx:{r0:9000,cyc:1,fires:[0],tau:.0016,res:1100,nz:.55,lp:4200,pk:2000,vol:.065,lim:[6000,12800]}};
 function gEngBuf(c,k){const E=GENG[k],sr=c.sampleRate,cl=E.cyc*60/E.r0,ncy=Math.max(8,Math.round(.4/cl)),len=Math.round(cl*ncy*sr),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);
  let lp=0;for(let q=0;q<ncy;q++)for(const f of E.fires){const t0=Math.round((q+f)*cl*sr+(Math.random()-.5)*sr*.00025),amp=.8+Math.random()*.4;
   for(let i=0;i<sr*E.tau*7;i++){const t=i/sr,env=Math.exp(-t/E.tau),j=(t0+i)%len;const n=Math.random()*2-1;lp+=(n-lp)*.35;
@@ -2058,11 +2058,11 @@ function gEngine(on){const c=gac(),st=G;if(!c||!st)return;
   st.snd={src,g,f,kind,rpm:E.lim[0]}}
  else if(!on&&st.snd){try{const s=st.snd;s.g.gain.setTargetAtTime(0,c.currentTime,.06);setTimeout(()=>{try{s.src.stop()}catch(e){}},350)}catch(e){}st.snd=null}}
 function gEngUpd(st,dt){const s=st.snd,c=gac();if(!s||!c)return;const k=s.kind,E=GENG[k],t=st.t,lim=E.lim;
- // cambios de marcha: sube de vueltas y al cambiar cae de golpe
- const gearLen=k==='scoot'?99:t<8?1.4:3.2,ph=(t%gearLen)/gearLen;
- let rpm=k==='scoot'?lim[0]+(lim[1]-lim[0])*(.3+.5*Math.min(1,t/3)):lim[0]+(lim[1]-lim[0])*(.3+.65*Math.pow(ph,.8))*(.82+.18*Math.min(1,(st.spd-150)/210));
- if(st.boost>0)rpm=lim[1]*(.95+Math.random()*.03);if(st.z>0)rpm=Math.min(lim[1],rpm*1.18);
- s.rpm+=(rpm-s.rpm)*Math.min(1,dt*(rpm<s.rpm?22:7));
+ // marchas largas: las vueltas siguen a la velocidad y solo cambia de marcha de vez en cuando
+ const GS=[150,190,235,285,340,999],sp=st.spd;let gi=0;while(sp>=GS[gi+1])gi++;const p=Math.min(1,(sp-GS[gi])/(GS[gi+1]-GS[gi]));
+ let rpm=k==='scoot'?lim[0]+(lim[1]-lim[0])*(.35+.35*Math.min(1,(sp-150)/210)):lim[0]+(lim[1]-lim[0])*(.25+.45*p);
+ if(st.boost>0)rpm+=(lim[1]-lim[0])*.18;if(st.z>0)rpm*=1.06;
+ s.rpm+=(rpm-s.rpm)*Math.min(1,dt*(rpm<s.rpm?8:4));
  const T=c.currentTime;s.src.playbackRate.setTargetAtTime(s.rpm/E.r0,T,.02);
  s.g.gain.setTargetAtTime(E.vol*(st.boost>0?1.25:1)*(.8+.3*(s.rpm-lim[0])/(lim[1]-lim[0])),T,.05)}
 let gSirT=0;
