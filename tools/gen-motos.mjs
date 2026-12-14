@@ -67,6 +67,27 @@ if (!ITV_TXT) throw new Error('No encuentro el texto de la ITV en index.html');
 const UMAMI = (src.match(/<script defer src="https:\/\/cloud\.umami\.is\/script\.js"[^>]*><\/script>/) || [])[0];
 if (!UMAMI) throw new Error('No encuentro el script de Umami en index.html');
 
+// ---------- Aceite verificado en fuente del fabricante ----------
+// MODELS (index.html) sigue diciendo «Pendiente de verificar» en estas motos; aquí va el dato
+// comprobado por Sara en fuente oficial, con su fuente y la fecha de comprobación.
+// `lastmod` es la fecha en que cambió la ficha (para el sitemap). Solo datos con fuente.
+const OIL_OK = {
+  'honda-forza350': {
+    lastmod: '2026-12-14', checked: '14 de diciembre de 2026',
+    oil: '10W-30 JASO MB',
+    items: [
+      '<b>Norma completa:</b> SAE 10W-30, JASO T 903 MB, API SG o superior. Sin la etiqueta «Energy Conserving» ni «Resource Conserving».',
+      '<b>Cantidad:</b> 1,3 L tras el vaciado; 1,5 L si cambias también el filtro; 1,8 L tras desmontar el motor (es la cifra que da Honda España en su ficha técnica).',
+      '<b>Cuándo cambiarlo:</b> el indicador de cambio de aceite avisa por primera vez a los 1.000 km y después cada 12.000 km (versiones europeas).',
+    ],
+    note: 'Según el manual europeo de 2021 (en inglés, pp. 31, 87 y 149); comprueba el de tu año. Honda España no publica en PDF el manual de la Forza 350: pídelo en tu concesionario.',
+    src: [
+      ['Honda España: ficha técnica de la Forza 350', 'https://www.honda.es/motorcycles/range/scooter/forza-350/specifications.html'],
+      ['Manual del propietario Honda Forza 350 2021, edición europea en inglés (alojado por el distribuidor de Honda en Rumanía)', 'https://honda-moto.ro/wp-content/uploads/OM_Forza350_2021_EN.pdf'],
+    ],
+  },
+};
+
 const byId = new Map(MODELS.map(m => [m.id, m]));
 const REQ = ['b', 'n', 'k', 'cc', 'lic', 'y', 'tf', 'tr', 'oil', 'tx', 'used'];
 const missing = [];
@@ -74,8 +95,10 @@ const motos = IDS.map(id => {
   const m = byId.get(id);
   if (!m) throw new Error('No existe en MODELS: ' + id);
   REQ.forEach(f => { if (m[f] == null || m[f] === '' || (Array.isArray(m[f]) && !m[f].length)) missing.push(id + ': falta ' + f); });
-  return { ...m, slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
+  const ok = OIL_OK[id];
+  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: ok ? ok.lastmod : LASTMOD, slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
 });
+const maxDate = ds => ds.reduce((a, b) => (b > a ? b : a), LASTMOD);
 
 // ---------- Utilidades ----------
 function slugify(s) {
@@ -229,7 +252,9 @@ function fichaHTML(m) {
 <p class="n">¿Dudas con el carné? <a href="/guias/carne-a2-que-moto/">Qué moto puedes llevar con el A2, el A1 o el B</a>.</p></section>
 <section aria-labelledby="s-oil"><h2 id="s-oil">Aceite recomendado</h2>
 <p class="v">${esc(m.oil)}</p>
-<p class="n">Viscosidad y norma recomendadas para el motor. La cantidad y el intervalo exactos, en el libro de mantenimiento de tu moto.</p></section>
+${m.oilOk ? `<ul>${m.oilOk.items.map(x => `<li>${x}</li>`).join('')}</ul>
+<p class="n">${esc(m.oilOk.note)}</p>
+<p class="n">Fuentes: ${m.oilOk.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join(' · ')}. Comprobado el ${esc(m.oilOk.checked)}.</p></section>` : `<p class="n">Viscosidad y norma recomendadas para el motor. La cantidad y el intervalo exactos, en el libro de mantenimiento de tu moto.</p></section>`}
 <section aria-labelledby="s-neu"><h2 id="s-neu">Neumáticos</h2>
 <dl><dt>Delantero</dt><dd>${esc(m.tf)}</dd><dt>Trasero</dt><dd>${esc(m.tr)}</dd></dl>
 <p class="n">Medidas de serie. Comprueba siempre la que figura en la ficha técnica de tu unidad y la presión en el manual.</p>
@@ -278,24 +303,30 @@ const idx = indexHTML();
 out.push(write('motos/index.html', idx.html));
 report.push(`motos/  title=${idx.t.length}  desc=${idx.d.length}`);
 
-const urlset = urls => `<?xml version="1.0" encoding="UTF-8"?>
+// Cada URL lleva su propio lastmod (la fecha en que cambió esa página); por defecto, LASTMOD.
+const urlset = items => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urls.map(u => `<url><loc>${u}</loc><lastmod>${LASTMOD}</lastmod></url>`).join('\n')}
+${items.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d || LASTMOD}</lastmod></url>`).join('\n')}
 </urlset>
 `;
-out.push(write('sitemap-motos.xml', urlset([SITE + '/motos/', ...motos.map(url)])));
-const guias = buildGuias({ SITE, LASTMOD, esc, page, list, motos });
+const motosUrls = [[SITE + '/motos/', LASTMOD], ...motos.map(m => [url(m), m.lastmod])];
+out.push(write('sitemap-motos.xml', urlset(motosUrls)));
+// Amazon (solo lectura de AFF): búsqueda de aceite para el bloque de afiliados de las guías.
+const AMZ = (AFF.stores || []).find(x => x.amz && x.on && x.q && (x.cats || []).includes('aceite'));
+const amazonSearch = AMZ ? q => AMZ.q.replace('{q}', encodeURIComponent(q)) : null;
+const guias = buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch });
 for (const g of guias) {
   out.push(write(g.rel, g.html));
   report.push(`${g.rel.replace('index.html', '')}  title=${g.title.length}  desc=${g.desc.length}`);
 }
-out.push(write('sitemap-guias.xml', urlset(guias.map(g => g.url))));
-out.push(write('sitemap-main.xml', urlset([SITE + '/', SITE + '/legal.html'])));
+const guiasUrls = guias.map(g => [g.url, g.lastmod]);
+out.push(write('sitemap-guias.xml', urlset(guiasUrls)));
+out.push(write('sitemap-main.xml', urlset([[SITE + '/'], [SITE + '/legal.html']])));
 out.push(write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
-<sitemap><loc>${SITE}/sitemap-motos.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
-<sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+<sitemap><loc>${SITE}/sitemap-motos.xml</loc><lastmod>${maxDate(motosUrls.map(x => x[1]))}</lastmod></sitemap>
+<sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${maxDate(guiasUrls.map(x => x[1]))}</lastmod></sitemap>
 </sitemapindex>
 `));
 out.push(write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`));
