@@ -908,6 +908,7 @@ function gRS(a){const J=a.chaqueta||'#C62828',A=a.acento||'#F2C200',hd=x=>gHeadS
 /* ---------- avatar retrato pixel (de frente) ---------- */
 const PXA={};
 function pxAvatar(a){a=Object.assign({},AV0,a||{});const key=JSON.stringify(a);if(PXA[key])return PXA[key];
+ if(a.cabeza!=='casco'){madInit();const u=madAvatar(a);if(u)return PXA[key]=u}
  const P=a.pelo,Pd=gSh(P,.62),Pl=gSh(P,1.35),sk=a.piel||'#F7D3B0',skd=gSh(sk,.86),pe=a.peinado||'corto',girl=a.genero==='chica',J=a.chaqueta,A=a.acento,F=a.fondo,helm=a.cabeza==='casco';
  const c=gSpr(64,64,x=>{x.save();x.beginPath();x.arc(32,32,32,0,7);x.clip();
   gRc(x,0,0,64,64,F);for(let i=-64;i<64;i+=12)gPo(x,[[i,64],[i+6,64],[i+70,0],[i+64,0]],gSh(F,1.12));gCi(x,32,70,40,gSh(F,.88));
@@ -972,6 +973,48 @@ function pxAvatar(a){a=Object.assign({},AV0,a||{});const key=JSON.stringify(a);i
  return PXA[key]=c.toDataURL()}
 function gStarP(x,cx,cy,r,c){const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*.45:r;p.push([cx+Math.cos(a)*q,cy+Math.sin(a)*q])}gPo(x,p,c)}
 
+/* ===== Sprites de PixelLab (pixel art hecho con IA) recoloreados al gusto de cada motero ===== */
+const MADM={"sport":{"r":[0,0,126,75],"w":[[20,57,18],[106,58,17]],"hip":[50,30],"bar":[88,22],"foot":[52,52],"g":75},"sporttouring":{"r":[127,0,111,71],"w":[[28,56,14],[95,57,14]],"hip":[55,24],"bar":[82,25],"foot":[58,50],"g":69},"cafe":{"r":[239,0,120,67],"w":[[22,45,20],[96,45,20]],"hip":[40,24],"bar":[86,9],"foot":[46,48],"g":64},"cruiser":{"r":[360,0,117,60],"w":[[20,46,14],[97,45,14]],"hip":[38,26],"bar":[74,6],"foot":[62,45],"g":59},"trail":{"r":[0,76,120,102],"w":[[20,87,15],[101,87,15]],"hip":[50,47],"bar":[70,22],"foot":[55,78],"g":101},"motocross":{"r":[121,76,118,106],"w":[[15,83,17],[87,80,22]],"hip":[38,37],"bar":[50,6],"foot":[45,72],"g":103},"scooter":{"r":[240,76,121,117],"w":[[25,99,14],[100,101,14]],"hip":[44,46],"bar":[56,30],"foot":[70,86],"g":116},"maxiscooter":{"r":[362,76,108,79],"w":[[20,66,11],[98,67,11]],"hip":[44,25],"bar":[68,10],"foot":[66,58],"g":77},"coche":{"r":[0,194,118,55]},"furgoneta":{"r":[119,194,114,50]},"ambulancia":{"r":[234,194,117,62]},"sanitaria":{"r":[352,194,37,58]},"camilla":{"r":[0,257,125,126]},"busto_chica":{"r":[126,257,51,62]},"busto_chico":{"r":[178,257,49,63]},"cabeza_chica":{"r":[228,257,73,63]},"cabeza_chico":{"r":[302,257,75,62]},"cono":{"r":[378,257,68,46]}};
+const MADMAP={r:'sport',rr:'sport',sporttour:'sporttouring',sporttouring:'sporttouring',touring:'sporttouring',naked:'cafe',streetfighter:'cafe',hypernaked:'cafe',neoretro:'cafe',cafe:'cafe',scrambler:'cafe',cruiser:'cruiser',bobber:'cruiser',chopper:'cruiser',bagger:'cruiser',trail:'trail',maxitrail:'trail',adventure:'trail',motocross:'motocross',enduro:'motocross',motard:'motocross',scooter:'maxiscooter',ciclomotor:'maxiscooter',maxiscooter:'scooter'};
+const MAD={img:null,ok:false,c:{}};
+function madInit(){if(MAD.img)return;const i=new Image();i.onload=()=>{MAD.ok=true;for(const k in PXA)delete PXA[k];try{render();renderMe&&renderMe()}catch(e){}};i.src='img/mad.png';MAD.img=i}
+function madCut(n){const r=MADM[n].r,c=gCan(r[2],r[3]);c.getContext('2d',{willReadFrequently:true}).drawImage(MAD.img,r[0],r[1],r[2],r[3],0,0,r[2],r[3]);return c}
+function madHSV(r,g,b){const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx/255]}
+// cambia los píxeles que cumplen test por el color nuevo, conservando luces y sombras
+function madRecolor(c,test,col,vref,amt=.95){return madMulti(c,[[test,col,vref,amt]])}
+// varias capas a la vez, decidiendo cada píxel con los colores originales (así no se pisan pelo, piel y ropa)
+function madMulti(c,L){const x=c.getContext('2d',{willReadFrequently:true}),W=c.width,H=c.height,d=x.getImageData(0,0,W,H),a=d.data,Ts=L.map(l=>gHex(l[1]));
+ for(let i=0;i<a.length;i+=4){if(!a[i+3])continue;const q=madHSV(a[i],a[i+1],a[i+2]),px=(i/4)%W,py=Math.floor(i/4/W);
+  for(let k=0;k<L.length;k++){const[test,,vref,amt=.95]=L[k];if(!test(q[0],q[1],q[2],px/W,py/H))continue;const o=(q[2]-vref)*255*amt,T=Ts[k];for(let j=0;j<3;j++)a[i+j]=Math.max(0,Math.min(255,T[j]+o));break}}
+ x.putImageData(d,0,0);return c}
+const madRed=(h,s,v)=>(h<=17||h>=336)&&s>.42&&v>.15;
+const madHair=(h,s,v)=>h>=6&&h<=48&&s>.36&&v<.74&&v>.1;
+const madSkin=(h,s,v)=>h>=6&&h<=42&&s>=.1&&s<=.42&&v>=.74;
+function madBike(sub,col){if(!MAD.ok)return null;const n=MADMAP[sub]||'cafe',k=n+col;if(MAD.c[k])return MAD.c[k];
+ return MAD.c[k]={c:madRecolor(madCut(n),madRed,col,.72),n,m:MADM[n]}}
+function madLayers(a,suit){const L=[];if(suit)L.push([(h,s,v,x,y)=>y>.7&&madRed(h,s,v),a.chaqueta||'#C62828',.72]);
+ if(a.piel&&a.piel!=='#F7D3B0')L.push([madSkin,a.piel,.9,.8]);L.push([(h,s,v,x,y)=>madHair(h,s,v)&&!(y>.7&&suit),a.pelo||'#5A3A24',.45,.8]);return L}
+function madHead(a){if(!MAD.ok)return null;const n=a.genero==='chica'?'cabeza_chica':'cabeza_chico',k=n+a.pelo+(a.piel||'');if(MAD.c[k])return MAD.c[k];
+ return MAD.c[k]=madMulti(madCut(n),madLayers(a,0))}
+function madBust(a){if(!MAD.ok)return null;const n=a.genero==='chica'?'busto_chica':'busto_chico';return madMulti(madCut(n),madLayers(a,1))}
+function madCar(col){const c=madRecolor(madCut('coche'),(h,s,v)=>h>=160&&h<=215&&s>.25&&v>.2,col,.66);return c}
+// moto de PixelLab dentro del SVG de la app (mismas animaciones: ruedas, caballito, humo)
+function madBikeSVG(sub,col,sz,mood){const mb=madBike(sub,col);if(!mb)return null;const m=mb.m,w=m.r[2],s=Math.min(96/w,57/m.g),X=(96-w*s)/2,Y=57-m.g*s;
+ if(!mb.url)mb.url=mb.c.toDataURL();
+ const wh=m.w.map(([cx,cy,r])=>{const x=X+cx*s,y=Y+cy*s,R=r*s;return `<g class="whl" style="transform-origin:${x}px ${y}px"><path d="M${x-R*.7} ${y}H${x+R*.7}M${x} ${y-R*.7}V${y+R*.7}" stroke="#fff" stroke-opacity=".28" stroke-width="${Math.max(.6,R*.09)}"/></g>`}).join('');
+ const o=`<ellipse cx="48" cy="57.5" rx="42" ry="1.6" fill="#000" opacity=".2"/><image href="${mb.url}" x="${X}" y="${Y}" width="${w*s}" height="${m.r[3]*s}" style="image-rendering:pixelated"/>${wh}`;
+ const r0=m.w[0],rx=X+r0[0]*s,ry=Y+r0[1]*s;return bikeFX(o,sz,mood,rx,ry,[rx-r0[2]*s*.9,ry-r0[2]*s*.2],[X+(m.w[0][0]+m.w[1][0])/2*s,ry-r0[2]*s*.3])}
+function madAvatar(a){const b=madBust(a);if(!b)return null;const F=a.fondo,c=gCan(64,64),x=c.getContext('2d');
+ x.save();x.beginPath();x.arc(32,32,32,0,7);x.clip();gRc(x,0,0,64,64,F);for(let i=-64;i<64;i+=12)gPo(x,[[i,64],[i+6,64],[i+70,0],[i+64,0]],gSh(F,1.12));gCi(x,32,70,40,gSh(F,.88));
+ x.imageSmoothingEnabled=false;x.drawImage(b,Math.round(32-b.width/2),64-b.height+3);
+ const ex=a.extra,P=a.pelo;
+ if(ex==='gato'){gPo(x,[[14,14],[12,0],[24,8]],P);gPo(x,[[50,14],[52,0],[40,8]],P);gPo(x,[[15,11],[14,4],[20,8]],'#F59BA0');gPo(x,[[49,11],[50,4],[44,8]],'#F59BA0')}
+ if(ex==='cuernos'){gPo(x,[[16,12],[10,0],[21,8]],'#E8392F');gPo(x,[[48,12],[54,0],[43,8]],'#E8392F')}
+ if(ex==='cresta')gPo(x,[[26,8],[28,-2],[32,5],[34,-4],[37,5],[40,-1],[39,9]],'#FF2D95');
+ if(ex==='corona'){gPo(x,[[22,7],[22,0],[27,4],[32,-1],[37,4],[42,0],[42,7]],'#F2C200');gCi(x,32,3,1.4,'#E8392F')}
+ if(ex==='antena'){gLn(x,[[38,6],[44,-2]],1.2,'#555');gCi(x,44,-2,2.2,'#E8392F')}
+ x.restore();return c.toDataURL()}
+
 // Moto viva: caballito con fuego (todo al día), rodando (normal) o parada echando humo (algo en rojo)
 function bikeFX(o,sz,mood,rx,ry,E,M){if(window.__bkCap){window.__bkCap([o,sz,mood,rx,ry,E,M]);return ''}
  const W=sz||64,H=Math.round(W*60/96),svg=(b,x='')=>`<svg viewBox="0 0 96 60" width="${W}" height="${H}" aria-hidden="true"${x}>${b}</svg>`;
@@ -992,6 +1035,7 @@ function bikeFX(o,sz,mood,rx,ry,E,M){if(window.__bkCap){window.__bkCap([o,sz,moo
 // moto en pixel art: carrocería sombreada + ruedas que giran (mismo esqueleto SVG para las animaciones)
 function bikeSVG(sub,col,sz,mood){col=col||'#E8392F';if(!BIKES[sub])sub='naked';
  if(window.__bkNW)return bikeVec(sub,col,sz,mood);
+ madInit();{const ms=madBikeSVG(sub,col,sz,mood);if(ms)return ms}
  try{const body=pxBody(sub,col),cap=body._cap,Gm=gGeo(sub);if(!cap)throw 0;
   if(!body.url)body.url=body.toDataURL();
   const wh=Gm.w.map(([x,y,r])=>{const w=gWheel(r,Gm.B,col);return `<g class="whl" style="transform-origin:${x}px ${y}px"><image href="${gWheelURL(r,Gm.B,col)}" x="${x-w.s/2}" y="${y-w.s/2}" width="${w.s}" height="${w.s}" style="image-rendering:pixelated"/></g>`}).join('');
@@ -1999,6 +2043,7 @@ function openGame(){
  const fit=()=>{const w=Math.min(innerWidth,760),hh=Math.min(Math.round(w*.75),Math.round(innerHeight*.6));cv.style.width=w+'px';cv.style.height=hh+'px';st.W=Math.round(GLH*w/hh);cv.width=st.W;cv.height=GLH;ctx.imageSmoothingEnabled=false;st.cssK=hh/GLH};fit();addEventListener('resize',fit);st.fit=fit;
  // sprites
  const S2=st.spr;S2.cars=GCARS.map(gCar);S2.van=gVan();S2.amb=[gAmb(0),gAmb(1)];S2.str=gStretch();S2.puff=gPuffs();
+ if(MAD.ok){S2.cars=GCARS.map(madCar);S2.van=madCut('furgoneta');const am=madCut('ambulancia');S2.amb=[am,am];S2.ambAI=1;const md=madCut('sanitaria');S2.medAI=[[md,md,md],[md,md,md]]}
  for(const k of['cone','barrier','bache','oil','ramp','llave','gas'])S2[k]=gObj(k);
  const RS=gRS(av),HS=Object.assign({},RS,{head:y=>{gHeadSide(y,av);gLn(y,[[-13,-3],[1,-11],[15,-6]],3.4,'#F4F4F0');gRc(y,4,6,4,2,'#F2D6A8')}});
  S2.fly=gSpr(84,90,x=>{x.translate(40,50);gBody(x,{hip:[0,0],sh:[2,-14],head:[5,-28],fa:.25,el:[11,-19],hd:[17,-28],el2:[-6,-18],hd2:[-11,-27],kn:[9,6],ft:[15,14],kn2:[-4,8],ft2:[-9,16]},RS)});
@@ -2011,6 +2056,16 @@ function openGame(){
  {const Wc=122,Hc=96,body=pxBody(st.sub,st.col);S2.wreck=gCan(Wc,Hc);S2.wreck.getContext('2d').drawImage(body,12,30);
   const rd=gSpr(Wc,Hc,x=>{x.translate(14,32);gBody(x,gRideJ(st.P),RS)});
   S2.ride=gCan(Wc,Hc);const rx=S2.ride.getContext('2d');rx.drawImage(S2.wreck,0,0);rx.drawImage(rd,0,0)}
+ {const mb=madBike(st.sub,st.col),hd=madHead(av);
+  if(mb&&hd){const m=mb.m,Wc=m.r[2]+24,Hc=m.g+52,k=34/hd.height,h2=gCan(Math.round(hd.width*k),Math.round(hd.height*k));
+   {const q=h2.getContext('2d');q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(hd,0,0,h2.width,h2.height);gPix(h2,null,{th:110})}
+   const RA=Object.assign({},RS,{head:x=>{if(av.cabeza==='casco')gHelmet(x,av);else x.drawImage(h2,-h2.width/2+3,-h2.height/2-3)}});
+   const lean={sport:36,sporttouring:22,cafe:26,cruiser:4,trail:12,motocross:16,scooter:6,maxiscooter:6}[mb.n];
+   const Pa={hip:m.hip,bar:m.bar,foot:m.foot,lean,scoot:mb.n.includes('scooter')};
+   S2.wreck=gCan(Wc,Hc);S2.wreck.getContext('2d').drawImage(mb.c,12,50);
+   const rd=gSpr(Wc,Hc,x=>{x.translate(12,50);gBody(x,gRideJ(Pa),RA)});
+   S2.ride=gCan(Wc,Hc);const rx=S2.ride.getContext('2d');rx.drawImage(S2.wreck,0,0);rx.drawImage(rd,0,0);
+   st.ai=m;st.wh=m.w.map(([cx,cy,r])=>({wx:cx,wy:cy,r}));const w0=m.w[0];st.P=Object.assign({},st.P,{ex:[w0[0]-w0[2]*.9,57-(m.g-(w0[1]-w0[2]*.3))]})}}
  // controles
  const sw={y:0,t:0,id:null,moved:false};
  cv.addEventListener('pointerdown',e=>{e.preventDefault();sw.y=e.clientY;sw.t=performance.now();sw.id=e.pointerId;sw.moved=false;if(st.dead&&st.cr&&st.cr.T>1.2)gSkip()});
@@ -2088,7 +2143,7 @@ function gSpawn(st){const t=st.t,x=st.W+10,free=Math.floor(Math.random()*3);
  const pick=()=>{const w=[['car',t>2?.42:0],['cone',.2],['bache',t>8?.12:0],['barrier',t>12?.12:0],['oil',t>15?.08:0],['ramp',t>10?.07:0]];let s=w.reduce((a,b)=>a+b[1],0),r=Math.random()*s;for(const[k,v]of w){if((r-=v)<0)return k}return'cone'};
  const lanes=[0,1,2].filter(l=>l!==free).sort(()=>Math.random()-.5).slice(0,t>22&&Math.random()<.55?2:1);
  for(const l of lanes){const k=pick();const o={k,lane:l,x:x+Math.random()*30,v:0,hit:false};
-  if(k==='car'){if(Math.random()<.2){o.spr=st.spr.van;o.w=80;o.h=74}else{o.spr=st.spr.cars[Math.floor(Math.random()*GCARS.length)];o.w=70;o.h=70}o.v=70+Math.random()*30}
+  if(k==='car'){if(Math.random()<.2){o.spr=st.spr.van;o.w=o.spr.width;o.h=74}else{o.spr=st.spr.cars[Math.floor(Math.random()*GCARS.length)];o.w=o.spr.width;o.h=70}o.v=70+Math.random()*30}
   else{o.spr=st.spr[k];o.w=o.spr.width;o.h={cone:24,barrier:30,bache:5,oil:0,ramp:0}[k]}
   st.ob.push(o)}
  if(Math.random()<.5){const g=Math.random()<.3?'gas':'llave';st.ob.push({k:g,lane:free,x:x+20+Math.random()*40,w:20,h:0,spr:st.spr[g],item:1,v:0})}
@@ -2108,7 +2163,7 @@ function gStep(rdt){const st=G,W=st.W;
   // salto
   if(st.z>0||st.vz>0){st.vz-=700*dt;st.z+=st.vz*dt;if(st.z<=0){st.z=0;st.vz=0;if(st.air){st.air=0;gsnd('thud');gPuffAt(st,GBX+30,GLY[Math.round(st.ly)],3)}}}
   st.next-=dt;if(st.next<=0)gSpawn(st);
-  const bx1=GBX+30,bx2=GBX+82;
+  const bx1=GBX+(st.ai?st.ai.r[2]*.3:30),bx2=GBX+(st.ai?st.ai.r[2]*.86:82);
   for(const o of st.ob){if(o.hit){o.x+=(o.vx-st.cam)*dt;o.vy+=900*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;continue}
    o.x-=(st.cam-o.v)*dt;
    const ox1=o.x+3,ox2=o.x+o.w-3,inX=bx2>ox1&&bx1<ox2,dl=Math.abs(st.ly-o.lane);
@@ -2153,7 +2208,7 @@ function gCrash(st,o){st.dead=true;st.run=false;st.shake=.6;st.flash=1;gEngine(f
  if(ty==='plaf'){R.mode='plaf';R.car=o;R.pt=0;R.z=24}
  st.cr={T:0,lane,gy,ph:'crash',ty,txt:CRASHTXT[Math.floor(Math.random()*CRASHTXT.length)],dmg:0,dmgShow:0,rider:R,hat:null,
   bike:{x:GBX+48,z:st.z+16,vx:cam*.5,vz:ty==='volteo'?280:120,r:0,vr:ty==='volteo'?-15:-9},
-  wheels:st.wh.map((w,i)=>({x:GBX+w.wx,z:st.z+w.w.R,vx:cam*(i?.95:.35),vz:150+Math.random()*120,a:0,w:w.w,R:w.w.R,bn:0})),amb:null,med:null};
+  wheels:st.ai?[]:st.wh.map((w,i)=>({x:GBX+w.wx,z:st.z+w.w.R,vx:cam*(i?.95:.35),vz:150+Math.random()*120,a:0,w:w.w,R:w.w.R,bn:0})),amb:null,med:null};
  st.cr.dmg=Math.round(300+cam*4+(o.k==='car'?2400:o.k==='barrier'?600:0));
  gSpark(st,GBX+80,gy-24-st.z,'#FFF6C8',18);gShards(st,GBX+70,gy-26-st.z,st.col,16);gShards(st,GBX+80,gy-30-st.z,'#9FD6F0',6);gPuffAt(st,GBX+70,gy,4);
  if(ty!=='plaf')st.parts.push({x:GBX+70,y:gy-70-st.z,vx:90,vy:-280,l:1.5,c:'#FFFFFF',s:3,g:700});
@@ -2236,6 +2291,12 @@ function gDraw(){const st=G,c=st.ctx,W=st.W,H=GLH;if(!W)return;const th=GTH[st.t
  if(!st.spr.ride){c.fillStyle='#fff';c.font='10px monospace';c.fillText('Cargando tu moto…',8,20)}}
 function gShadow(c,cx,gy,rw){c.fillStyle='rgba(10,8,20,.28)';const x=Math.round(cx);c.fillRect(x-rw,gy-2,rw*2,3);c.fillRect(x-rw*.8,gy-3,rw*1.6,5)}
 function gDrawBike(st,c){const S2=st.spr;if(!S2.ride)return;const gy=Math.round(GLY[0]+(GLY[2]-GLY[0])*st.ly/2),z=Math.round(st.z);
+ if(st.ai){const m=st.ai,w0=m.w[0],w1=m.w[1];gShadow(c,GBX+(w0[0]+w1[0])/2,gy,(w1[0]-w0[0])/2+14-Math.min(20,z/3));
+  const rot=st.z>0?Math.max(-.35,Math.min(.2,-st.vz/900)):st.tilt+(st.boost>0?-.05:0),bob=st.z===0&&st.run?(Math.floor(st.t*14)%2):0;
+  c.save();const px=GBX+w0[0],py=gy-z;c.translate(px,py);c.rotate(rot);c.translate(-px,-py);
+  c.drawImage(S2.ride,GBX-12,gy-z-m.g-50-bob);
+  c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;for(const[cx,cy,r]of m.w){const X=GBX+cx,Y=gy-z-m.g+cy,an=-st.ang*(18/r);c.beginPath();for(let q=0;q<3;q++){const a2=an+q*Math.PI/3;c.moveTo(X+Math.cos(a2)*r*.25,Y+Math.sin(a2)*r*.25);c.lineTo(X+Math.cos(a2)*r*.68,Y+Math.sin(a2)*r*.68)}c.stroke()}
+  c.restore();return}
  gShadow(c,GBX+48,gy,42-Math.min(20,z/3));
  const ox=GBX-(12*GSC+2),oy=gy-z-(87*GSC+2);
  const rot=st.z>0?Math.max(-.35,Math.min(.2,-st.vz/900)):st.tilt+(st.boost>0?-.05:0);
@@ -2253,15 +2314,15 @@ function gDrawCrash(st,c,gy){const k=st.cr,S2=st.spr,W=st.W;
  else if(r.mode==='lie'){gShadow(c,r.x,gy,22);c.drawImage(S2.hurt,Math.round(r.x-48),gy-42);
   if(!k.hat||!k.hat.on)for(let i=0;i<3;i++){const an=st.last/250+i*2.1;gStar(c,Math.round(r.x-28+Math.cos(an)*15),Math.round(gy-46+Math.sin(an)*4))}
   if(k.hat)c.drawImage(cone,Math.round(r.x-28-cone.width/2),Math.round(gy+4-cone.height-k.hat.z))}
- if(a){c.drawImage(S2.amb[a.door],Math.round(a.x),gy-58);const on=Math.floor(a.lt*6)%2;
-  gRc(c,Math.round(a.x)+32,gy-56,6,4,on?'#3D7BFF':'#1B2A6B');gRc(c,Math.round(a.x)+40,gy-56,6,4,on?'#1B2A6B':'#3D7BFF');
+ if(a){c.drawImage(S2.amb[a.door],Math.round(a.x),gy-S2.amb[a.door].height+2);const on=Math.floor(a.lt*6)%2;
+  if(!S2.ambAI){gRc(c,Math.round(a.x)+32,gy-56,6,4,on?'#3D7BFF':'#1B2A6B');gRc(c,Math.round(a.x)+40,gy-56,6,4,on?'#1B2A6B':'#3D7BFF')}
   c.fillStyle=on?'rgba(61,123,255,.28)':'rgba(61,123,255,.12)';c.beginPath();c.arc(Math.round(a.x)+39,gy-54,14,0,7);c.fill()}
  const m=k.med;if(m){const gx=Math.round(m.gx),fl=m.dir>0;
-  const drawM=(spr,x)=>{c.save();if(!fl){c.translate(x,0);c.scale(-1,1);c.drawImage(spr,-20,gy-60)}else c.drawImage(spr,x-20,gy-60);c.restore()};
-  drawM(S2.med[0][m.f],gx-30);
+  const MS=S2.medAI||S2.med,drawM=(spr,x)=>{const b=S2.medAI&&m.f===1?1:0,yy=gy-spr.height+2-b;c.save();if(!fl){c.translate(x,0);c.scale(-1,1);c.drawImage(spr,-Math.round(spr.width/2),yy)}else c.drawImage(spr,x-Math.round(spr.width/2),yy);c.restore()};
+  drawM(MS[0][m.f],gx-30);
   c.drawImage(S2.str,gx-30,gy-30);
   if(r.mode==='stretch'){const th=Math.floor(st.last/300)%2;c.drawImage(th?S2.thumb:S2.hurt,gx-42,gy-62);if(k.hat)c.drawImage(cone,gx-22-cone.width/2,gy-46-cone.height+6)}
-  drawM(S2.med[1][(m.f===0?0:3-m.f)],gx+30)}
+  drawM(MS[1][(m.f===0?0:3-m.f)],gx+30)}
 }
 function gStar(c,x,y){gRc(c,x,y-2,1,5,'#FFE04D');gRc(c,x-2,y,5,1,'#FFE04D');gRc(c,x,y,1,1,'#fff')}
 
