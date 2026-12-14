@@ -2039,31 +2039,32 @@ function gPop(t,cls){const st=G;if(!st)return;const w=st.el.querySelector('#gpop
 /* ---------- sonido ---------- */
 let gctx=null;
 function gac(){try{gctx=gctx||new (window.AudioContext||window.webkitAudioContext)();if(gctx.state==='suspended')gctx.resume();return gctx}catch(e){return null}}
-// motor: suena distinto según el tipo (tetracilíndrica deportiva, V-twin, scooter o 2 tiempos)
+// motor por explosiones: un ciclo con los golpes de cada cilindro, en bucle; las vueltas cambian la velocidad de reproducción
+const GENG={i4:{r0:9000,cyc:2,fires:[0,.25,.5,.75],tau:.0011,res:950,nz:.25,lp:5200,pk:1900,vol:.09,lim:[6500,14800]},
+ vtwin:{r0:3000,cyc:2,fires:[0,.5625],tau:.006,res:110,nz:.45,lp:1300,pk:180,vol:.16,lim:[1700,5400]},
+ scoot:{r0:7000,cyc:2,fires:[0],tau:.0028,res:420,nz:.35,lp:3000,pk:700,vol:.08,lim:[6200,8600]},
+ mx:{r0:9000,cyc:1,fires:[0],tau:.0016,res:1250,nz:.55,lp:4800,pk:2300,vol:.08,lim:[6000,12800]}};
+function gEngBuf(c,k){const E=GENG[k],sr=c.sampleRate,cl=E.cyc*60/E.r0,ncy=Math.max(8,Math.round(.4/cl)),len=Math.round(cl*ncy*sr),b=c.createBuffer(1,len,sr),d=b.getChannelData(0);
+ let lp=0;for(let q=0;q<ncy;q++)for(const f of E.fires){const t0=Math.round((q+f)*cl*sr+(Math.random()-.5)*sr*.00025),amp=.8+Math.random()*.4;
+  for(let i=0;i<sr*E.tau*7;i++){const t=i/sr,env=Math.exp(-t/E.tau),j=(t0+i)%len;const n=Math.random()*2-1;lp+=(n-lp)*.35;
+   d[j]+=amp*env*(Math.sin(2*Math.PI*E.res*t)*(1-E.nz)+lp*E.nz*2.2)}}
+ let m=0;for(let i=0;i<len;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<len;i++)d[i]=Math.tanh(d[i]/m*1.6);return b}
 function gEngine(on){const c=gac(),st=G;if(!c||!st)return;
- if(on&&!st.snd){const B=st.P.B,kind=B.scoot?'scoot':B.vtwin?'vtwin':(B.num||B.ffender==='mx')?'mx':'i4';
-  const o=c.createOscillator(),o2=c.createOscillator(),o3=c.createOscillator(),ws=c.createWaveShaper(),f=c.createBiquadFilter(),pk=c.createBiquadFilter(),am=c.createGain(),g=c.createGain();
-  const n=2048,cv=new Float32Array(n),dr={i4:2.2,vtwin:3.5,scoot:1.6,mx:5}[kind];for(let i=0;i<n;i++){const x=i/n*2-1;cv[i]=Math.tanh(x*dr)}ws.curve=cv;
-  o.type='sawtooth';o2.type='square';o3.type='sawtooth';
-  f.type='lowpass';f.frequency.value={i4:3800,vtwin:900,scoot:2600,mx:3200}[kind];f.Q.value=kind==='i4'?2.5:1;
-  pk.type='peaking';pk.frequency.value={i4:1700,vtwin:240,scoot:1300,mx:2100}[kind];pk.gain.value=kind==='i4'?9:6;pk.Q.value=1.4;
-  const m1=c.createGain(),m2=c.createGain(),m3=c.createGain();m1.gain.value=.5;m2.gain.value=kind==='vtwin'?.7:.28;m3.gain.value=kind==='i4'?.35:.15;
-  o.connect(m1).connect(ws);o2.connect(m2).connect(ws);o3.connect(m3).connect(ws);ws.connect(f).connect(pk).connect(am).connect(g).connect(c.destination);
-  g.gain.value=0;g.gain.setTargetAtTime({i4:.05,vtwin:.07,scoot:.04,mx:.045}[kind],c.currentTime,.05);
-  let lfo=null;if(kind==='vtwin'){lfo=c.createOscillator();lfo.type='square';const lg=c.createGain();lg.gain.value=.45;am.gain.value=.55;lfo.connect(lg).connect(am.gain);lfo.start()}
-  o.start();o2.start();o3.start();st.snd={o,o2,o3,g,f,lfo,kind,rpm:3000}}
- else if(!on&&st.snd){try{const s=st.snd;s.g.gain.setTargetAtTime(0,c.currentTime,.05);setTimeout(()=>{try{s.o.stop();s.o2.stop();s.o3.stop();s.lfo&&s.lfo.stop()}catch(e){}},300)}catch(e){}st.snd=null}}
-function gEngUpd(st,dt){const s=st.snd,c=gac();if(!s||!c)return;const k=s.kind,t=st.t;
- const lim={i4:[6500,14500],vtwin:[1800,5200],scoot:[6500,8200],mx:[6000,12500]}[k];
- // cambios de marcha simulados: sube de vueltas y corta al cambiar
- const gearLen=k==='scoot'?99:t<8?1.3:3.4,ph=(t%gearLen)/gearLen;
- let rpm=lim[0]+(lim[1]-lim[0])*(k==='scoot'?.4+.4*Math.min(1,t/3):(.35+.6*ph)*(.8+.2*Math.min(1,(st.spd-150)/210)));
- if(st.boost>0)rpm=lim[1]*.97;if(st.z>0)rpm=Math.min(lim[1],rpm*1.15);
- s.rpm+=(rpm-s.rpm)*Math.min(1,dt*(rpm<s.rpm?18:6));
- const fire=k==='i4'?s.rpm/30:k==='vtwin'?s.rpm/60:k==='mx'?s.rpm/60:s.rpm/60,T=c.currentTime;
- s.o.frequency.setTargetAtTime(fire,T,.03);s.o2.frequency.setTargetAtTime(fire*(k==='vtwin'?.5:.5),T,.03);s.o3.frequency.setTargetAtTime(fire*2.01,T,.03);
- if(s.lfo)s.lfo.frequency.setTargetAtTime(fire/2,T,.03);
- s.f.frequency.setTargetAtTime((k==='vtwin'?600:2600)+s.rpm*(k==='vtwin'?.12:.12),T,.05)}
+ if(on&&!st.snd){const B=st.P.B,kind=B.scoot?'scoot':B.vtwin?'vtwin':(B.num||B.ffender==='mx')?'mx':'i4',E=GENG[kind];
+  st._eb=st._eb||{};const buf=st._eb[kind]||(st._eb[kind]=gEngBuf(c,kind));
+  const src=c.createBufferSource();src.buffer=buf;src.loop=true;src.playbackRate.value=E.lim[0]/E.r0;
+  const f=c.createBiquadFilter(),pk=c.createBiquadFilter(),g=c.createGain();f.type='lowpass';f.frequency.value=E.lp;f.Q.value=.8;pk.type='peaking';pk.frequency.value=E.pk;pk.gain.value=6;pk.Q.value=1.2;
+  g.gain.value=0;g.gain.setTargetAtTime(E.vol,c.currentTime,.08);src.connect(f).connect(pk).connect(g).connect(c.destination);src.start();
+  st.snd={src,g,f,kind,rpm:E.lim[0]}}
+ else if(!on&&st.snd){try{const s=st.snd;s.g.gain.setTargetAtTime(0,c.currentTime,.06);setTimeout(()=>{try{s.src.stop()}catch(e){}},350)}catch(e){}st.snd=null}}
+function gEngUpd(st,dt){const s=st.snd,c=gac();if(!s||!c)return;const k=s.kind,E=GENG[k],t=st.t,lim=E.lim;
+ // cambios de marcha: sube de vueltas y al cambiar cae de golpe
+ const gearLen=k==='scoot'?99:t<8?1.4:3.2,ph=(t%gearLen)/gearLen;
+ let rpm=k==='scoot'?lim[0]+(lim[1]-lim[0])*(.3+.5*Math.min(1,t/3)):lim[0]+(lim[1]-lim[0])*(.3+.65*Math.pow(ph,.8))*(.82+.18*Math.min(1,(st.spd-150)/210));
+ if(st.boost>0)rpm=lim[1]*(.95+Math.random()*.03);if(st.z>0)rpm=Math.min(lim[1],rpm*1.18);
+ s.rpm+=(rpm-s.rpm)*Math.min(1,dt*(rpm<s.rpm?22:7));
+ const T=c.currentTime;s.src.playbackRate.setTargetAtTime(s.rpm/E.r0,T,.02);
+ s.g.gain.setTargetAtTime(E.vol*(st.boost>0?1.25:1)*(.8+.3*(s.rpm-lim[0])/(lim[1]-lim[0])),T,.05)}
 let gSirT=0;
 function gSiren(on){clearInterval(gSirT);gSirT=0;if(!on)return;let k=0;gSirT=setInterval(()=>{const c=gac();if(!c||!G){clearInterval(gSirT);return}const t=c.currentTime,o=c.createOscillator(),v=c.createGain();o.type='square';o.frequency.value=k++%2?660:880;v.gain.setValueAtTime(.028,t);v.gain.setValueAtTime(.028,t+.3);v.gain.linearRampToValueAtTime(0,t+.36);o.connect(v).connect(c.destination);o.start(t);o.stop(t+.38)},380)}
 function gsnd(k){const c=gac();if(!c)return;const t=c.currentTime+.01;const tone=(f,d,type,g,f2,dl=0)=>{const o=c.createOscillator(),v=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t+dl);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dl+d);v.gain.setValueAtTime(g,t+dl);v.gain.exponentialRampToValueAtTime(.0008,t+dl+d);o.connect(v).connect(c.destination);o.start(t+dl);o.stop(t+dl+d+.02)};
