@@ -2064,8 +2064,11 @@ function openGame(){
    const Pa={hip:m.hip,bar:m.bar,foot:m.foot,lean,scoot:mb.n.includes('scooter')};
    S2.wreck=gCan(Wc,Hc);S2.wreck.getContext('2d').drawImage(mb.c,12,50);
    const rd=gSpr(Wc,Hc,x=>{x.translate(12,50);gBody(x,gRideJ(Pa),RA)});
-   S2.ride=gCan(Wc,Hc);const rx=S2.ride.getContext('2d');rx.drawImage(S2.wreck,0,0);rx.drawImage(rd,0,0);
-   st.ai=m;st.wh=m.w.map(([cx,cy,r])=>({wx:cx,wy:cy,r}));const w0=m.w[0];st.P=Object.assign({},st.P,{ex:[w0[0]-w0[2]*.9,57-(m.g-(w0[1]-w0[2]*.3))]})}}
+   const full=gCan(Wc,Hc),fx=full.getContext('2d');fx.drawImage(S2.wreck,0,0);fx.drawImage(rd,0,0);
+   const K=.68,sc=cv=>{const o=gCan(Math.round(cv.width*K),Math.round(cv.height*K)),q=o.getContext('2d',{willReadFrequently:true});q.imageSmoothingEnabled=true;q.imageSmoothingQuality='high';q.drawImage(cv,0,0,o.width,o.height);return gPix(o,null,{th:100})};
+   S2.ride=sc(full);S2.wreck=sc(S2.wreck);
+   const Z=v=>v*K,m2=Object.assign({},m,{g:Z(m.g),r:[0,0,Z(m.r[2]),Z(m.r[3])],w:m.w.map(q=>q.map(Z)),pad:[Z(12),Z(50)]});
+   st.ai=m2;st.wh=m2.w.map(([cx,cy,r])=>({wx:cx,wy:cy,r}));const w0=m2.w[0];st.P=Object.assign({},st.P,{ex:[w0[0]-w0[2]*.9,57-(m2.g-(w0[1]-w0[2]*.3))]})}}
  // controles
  const sw={y:0,t:0,id:null,moved:false};
  cv.addEventListener('pointerdown',e=>{e.preventDefault();sw.y=e.clientY;sw.t=performance.now();sw.id=e.pointerId;sw.moved=false;if(st.dead&&st.cr&&st.cr.T>1.2)gSkip()});
@@ -2209,15 +2212,15 @@ function gCrash(st,o){st.dead=true;st.run=false;st.shake=.6;st.flash=1;gEngine(f
  st.cr={T:0,lane,gy,ph:'crash',ty,txt:CRASHTXT[Math.floor(Math.random()*CRASHTXT.length)],dmg:0,dmgShow:0,rider:R,hat:null,
   bike:{x:GBX+48,z:st.z+16,vx:cam*.5,vz:ty==='volteo'?280:120,r:0,vr:ty==='volteo'?-15:-9},
   wheels:st.ai?[]:st.wh.map((w,i)=>({x:GBX+w.wx,z:st.z+w.w.R,vx:cam*(i?.95:.35),vz:150+Math.random()*120,a:0,w:w.w,R:w.w.R,bn:0})),amb:null,med:null};
- st.cr.dmg=Math.round(300+cam*4+(o.k==='car'?2400:o.k==='barrier'?600:0));
+ st.cr.dmg=Math.round(300+cam*4+(o.k==='car'?2400:o.k==='barrier'?600:0));gChaosSpawn(st,st.cr);
  gSpark(st,GBX+80,gy-24-st.z,'#FFF6C8',18);gShards(st,GBX+70,gy-26-st.z,st.col,16);gShards(st,GBX+80,gy-30-st.z,'#9FD6F0',6);gPuffAt(st,GBX+70,gy,4);
  if(ty!=='plaf')st.parts.push({x:GBX+70,y:gy-70-st.z,vx:90,vy:-280,l:1.5,c:'#FFFFFF',s:3,g:700});
  setTimeout(()=>{if(G===st&&st.dead)gPop(GCRT[ty],'piz')},120);
  const dm=st.el.querySelector('#gdmg');dm.hidden=false;dm.textContent='💥 DAÑOS: 0 €';
  trk('juego-piñazo',{pts:st.score,tipo:ty})}
 function gCrashStep(st,dt,rdt){const c=st.cr,W=st.W;c.T+=rdt;st.cam*=Math.pow(.04,dt);const cam=st.cam;
- for(const o of st.ob){if(o.hit){o.x+=(o.vx-cam)*dt;o.vy+=900*dt;o.y+=o.vy*dt;o.r+=o.vr*dt}else o.x-=(cam-o.v)*dt;if(o.bump>0)o.bump-=dt}
- st.dist+=cam*dt;
+ for(const o of st.ob){if(o.chaos)continue;if(o.hit){o.x+=(o.vx-cam)*dt;o.vy+=900*dt;o.y+=o.vy*dt;o.r+=o.vr*dt}else o.x-=(cam-o.v)*dt;if(o.bump>0)o.bump-=dt}
+ st.dist+=cam*dt;gChaosStep(st,c,dt,rdt);
  const r=c.rider,toLie=()=>{r.mode='lie';r.vz=0;r.r=0;r.lt=0;r.x=Math.max(40,Math.min(r.x,W-132));if(c.ty==='cono'&&!c.hat){c.hat={z:150,vz:0,on:0};gsnd('jump')}};
  if(r.mode==='fly'){r.x+=(r.vx-cam)*dt;r.vz-=900*dt;r.z+=r.vz*dt;r.r+=r.vr*dt;r.vx*=Math.pow(.6,dt);if(r.x>W*.62)r.vx=Math.max(cam,r.vx*Math.pow(.02,dt));
   if(r.z<=0){r.z=0;c.dmg+=180+Math.round(Math.random()*240);gsnd('thud');gPuffAt(st,r.x,c.gy,3);st.shake=.25;
@@ -2238,7 +2241,7 @@ function gCrashStep(st,dt,rdt){const c=st.cr,W=st.W;c.T+=rdt;st.cam*=Math.pow(.0
  if(c.T>.3&&c.T<2.5&&Math.random()<rdt*6)st.parts.push({puff:1+Math.floor(Math.random()*2),x:b.x+Math.random()*10,y:c.gy-b.z-14,vx:-10,vy:-30,l:.9,g:-20});
  if(c.dmgShow<c.dmg){c.dmgShow=Math.min(c.dmg,c.dmgShow+Math.max(25,(c.dmg-c.dmgShow)*rdt*4));const dm=st.el.querySelector('#gdmg');if(dm)dm.textContent='💥 DAÑOS: '+nf(Math.round(c.dmgShow))+' €'}
  // ambulancia
- if(c.ph==='crash'&&c.T>1.9&&r.mode==='lie'&&(!c.hat||c.hat.on)){c.ph='arrive';c.amb={x:W+20,door:0,lt:0};gSiren(true);gPop('🚑 ¡Ambulancia!','zone')}
+ if(c.ph==='crash'&&c.T>1.9&&r.mode==='lie'&&(!c.hat||c.hat.on)&&!(c.chaosQ||[]).some(q=>!q.done)&&!st.ob.some(o=>o.chaos&&o.state!=='dead'&&o.x<W)){c.ph='arrive';c.amb={x:W+20,door:0,lt:0};gSiren(true);gPop('🚑 ¡Ambulancia!','zone')}
  const a=c.amb;if(!a)return;a.lt+=rdt;
  const tx=Math.min(W-104,r.x+18),door=()=>a.x+64;
  if(c.ph==='arrive'){a.x+=(tx-a.x)*Math.min(1,rdt*3);if(Math.abs(a.x-tx)<1.5){a.x=tx;c.ph='open';c.pt=0;gsnd('door')}}
@@ -2249,6 +2252,34 @@ function gCrashStep(st,dt,rdt){const c=st.cr,W=st.W;c.T+=rdt;st.cam*=Math.pow(.0
  else if(c.ph==='in'){c.pt+=rdt;if(c.pt>.35)a.door=0;if(c.pt>.6){c.ph='leave';a.v=0}}
  else if(c.ph==='leave'){a.v+=320*rdt;a.x-=a.v*rdt;if(a.x<-120){c.ph='done';gSiren(false);if(!st.over)gameOver()}}
 }
+/* ---------- caos tras el piñazo: el tráfico de detrás llega, frena tarde y se estrella (como un pile-up) ---------- */
+function gChaosSpawn(st,c){const S2=st.spr;const n=4+Math.floor(Math.random()*3);c.chaosQ=[];c.pile=0;c.runover=0;
+ for(let i=0;i<n;i++){const lane=Math.random()<.55?c.lane:Math.floor(Math.random()*3);const van=Math.random()<.2,spr=van?S2.van:S2.cars[Math.floor(Math.random()*S2.cars.length)];
+  c.chaosQ.push({at:.35+i*.42+Math.random()*.25,o:{k:'car',chaos:1,state:'drive',lane,spr,w:spr.width,h:van?74:70,x:-spr.width-20,v:0,wv:300+Math.random()*90,cz:0,vz:0,r:0,vr:0,hit:false,passed:1}})}}
+function gChaosStep(st,c,dt,rdt){const cam=st.cam,r=c.rider,b=c.bike;
+ if(c.chaosQ)for(const q of c.chaosQ)if(!q.done&&c.T>=q.at){q.done=1;st.ob.push(q.o);if(q===c.chaosQ[0])gsnd('skid')}
+ const ch=st.ob.filter(o=>o.chaos);
+ for(const o of ch){o.x+=(o.wv-cam)*dt;
+  if(o.state==='drive'){
+   // frenazo al ver el accidente (tarde)
+   if(o.lane===c.lane&&o.x+o.w>b.x-90)o.wv=Math.max(140,o.wv-420*dt);
+   // atropella al piloto
+   if(o.lane===c.lane&&['fly','lie','stuck','slide'].includes(r.mode)&&r.z<26&&o.x+o.w>r.x-6&&o.x<r.x+6&&!o.ranOver&&c.runover<2){o.ranOver=1;c.runover++;
+    r.mode='fly';r.vz=330;r.vx=cam+o.wv*.9;r.vr=15;r.bounce=0;r.z=Math.max(r.z,6);c.dmg+=900;st.shake=.4;gsnd('thud');gsnd('crash');gPop('¡ATROPELLO!','take');try{navigator.vibrate&&navigator.vibrate(90)}catch(e){}}
+   // se empotra contra la moto
+   if(o.lane===c.lane&&b.z<20&&o.x+o.w>b.x-30&&o.x<b.x+30){gChaosHit(st,c,o,1);b.vx=cam+o.wv*.8;b.vz=230;b.vr=11;st.shake=.35}
+   // choque en cadena con otros coches
+   for(const p of ch)if(p!==o&&p.lane===o.lane&&p.state!=='drive'&&o.x+o.w>p.x+8&&o.x<p.x+p.w-8){gChaosHit(st,c,o,0);if(p.state==='dead'){p.state='tumble';p.vz=160;p.vr=(Math.random()-.5)*8;p.wv=cam+o.wv*.5}break}
+   for(const p of st.ob)if(!p.chaos&&p.k==='car'&&!p.hit&&p.lane===o.lane&&o.x+o.w>p.x+8&&o.x<p.x+p.w-8){gChaosHit(st,c,o,0);p.chaos=1;p.state='tumble';p.vz=200;p.vr=(Math.random()-.5)*9;p.wv=o.wv*.7;p.cz=0;p.r=0;c.pile++;break}}
+  else{o.vz-=900*dt;o.cz+=o.vz*dt;o.r+=o.vr*dt;
+   if(o.cz<=0){o.cz=0;if(Math.abs(o.vz)>90){o.vz=-o.vz*.35;o.vr*=.55;c.dmg+=350;gsnd('thud');gSpark(st,o.x+o.w/2,GLY[o.lane]-4,'#FFD84D',8);gShards(st,o.x+o.w/2,GLY[o.lane]-20,'#9FD6F0',4)}
+    else{o.vz=0;o.state='dead';const tg=Math.round(o.r/Math.PI)*Math.PI;o.r+=(tg-o.r)*Math.min(1,dt*6);o.vr=0;o.wv=o.wv*Math.pow(.15,dt);if(o.wv>40&&Math.random()<.6)st.parts.push({x:o.x+Math.random()*o.w,y:GLY[o.lane]-2,vx:-60,vy:-60-Math.random()*60,l:.25,c:'#FFD84D',s:2})}}
+   if(o.state==='dead'&&Math.random()<rdt*3)st.parts.push({puff:1+Math.floor(Math.random()*2),x:o.x+o.w*.7,y:GLY[o.lane]-o.h*.5,vx:-10,vy:-26,l:1,g:-20})}}
+ // el piloto también puede llevarse un coche que ya está tirado
+}
+function gChaosHit(st,c,o,first){o.state='tumble';o.vz=240+Math.random()*120;o.vr=(Math.random()<.5?-1:1)*(5+Math.random()*5);o.wv*=.6;c.pile=(c.pile||0)+1;c.dmg+=1500+Math.round(Math.random()*900);
+ gsnd('crash');gSpark(st,o.x+o.w,GLY[o.lane]-o.h*.4,'#FFF6C8',14);gShards(st,o.x+o.w,GLY[o.lane]-o.h*.4,'#9FD6F0',8);gPuffAt(st,o.x+o.w,GLY[o.lane],3);st.flash=Math.max(st.flash,.35);
+ if(c.popT!==undefined&&c.T-c.popT<.7)return;c.popT=c.T;const w=st.el.querySelector('#gpops');if(w)w.querySelectorAll('.gpop.chain').forEach(e=>e.remove());gPop(c.pile>1?`¡CHOQUE EN CADENA! x${c.pile}`:first?'¡SE LA LLEVA!':'¡CHOQUE!','take chain')}
 function gSkip(){const st=G;if(st&&!st.over)gameOver()}
 
 /* ---------- dibujo ---------- */
@@ -2277,6 +2308,7 @@ function gDraw(){const st=G,c=st.ctx,W=st.W,H=GLH;if(!W)return;const th=GTH[st.t
  for(let l=0;l<3;l++){const gy=GLY[l];
   for(const o of st.ob)if(o.lane===l&&!o.hit&&(o.k==='bache'||o.k==='oil'))c.drawImage(o.spr,Math.round(o.x),gy-o.spr.height+2);
   for(const o of st.ob)if(o.lane===l&&!o.hit&&o.k!=='bache'&&o.k!=='oil'){gShadow(c,o.x+o.w/2,gy,o.w*.45);
+   if(o.chaos&&(o.r||o.cz)){c.save();c.translate(Math.round(o.x+o.w/2),Math.round(gy-o.spr.height/2-o.cz));c.rotate(o.r);c.drawImage(o.spr,-Math.round(o.w/2),-Math.round(o.spr.height/2));c.restore();continue}
    const bob=o.item?Math.round(Math.sin(st.t*6+o.x/30)*3)-10:o.bump>0?-Math.round(o.bump*12):0;c.drawImage(o.spr,Math.round(o.x),gy-o.spr.height+bob)}
   if(cr&&cr.lane===l)gDrawCrash(st,c,gy);
   else if(!cr&&pl===l)gDrawBike(st,c);
@@ -2294,7 +2326,7 @@ function gDrawBike(st,c){const S2=st.spr;if(!S2.ride)return;const gy=Math.round(
  if(st.ai){const m=st.ai,w0=m.w[0],w1=m.w[1];gShadow(c,GBX+(w0[0]+w1[0])/2,gy,(w1[0]-w0[0])/2+14-Math.min(20,z/3));
   const rot=st.z>0?Math.max(-.35,Math.min(.2,-st.vz/900)):st.tilt+(st.boost>0?-.05:0),bob=st.z===0&&st.run?(Math.floor(st.t*14)%2):0;
   c.save();const px=GBX+w0[0],py=gy-z;c.translate(px,py);c.rotate(rot);c.translate(-px,-py);
-  c.drawImage(S2.ride,GBX-12,gy-z-m.g-50-bob);
+  c.drawImage(S2.ride,GBX-Math.round(m.pad[0]),Math.round(gy-z-m.g-m.pad[1])-bob);
   c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1.4;for(const[cx,cy,r]of m.w){const X=GBX+cx,Y=gy-z-m.g+cy,an=-st.ang*(18/r);c.beginPath();for(let q=0;q<3;q++){const a2=an+q*Math.PI/3;c.moveTo(X+Math.cos(a2)*r*.25,Y+Math.sin(a2)*r*.25);c.lineTo(X+Math.cos(a2)*r*.68,Y+Math.sin(a2)*r*.68)}c.stroke()}
   c.restore();return}
  gShadow(c,GBX+48,gy,42-Math.min(20,z/3));
@@ -2331,7 +2363,7 @@ function gameOver(){const st=G;if(!st||st.over)return;st.over=true;const g=S.gam
  const rows=[...HOUSE.map(([n,s])=>({n,s,bot:1})),...g.top.map((s,i)=>({n:(p.name||'Tú')+(i===0?' 👑':''),s,me:1,now:s===st.score&&i===g.top.indexOf(st.score)}))].sort((a,b)=>b.s-a.s).slice(0,8);
  const cr=st.cr||{dmg:0,txt:''};
  const ov=st.el.querySelector('#gover');ov.innerHTML=`<div class="gpanel"><div class="gpiz">¡PIÑAZO!</div><p class="mute" style="margin:0">${esc(cr.txt)}</p><div class="gscore">${nf(st.score)}<small>puntos</small></div>${nb?'<div class="gnew">🏆 ¡Nuevo récord!</div>':`<small class="mute">Tu récord: ${nf(g.best)}</small>`}
- <div class="gstats"><span>💥<b>${nf(cr.dmg)} €</b>daños</span><span>😱<b>${st.near}</b>por los pelos</span><span>🔥<b>${st.takes}</b>takedowns</span></div>
+ <div class="gstats"><span>💥<b>${nf(cr.dmg)} €</b>daños</span><span>😱<b>${st.near}</b>por los pelos</span><span>🔥<b>${st.takes}</b>takedowns</span><span>🚗<b>${cr.pile||0}</b>coches siniestrados</span><span>🚑<b>${cr.runover||0}</b>atropellos</span></div>
  <div class="gboard"><b>Clasificación</b><small class="mute">Récords de la casa (🤖 pilotos de la máquina) y los tuyos. Pronto: ranking con tus amigos.</small><ol>${rows.map((r,i)=>`<li class="${r.me?'me':''}${r.now?' now':''}"><span>${i+1}</span><span>${esc(r.n)}</span><b>${nf(r.s)}</b></li>`).join('')}</ol></div>
  ${st.h<80?`<p class="gtip">💡 Tu moto está al ${st.h} %: apunta tus arreglos y el turbo se cargará más rápido.</p>`:''}
  <div class="row" style="gap:8px;justify-content:center"><button class="btn pri gagain" type="button">🔁 Otra vez</button><button class="btn gclose" type="button">Salir</button></div></div>`;
