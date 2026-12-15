@@ -228,7 +228,7 @@ function affTires(m) {
     return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum">Buscar neumáticos para tu moto (detrás: ${esc(m.tr)}) en ${esc(x.n)}</a>`;
   }).join('');
   return `<p class="aff">${links}</p>
-<p class="n">Enlace de afiliado: si compras, MotoAlDía puede recibir una pequeña comisión sin que te cueste más.${TIRE_STORES.some(x => x.amz) ? ' Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede recibir una pequeña comisión sin que te cueste más.${TIRE_STORES.some(x => x.amz) ? ' En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
 }
 
 // Grupo de carné para agrupar «Otras motos».
