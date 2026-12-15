@@ -69,7 +69,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
  </div>
 
  <h2 style="font-size:36px">Aviso legal y privacidad</h2>
- <p class="mute">Última actualización: <mark>[fecha]</mark></p>
+ <p class="mute">Última actualización: 15 de diciembre de 2026</p>
 
  <nav class="card toc" id="indice" aria-label="Índice">
   <h3 style="margin-top:0">Índice</h3>
@@ -99,7 +99,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
 
   <h3>Objeto del sitio</h3>
   <p>MotoAlDía es una aplicación web gratuita para motoristas en España. Permite apuntar las fechas de ITV, seguro y revisión de tu moto, llevar un control orientativo del mantenimiento por kilómetros y por tiempo, consultar fichas y listados de modelos de motos, repasar una lista de comprobación antes de la ITV y llevar un historial de arreglos y costes.</p>
-  <p>Algunas partes de la app son una demostración y así se indica en ellas: la moto de ejemplo, los talleres y estaciones ITV, las reservas y los precios que aparecen en la pestaña «Talleres», y la sección «Tienda», que todavía está marcada como «Muy pronto».</p>
+  <p>La moto de ejemplo que aparece al empezar es una demostración con datos inventados, y así se indica en la app.</p>
+  <p>La pestaña «Talleres» busca talleres de motos y estaciones ITV reales cerca de ti con datos de OpenStreetMap, y permite abrir la búsqueda en Google Maps. La sección «Tienda» muestra tipos de productos para tu moto con enlaces de afiliado a tiendas externas (consulta el <a href="#afiliacion">aviso de afiliación</a>). MotoAlDía no vende productos ni gestiona reservas, citas o pagos.</p>
 
   <h3>Propiedad intelectual e industrial</h3>
   <p>El diseño, los textos, el logotipo, el nombre «MotoAlDía» y el código de la app pertenecen a <mark>[Nombre o razón social del titular]</mark> o se usan con permiso de sus titulares. No está permitido copiarlos, distribuirlos ni transformarlos con fines comerciales sin autorización previa por escrito. Las marcas y nombres de modelos de motos citados pertenecen a sus respectivos fabricantes y se mencionan solo para identificar los vehículos.</p>
@@ -109,7 +110,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
   <ul>
    <li>Los intervalos de mantenimiento, las fichas de modelos y las recomendaciones de la app son <strong>orientativos</strong>. Pueden contener errores o no ajustarse a tu versión o año concretos. <strong>Manda siempre el manual del fabricante</strong> y la ficha técnica de tu moto.</li>
    <li>La app no sustituye a la consulta de fuentes oficiales: las fechas de ITV dependen de la normativa y de tu comunidad autónoma, y las condiciones de tu seguro, de tu póliza.</li>
-   <li>Los talleres, estaciones ITV, reservas y precios que aparecen en la app son <strong>de ejemplo</strong>, para la demostración. No son ofertas reales ni generan ninguna cita.</li>
+   <li>Los talleres y estaciones ITV que aparecen en la app <strong>proceden de OpenStreetMap</strong>, un mapa que mantienen sus colaboradores: puede haber datos incompletos o desactualizados. No son talleres asociados ni recomendados por MotoAlDía. La app no reserva citas: la cita, el precio y el plazo los confirmas tú con ellos.</li>
    <li>El titular procura que la web funcione correctamente, pero no garantiza que esté siempre disponible ni libre de errores, y no responde de los daños que se deriven de decisiones tomadas solo a partir de la información orientativa de la app, en la medida en que lo permita la ley.</li>
   </ul>
 
@@ -139,7 +140,7 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
 
   <h3>Los datos que introduces en la app se quedan en tu navegador</h3>
   <p>Cuando usas MotoAlDía puedes introducir la matrícula, el nombre, el tipo, el uso y los kilómetros de tus motos, las fechas de ITV, seguro y revisión, las comprobaciones marcadas antes de la ITV y el historial de arreglos con sus fechas, kilómetros, costes y notas.</p>
-  <p>Todo eso se guarda <strong>únicamente en el almacenamiento local (<code>localStorage</code>) de tu navegador</strong>, en tu dispositivo, bajo la clave <code>motoaldia:v1</code>. La app guarda además la clave <code>motoaldia:intro</code> para recordar que ya viste la presentación inicial. <strong>Estos datos no se envían a ningún servidor de MotoAlDía</strong> y el titular no tiene acceso a ellos.</p>
+  <p>Todo eso se guarda <strong>únicamente en el almacenamiento local (<code>localStorage</code>) de tu navegador</strong>, en tu dispositivo, bajo la clave <code>motoaldia:v1</code>. También se guardan ahí tu perfil de piloto, tu avatar, tus medallas, tus puntuaciones del juego y un recuento de las funciones que usas. La app guarda además unas claves pequeñas para recordar que ya viste la presentación y la guía de uso, y si ya te enseñó cómo instalarla (están en la <a href="#cookies">política de cookies</a>). <strong>Estos datos no se envían a ningún servidor de MotoAlDía</strong> y el titular no tiene acceso a ellos.</p>
   <p>Consecuencias prácticas:</p>
   <ul>
    <li>Si cambias de navegador o de dispositivo, no verás tus datos.</li>
@@ -152,7 +153,8 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
   <ul>
    <li><strong>GitHub Pages (GitHub, Inc., Estados Unidos)</strong>, el servicio que aloja la web. Sirve la página y el archivo <code>models.json</code> con el listado de modelos, que la app descarga del mismo sitio web. GitHub puede registrar la dirección IP de los visitantes por motivos de seguridad y funcionamiento del servicio. Actúa como <mark>[encargado del tratamiento / tercero: revisar calificación con el abogado]</mark>.</li>
    <li><strong>Google Fonts (Google)</strong>. La web carga las tipografías Barlow y Barlow Condensed desde los servidores de Google (<code>fonts.googleapis.com</code> y <code>fonts.gstatic.com</code>). Por eso <strong>Google recibe la dirección IP de tu dispositivo</strong> al cargar la página. <mark>[Calificación de Google y base jurídica: revisar con el abogado; alternativa técnica: alojar las fuentes en el propio sitio]</mark>.</li>
-   <li><strong>OpenStreetMap: Overpass API y Nominatim (Fundación OpenStreetMap y operadores del servicio Overpass)</strong>. Solo si pulsas «Usar mi ubicación» o buscas por código postal o ciudad en la pestaña «Talleres», tu navegador les envía esa ubicación aproximada o el texto que escribes para encontrar talleres y estaciones ITV cercanos. MotoAlDía no guarda esa ubicación. Los datos de talleres son © colaboradores de OpenStreetMap (licencia ODbL). <mark>[Calificación como terceros y base jurídica: revisar con el abogado]</mark>.</li>
+   <li><strong>OpenStreetMap: Overpass API y Nominatim (Fundación OpenStreetMap y operadores del servicio Overpass)</strong>. Solo si pulsas «Usar mi ubicación» o buscas por código postal o ciudad en la pestaña «Talleres», tu navegador les envía datos para encontrar talleres y estaciones ITV cercanos: el código postal o la ciudad que escribes va a Nominatim, y las coordenadas de ese lugar, o las que da tu dispositivo si usas tu ubicación, van a Overpass. MotoAlDía no guarda esa ubicación. Los datos de talleres son © colaboradores de OpenStreetMap (licencia ODbL). <mark>[Calificación como terceros y base jurídica: revisar con el abogado]</mark>.</li>
+   <li><strong>Google Maps, el buscador de Google y WhatsApp</strong>. Solo si pulsas sus botones en la pestaña «Talleres». El enlace a Google Maps lleva la búsqueda y las coordenadas de la zona buscada (las de tu ubicación, si la has usado) o las del taller elegido; el de «Buscar teléfono», el nombre del taller y su dirección o la zona. El de WhatsApp abre un mensaje para el taller ya escrito con el modelo o el nombre de tu moto y, según lo que pidas, sus kilómetros o su matrícula: puedes cambiarlo antes de enviarlo.</li>
    <li><strong>Umami Cloud (Umami Software, Inc.), con los datos alojados en la Unión Europea</strong>. Lo usamos para contar visitas y saber qué funciones de la app se usan (por ejemplo, cuántas personas crean un perfil, añaden una moto o apuntan un arreglo). <strong>No usa cookies ni identificadores guardados en tu dispositivo</strong> y no permite saber quién eres: solo recibimos cifras agregadas (número de visitas, páginas, país, tipo de navegador y dispositivo, web de procedencia y recuentos de acciones). No enviamos tu matrícula, tus fechas, tu nombre de piloto ni tus notas. <mark>[Calificación de Umami como encargado del tratamiento y base jurídica (interés legítimo en medir y mejorar el servicio): revisar con el abogado]</mark>.</li>
   </ul>
   <p>La app <strong>no usa herramientas de publicidad, píxeles de seguimiento ni redes sociales</strong>, y no hace otras peticiones de red que las indicadas.</p>
@@ -181,14 +183,17 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
 
   <h3>Qué usa hoy MotoAlDía</h3>
   <p>MotoAlDía <strong>no instala cookies propias</strong> y no usa cookies de <strong>publicidad</strong>, propias ni de terceros. Para las estadísticas de uso usamos <strong>Umami</strong>, que <strong>funciona sin cookies</strong> y sin guardar nada en tu dispositivo; solo da cifras agregadas y anónimas <mark>[confirmar con el abogado que no requiere consentimiento]</mark>.</p>
-  <p>La app solo usa el <strong>almacenamiento local</strong> del navegador para guardar los datos que tú introduces y para recordar que ya viste la presentación. Es almacenamiento <strong>técnico y necesario</strong> para prestar la función que tú pides (guardar tu moto y tus fechas sin crear una cuenta), por lo que <strong>está exento de consentimiento</strong> <mark>[confirmar con el abogado, en particular para <code>motoaldia:intro</code>]</mark>. Por eso la web no muestra un banner de cookies.</p>
+  <p>La app solo usa el <strong>almacenamiento local</strong> del navegador para guardar los datos que tú introduces y para recordar que ya viste la presentación, la guía de uso y el aviso para instalarla. Es almacenamiento <strong>técnico y necesario</strong> para prestar la función que tú pides (guardar tu moto y tus fechas sin crear una cuenta), por lo que <strong>está exento de consentimiento</strong> <mark>[confirmar con el abogado, en particular para <code>motoaldia:intro</code>, <code>motoaldia:tour</code>, <code>motoaldia:a2hs</code>, <code>ma-app</code> y el recuento de uso]</mark>. Por eso la web no muestra un banner de cookies.</p>
 
   <div class="tw">
   <table class="st">
    <thead><tr><th scope="col">Nombre</th><th scope="col">Tipo</th><th scope="col">Finalidad</th><th scope="col">Duración</th></tr></thead>
    <tbody>
-    <tr><td data-l="Nombre"><code>motoaldia:v1</code></td><td data-l="Tipo">Almacenamiento local (<code>localStorage</code>), propio, técnico</td><td data-l="Finalidad">Guardar tus motos, matrículas, fechas, kilómetros, comprobaciones de la ITV, historial y costes, y la moto y pestaña seleccionadas</td><td data-l="Duración">Hasta que lo borres</td></tr>
-    <tr><td data-l="Nombre"><code>motoaldia:intro</code></td><td data-l="Tipo">Almacenamiento local (<code>localStorage</code>), propio, técnico</td><td data-l="Finalidad">Recordar que ya viste la presentación inicial para no repetirla</td><td data-l="Duración">Hasta que lo borres</td></tr>
+    <tr><td data-l="Nombre"><code>motoaldia:v1</code></td><td data-l="Tipo"><span>Almacenamiento local (<code>localStorage</code>), propio, técnico</span></td><td data-l="Finalidad">Guardar tus motos, matrículas, fechas, kilómetros, comprobaciones de la ITV, historial y costes, tu perfil, avatar, medallas y puntuaciones del juego, un recuento de uso de la app, y la moto y pestaña seleccionadas</td><td data-l="Duración">Hasta que lo borres</td></tr>
+    <tr><td data-l="Nombre"><code>motoaldia:intro</code></td><td data-l="Tipo"><span>Almacenamiento local (<code>localStorage</code>), propio, técnico</span></td><td data-l="Finalidad">Recordar que ya viste la presentación inicial para no repetirla</td><td data-l="Duración">Hasta que lo borres</td></tr>
+    <tr><td data-l="Nombre"><code>motoaldia:tour</code></td><td data-l="Tipo"><span>Almacenamiento local (<code>localStorage</code>), propio, técnico</span></td><td data-l="Finalidad">Recordar que ya viste la guía de uso para no repetirla</td><td data-l="Duración">Hasta que lo borres</td></tr>
+    <tr><td data-l="Nombre"><code>motoaldia:a2hs</code></td><td data-l="Tipo"><span>Almacenamiento local (<code>localStorage</code>), propio, técnico</span></td><td data-l="Finalidad">Recordar si ya te enseñamos cómo instalar la app, o si la instalaste, para no insistir</td><td data-l="Duración">Hasta que lo borres</td></tr>
+    <tr><td data-l="Nombre"><code>ma-app</code></td><td data-l="Tipo"><span>Almacenamiento de sesión (<code>sessionStorage</code>), propio, técnico</span></td><td data-l="Finalidad">Contar una sola vez por sesión que abres MotoAlDía como app instalada</td><td data-l="Duración">Hasta que cierres la app</td></tr>
    </tbody>
   </table>
   </div>
@@ -207,16 +212,14 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
  <!-- ============ 4. AFILIACIÓN ============ -->
  <section class="card" id="afiliacion" aria-labelledby="h-afil">
   <h2 id="h-afil">4. Aviso de afiliación</h2>
-  <p><strong>Hoy MotoAlDía no tiene enlaces de afiliación activos.</strong> La sección «Tienda» de la app está marcada como «Muy pronto» y solo muestra consejos sobre qué buscar en cada producto, sin enlaces a tiendas ni botones de compra.</p>
   <p>MotoAlDía incluye <strong>enlaces de afiliación</strong> de tiendas (a través de Awin y del Programa de Afiliados de Amazon). Si compras a través de uno de esos enlaces, MotoAlDía puede recibir una <strong>comisión, sin coste extra para ti</strong>: pagas el mismo precio. Los enlaces están marcados como «Enlace de afiliado».</p>
   <p><strong>Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</strong></p>
   <ul>
    <li>Las recomendaciones <strong>no dependen de la comisión</strong>. <mark>[Describir cómo se ordenan los productos («por recomendación» o «por precio») y qué criterios se usan]</mark>.</li>
-   <li>Los enlaces de afiliación <strong>se identificarán</strong> como tales junto al propio enlace.</li>
+   <li>Los enlaces de afiliación <strong>se identifican</strong> como tales junto al propio enlace.</li>
    <li>Si los enlaces usan cookies u otras tecnologías de seguimiento, se pedirá tu consentimiento antes (consulta la <a href="#cookies">política de cookies</a>).</li>
   </ul>
-  <p><mark>[Si se activa Amazon Afiliados, incluir aquí la declaración exigida por su acuerdo de operación]</mark></p>
-  <p><mark>[Cuando se activen, enumerar aquí los programas de afiliación en los que participa MotoAlDía]</mark></p>
+  <p><strong>Programas en los que participa hoy:</strong> el Programa de Afiliados de Amazon y, a través de Awin, tiendas de neumáticos. La lista puede cambiar.</p>
   <a class="top-link" href="#indice">↑ Volver al índice</a>
  </section>
 
@@ -236,8 +239,12 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
   <h3>Tu responsabilidad</h3>
   <p>Tú eres responsable de verificar las fechas de la <strong>ITV</strong>, la vigencia de tu <strong>seguro</strong> y el <strong>mantenimiento</strong> de tu moto con las fuentes oficiales (por ejemplo, la DGT, tu estación ITV o tu aseguradora), con tu póliza y con el manual del fabricante. Tú eres también responsable de los datos que introduces y de guardar una copia si te interesan, ya que se guardan solo en tu navegador.</p>
 
-  <h3>Funciones de demostración</h3>
-  <p>Algunas funciones son una demostración y están marcadas como tales: la moto de ejemplo, los talleres y estaciones ITV, las reservas («Reserva de prueba») y los precios de ejemplo de la pestaña «Talleres», y la «Tienda», que está en «Muy pronto». No generan citas, compras ni compromisos de ningún tipo.</p>
+  <h3>Moto de ejemplo</h3>
+  <p>La moto de ejemplo es una demostración con datos inventados y está marcada como tal.</p>
+
+  <h3>Talleres y Tienda</h3>
+  <p>La pestaña «Talleres» muestra talleres y estaciones ITV de OpenStreetMap y te da enlaces para llamar, escribir por WhatsApp, ver su web o abrir Google Maps. La app no reserva la cita: la pides tú directamente.</p>
+  <p>La «Tienda» enlaza a Amazon y, en neumáticos, también a una tienda especializada. La compra se hace en la web de cada tienda, no en MotoAlDía. Comprueba siempre que el producto sea compatible con tu moto.</p>
 
   <h3>Uso correcto</h3>
   <p>Te comprometes a no usar la web para fines ilícitos ni de forma que pueda dañarla o impedir su funcionamiento.</p>
@@ -252,6 +259,6 @@ footer{color:var(--mute);font-size:14px;text-align:center;padding:8px 16px 32px}
 
  <p><a class="back" href="index.html">← Volver a la app</a></p>
 </div>
-<footer>MotoAlDía · Borrador de textos legales · Última actualización: <mark>[fecha]</mark></footer>
+<footer>MotoAlDía · Borrador de textos legales · Última actualización: 15 de diciembre de 2026</footer>
 </body>
 </html>

@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados por Sara en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión e invernaje: 15-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -20,6 +20,14 @@ const F = {
   yx300: ['Yamaha: manual del propietario XMAX 250/300 Tech Max (2023), en español', 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/Scooters/PBMKF8199SAS.pdf'],
   kag: ['Kymco Italia: manual del propietario Agility S 125i/150i/200 (2023), en italiano', 'https://kymco.it/media/schede/allegati/AGILITY%20S%20125i%20E5/manuale.pdf'],
   pmant: ['Piaggio España: mantenimiento programado', 'https://www.piaggio.com/es_ES/servicios-posventa/mantenimiento-programado/'],
+  // Presión de neumáticos
+  michUK: ['Michelin Reino Unido: preguntas frecuentes sobre neumáticos de moto (en inglés)', 'https://michelin.co.uk/faq-motorbike'],
+  michCA: ['Michelin Canadá: cómo comprobar la presión de los neumáticos de moto (en inglés)', 'https://www.michelin.ca/en/motorcycle/tips-and-advice/advice-motorcycle/tips-to-take-care-of-motorcycle-tires/check-your-tire-pressure'],
+  rgv: ['Real Decreto 2822/1998, Reglamento General de Vehículos (texto consolidado, BOE): artículo 12 y anexo VII', 'https://boe.es/buscar/pdf/1999/BOE-A-1999-1826-consolidado.pdf'],
+  // Invernaje y seguro
+  hcb125: ['Honda España: manual del propietario CB125R (CBF125NA, 2018), en español', 'https://motos.honda.es/wp-content/uploads/manuales/2018CB125R-35K98B000.pdf'],
+  lrc: ['Real Decreto Legislativo 8/2004, Ley sobre responsabilidad civil y seguro en la circulación de vehículos a motor (texto consolidado, BOE): artículo 2', 'https://www.boe.es/buscar/act.php?id=BOE-A-2004-18911'],
+  baja: ['DGT: baja temporal de un vehículo', 'https://www.dgt.es/nuestros-servicios/tu-vehiculo/no-vas-a-usar-tu-vehiculo/baja-temporal/'],
 };
 
 export function buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch }) {
@@ -159,7 +167,7 @@ ${list(a1)}
   });
 
   // ---------- Guía 3: rodaje ----------
-  // Datos de los manuales oficiales leídos por Sara (14-12-2026). Páginas: numeración impresa.
+  // Datos de los manuales oficiales leídos (14-12-2026). Páginas: numeración impresa.
   const src = (k, pag) => `<br><a class="n" href="${esc(F[k][1])}" rel="noopener" target="_blank">Manual, ${esc(pag)}</a>`;
   const oilAmz = amazonSearch ? amazonSearch('aceite moto 4 tiempos') : '';
   const affOil = /[?&]tag=motoaldia-21(&|$)/.test(oilAmz) ? `<h3>Aceite para el primer cambio</h3>
@@ -220,11 +228,195 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
     cta: cta('Que no se te pase la primera revisión: MotoAlDía te avisa — gratis, sin registro', 'Apunta la fecha de tu primera revisión y la app te la recuerda. También la ITV y el seguro.'),
   });
 
-  const guias = [itv, a2, rodaje];
+  // ---------- Guía 4: presión de los neumáticos ----------
+  // Presiones leídas en los manuales oficiales (15-12-2026). Páginas: numeración impresa.
+  // Sin mínimo legal de dibujo para motos: el anexo VII del RGV solo da cifras para categorías M, N y O.
+  const amzBtn = (q, txt, o2, cat = 'neum') => {
+    const u = amazonSearch ? amazonSearch(q) : '';
+    return /[?&]tag=motoaldia-21(&|$)/.test(u) ? `<a class="btn${o2 ? ' o2' : ''}" href="${esc(u)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="${cat}">${esc(txt)}</a>` : '';
+  };
+  const gaugeBtns = amzBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon', true) + amzBtn('inflador portatil neumaticos moto', 'Buscar inflador portátil en Amazon', true);
+  const affGauge = gaugeBtns ? `<h3>Para medirla en casa</h3>
+<p>Con un manómetro la mides en frío, sin tener que rodar hasta la gasolinera. Un inflador portátil te permite, además, añadir el aire que falte. Comprueba que sirve para la válvula de tu moto y que marca en la unidad de tu manual (bar, kPa o psi).</p>
+<p class="aff">${gaugeBtns}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const presion = guia({
+    slug: 'presion-neumaticos-moto', published: '2026-12-15', modified: '2026-12-15', checked: '15 de diciembre de 2026',
+    fuentesNota: 'Presiones y consejos comprobados en los manuales y en las webs de los fabricantes el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
+    h1: 'Presión de los neumáticos de la moto',
+    title: 'Presión de los neumáticos de la moto: guía | MotoAlDía',
+    desc: 'Dónde mirar la presión de los neumáticos de tu moto, cómo medirla en frío, cada cuánto, qué cambia con pasajero y ejemplos de Honda, Yamaha y Kymco.',
+    intro: 'Dónde mirarla, cómo medirla en frío, cada cuánto y qué cambia con pasajero.',
+    lead: '<b>Respuesta corta:</b> la presión correcta es la que dice <b>el manual de tu moto o su pegatina</b>, no la máxima que pone en el flanco del neumático. Mídela <b>en frío</b> y mírala a menudo: Honda pide hacerlo al menos una vez al mes y Michelin, cada dos semanas. No hay una cifra que valga para todas las motos, y en muchas cambia si llevas pasajero.',
+    body: `<section aria-labelledby="s-donde"><h2 id="s-donde">Dónde se mira la presión correcta</h2>
+<ul><li><b>En el manual de la moto.</b> Busca «presión de los neumáticos» en el índice o en la tabla de especificaciones.</li>
+<li><b>En la pegatina de la moto,</b> si la lleva. En la Honda PCX125, por ejemplo, la etiqueta de los neumáticos trae la presión en frío para ir solo y con pasajero.</li></ul>
+<p><b>La cifra del flanco no es la tuya.</b> El máximo grabado en el neumático indica lo que aguanta con la carga máxima, no la presión a la que debes rodar. Michelin avisa de que no hay que usarlo como presión de uso en carretera.</p>
+<p class="n">Fuentes: ${ext('michUK')} y ${ext('michCA')}.</p></section>
+<section aria-labelledby="s-ej"><h2 id="s-ej">Ejemplos de manuales oficiales</h2>
+<p>Presión en frío, en bar: <b>delante / detrás</b>.</p>
+<div class="tw"><table><thead><tr><th scope="col">Moto</th><th scope="col">Solo</th><th scope="col">Con pasajero</th></tr></thead><tbody>
+<tr><td>Honda PCX125 (2024)${src('hpcx', 'p. 9 y 161')}</td><td>2,00 /&nbsp;2,25</td><td>2,00 /&nbsp;2,50</td></tr>
+<tr><td>Honda Forza 350 (2021)${src('hforza', 'p. 9 y 150')}</td><td>2,00 /&nbsp;2,25</td><td>2,00 /&nbsp;2,25</td></tr>
+<tr><td>Yamaha XMAX 250/300 Tech Max (2023)${src('yx300', 'p. 8-19')}</td><td>2,00 /&nbsp;2,25</td><td>2,00 /&nbsp;2,25</td></tr>
+<tr><td>Kymco Agility S 125 (2023, Kymco Italia)${src('kag', 'p. 64')}</td><td>1,50 /&nbsp;2,00</td><td>1,75 /&nbsp;2,25</td></tr>
+</tbody></table></div>
+<p class="n">Honda y Yamaha la dan en kPa: 100 kPa son 1 bar. Son ejemplos de esos modelos y años: no los uses para otra moto, aunque se parezca. El manual de la Forza 350 es la edición europea en inglés y el de Kymco, de Kymco Italia.</p></section>
+<section aria-labelledby="s-frio"><h2 id="s-frio">Mídela siempre en frío</h2>
+<p>Al rodar, el neumático se calienta y la presión sube. Por eso las cifras del manual son en frío. Para Michelin, está frío si la moto lleva <b>al menos 2 horas parada</b> (en sus preguntas frecuentes habla de 3 horas, o de menos de 5 km a baja velocidad).</p>
+<p><b>No quites aire a un neumático caliente</b> para que cuadre con el manual: cuando se enfríe, se quedará bajo.</p>
+<p class="n">Fuentes: ${ext('michCA')} y ${ext('michUK')}.</p></section>
+<section aria-labelledby="s-cada"><h2 id="s-cada">Cada cuánto se mira</h2>
+<p>No todos dicen lo mismo:</p>
+<ul><li><b>Honda</b> (PCX125 y Forza 350): al menos una vez al mes, o cuando veas el neumático bajo.${src('hpcx', 'PCX125, p. 97')}${src('hforza', 'Forza 350, p. 89')}</li>
+<li><b>Yamaha</b> (XMAX 250/300): antes de cada uso.${src('yx300', 'p. 8-18')}</li>
+<li><b>Michelin:</b> cada dos semanas, y más a menudo en viajes largos.<br><a class="n" href="${esc(F.michUK[1])}" rel="noopener" target="_blank">Michelin, preguntas frecuentes</a></li></ul>
+<p>Si quieres algo fácil de recordar: cada dos semanas y siempre antes de un viaje. Si tu manual pide más, hazle caso.</p></section>
+<section aria-labelledby="s-carga"><h2 id="s-carga">Con pasajero o equipaje</h2>
+<p>Mira si tu manual da otra cifra para ir con pasajero. En la PCX125 solo sube la rueda trasera; en la Agility S 125 suben las dos; en la Forza 350 y en la XMAX 250/300 no cambia ninguna.</p>
+<p>Si la cambias para ir acompañado, vuelve a la de ir solo después. Y no pases de la carga máxima de tu moto: en la PCX125 son 180 kg, con piloto, pasajero, equipaje y accesorios.${src('hpcx', 'p. 160')}</p></section>
+<section aria-labelledby="s-sen"><h2 id="s-sen">Señales de que algo no va bien</h2>
+<ul><li><b>Presión baja:</b> la moto va torpe e imprecisa y agarra menos en las curvas. El neumático se gasta antes y de forma irregular, y puede dañarse sin remedio.</li>
+<li><b>Presión alta:</b> la moto va dura y nerviosa, y también pierde agarre.</li></ul>
+<p>A simple vista no siempre se nota: lo fiable es el manómetro. Si una rueda pierde aire una y otra vez, busca un clavo, un corte o un bulto, y llévala al taller.</p>
+<p class="n">Fuentes: ${ext('michCA')} y ${ext('michUK')}.</p></section>
+<section aria-labelledby="s-paso"><h2 id="s-paso">Cómo inflar, paso a paso</h2>
+<ol><li>Mira en el manual o en la pegatina la presión de cada rueda: la de delante y la de detrás suelen ser distintas.</li>
+<li>Con la moto parada y los neumáticos fríos, quita el tapón de la válvula.</li>
+<li>Encaja el manómetro recto en la válvula y lee la cifra. Si oyes que se escapa aire, recolócalo.</li>
+<li>Si falta, añade aire poco a poco y vuelve a medir. Si sobra y la rueda está fría, suelta un poco.</li>
+<li>Pon otra vez el tapón de la válvula.</li>
+<li>Repite con la otra rueda y, de paso, busca clavos, cortes o bultos.</li></ol>
+<p class="n">¿Vas a la gasolinera? Ve a una cercana y mide al llegar, antes de que se calienten.</p>
+${affGauge}</section>
+<section aria-labelledby="s-itv"><h2 id="s-itv">El dibujo y la ITV</h2>
+<p>Aquí circula mucho la cifra de 1,6 mm. En la norma española, el anexo VII del Reglamento General de Vehículos <b>no da ninguna cifra de profundidad para motos</b>: los 1,6 mm que aparecen son para otros vehículos, como los turismos. Lo que pide el Reglamento (artículo 12) es que haya dibujo en las ranuras principales.</p>
+<p>Eso no quiere decir que debas apurar. Cambia el neumático antes:</p>
+<ul><li><b>Si se ven los testigos de desgaste (TWI),</b> Honda pide cambiarlo de inmediato.${src('hpcx', 'PCX125, p. 98')}</li>
+<li><b>Si llegas al mínimo que marca tu manual.</b> En la XMAX 250/300 es 1,6 mm en las dos ruedas; en la Forza 350, 1,5 mm delante y 2,0 mm detrás. Son límites del fabricante, no de la ley española.${src('yx300', 'XMAX 250/300, p. 8-19')}${src('hforza', 'Forza 350, p. 150')}</li></ul>
+<p class="n">Más sobre la inspección en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Medidas de neumáticos, aceite y mantenimiento de algunos modelos muy matriculados:</p>
+${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax125', 'yamaha-nmax125', 'yamaha-mt07']))}
+<p class="n">Ojo: la presión de la tabla es de la XMAX 250/300, no de la XMAX 125. <a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué presión llevan los neumáticos de una moto?', 'La que diga el manual de tu moto o su pegatina: cambia según el modelo. Por ejemplo, en frío y yendo solo, la Honda PCX125 (2024) lleva 2,00 bar delante y 2,25 bar detrás, y la Kymco Agility S 125 (2023), 1,50 y 2,00 bar.'],
+      ['¿Puedo usar la presión que pone en el flanco del neumático?', 'No. Esa cifra es el máximo del neumático, no la presión de uso. Usa la del manual o la de la pegatina de la moto.'],
+      ['¿Cada cuánto hay que mirar la presión de la moto?', 'Depende de a quién preguntes: Honda dice al menos una vez al mes, Michelin cada dos semanas y Yamaha, en la XMAX 250/300, antes de cada uso. Mira qué pide tu manual y revísala siempre antes de un viaje.'],
+      ['¿Se mide la presión en frío o en caliente?', 'En frío. Para Michelin, eso es con la moto parada al menos 2 horas. Si la mides en caliente saldrá más alta: no quites aire para cuadrarla.'],
+      ['¿Hay que subir la presión si llevo pasajero?', 'Solo si lo dice tu manual. En la Honda PCX125 la trasera pasa de 2,25 a 2,50 bar; en la Honda Forza 350 y en la Yamaha XMAX 250/300 no cambia.'],
+      ['¿Cuál es la profundidad mínima del dibujo en una moto para la ITV?', 'El anexo VII del Reglamento General de Vehículos no da ninguna cifra de profundidad para motos; el artículo 12 pide que haya dibujo en las ranuras principales. No apures: cámbiala cuando se vean los testigos de desgaste o llegues al mínimo de tu manual.'],
+    ],
+    fuentes: ['hpcx', 'hforza', 'yx300', 'kag', 'michUK', 'michCA', 'rgv'],
+    cta: cta('Lleva al día los neumáticos de tu moto en MotoAlDía — gratis, sin registro', 'Apunta tus revisiones y guarda el historial de tu moto en el móvil. También te avisa de la ITV y del seguro.'),
+  });
+
+  // ---------- Guía 5: invernaje ----------
+  // Apartados de almacenamiento leídos en los manuales oficiales (15-12-2026). Páginas: numeración impresa.
+  // Kymco no tiene apartado de almacenamiento: solo habla de la batería (p. 77) y del control general (p. 66).
+  // Seguro: RDL 8/2004, art. 2.1 y 2.8.a (redacción de la Ley 5/2025) y página de baja temporal de la DGT.
+  const chargerBtn = amzBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon', true, 'bateria');
+  const affCharger = chargerBtn ? `<h3>Si quieres cargarla en casa</h3>
+<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya. La de la XMAX 250/300, por ejemplo, es sellada (VRLA), y Yamaha avisa de que un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28 y 9-5')}</p>
+<p class="aff">${chargerBtn}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. Como afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const invernaje = guia({
+    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-15', checked: '15 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en los manuales oficiales, el BOE y la DGT el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
+    h1: 'Cómo guardar la moto en invierno y volver a arrancarla',
+    title: 'Cómo guardar la moto en invierno | MotoAlDía',
+    desc: 'Guarda la moto o el scooter en invierno sin sustos: batería, gasolina, neumáticos y funda según Honda, Yamaha y Kymco, y qué mirar antes de volver a rodar.',
+    intro: 'Batería, gasolina, neumáticos y funda, y qué mirar antes de volver a rodar.',
+    lead: '<b>Respuesta corta:</b> guárdala <b>limpia y seca</b>, en un sitio fresco, seco y ventilado. <b>Desmonta la batería</b> y mantenla cargada, o al menos desconecta el polo negativo. Revisa la presión y, si puedes, deja las <b>ruedas sin tocar el suelo</b>. Antes de volver a rodar, haz una revisión completa. Y ojo: aunque no la muevas, <b>el seguro sigue siendo obligatorio</b>, salvo que la des de baja.',
+    body: `<section aria-labelledby="s-fab"><h2 id="s-fab">Qué dice cada manual</h2>
+<div class="tw"><table><thead><tr><th scope="col">Manual</th><th scope="col">Batería</th><th scope="col" style="width:42%">Gasolina y ruedas</th></tr></thead><tbody>
+<tr><td>Honda PCX125 (2024)${src('hpcx', 'p. 154')}</td><td>Fuera y cargada; si se queda, sin el cable negativo</td><td><b>Gasolina:</b> no lo indica.<br><b>Ruedas:</b> las dos en el aire</td></tr>
+<tr><td>Honda Forza 350 (2021)${src('hforza', 'p. 143')}</td><td>Igual que la PCX125</td><td><b>Gasolina:</b> no lo indica.<br><b>Ruedas:</b> las dos en el aire</td></tr>
+<tr><td>Yamaha XMAX 400 (2018)${src('yx400', 'p. 7-30, 7-31 y 8-4')}</td><td>Fuera y cargada si para más de un mes</td><td><b>Gasolina:</b> depósito lleno y estabilizador.<br><b>Ruedas:</b> en el aire, o girarlas un poco cada mes</td></tr>
+<tr><td>Yamaha XMAX 250/300 (2023)${src('yx300', 'p. 8-28, 9-4 y 9-5')}</td><td>Fuera y cargada, o con cargador de mantenimiento</td><td><b>Gasolina:</b> depósito lleno y estabilizador.<br><b>Ruedas:</b> en el aire, o girarlas un poco cada mes</td></tr>
+<tr><td>Kymco Agility S 125 (2023, Kymco Italia)${src('kag', 'p. 77')}</td><td>Fuera si para más de 15 días; si se queda, sin el cable negativo</td><td>No lo indica</td></tr>
+</tbody></table></div>
+<p class="n">El manual de la Forza 350 es la edición europea en inglés. El de Kymco es de Kymco Italia, en italiano, y no tiene un apartado propio para guardar la moto: solo habla de la batería y de revisarla a la vuelta.</p></section>
+<section aria-labelledby="s-paso"><h2 id="s-paso">Antes de guardarla, paso a paso</h2>
+<ol><li><b>Arregla lo pendiente.</b> Yamaha pide hacer las reparaciones antes de guardarla, no después.${src('yx300', 'XMAX 250/300, p. 9-4')}</li>
+<li><b>Lávala y sécala.</b> Agua a baja presión, sin apuntar al filtro de aire, al silenciador ni a la parte eléctrica. Honda pide además encerar la pintura (menos la mate) y poner aceite antióxido en los cromados.${src('hpcx', 'PCX125, p. 150 a 154')}</li>
+<li><b>Prepara la gasolina.</b> Te lo contamos más abajo.</li>
+<li><b>Revisa la presión</b> y levanta la moto, si puedes hacerlo con seguridad.</li>
+<li><b>Saca la batería</b> o desconecta el negativo.</li>
+<li><b>Tápala cuando esté fría.</b> Espera a que se enfríen el motor y el escape, y usa una funda que transpire.</li></ol>
+<p><b>¿Dónde?</b> En un lugar fresco y seco. Yamaha avisa de que un sitio mal ventilado, o taparla mojada, trae humedad y óxido. Evita también los sótanos húmedos, los establos y los sitios con productos químicos fuertes.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-4')}</p>
+<p>Si duerme en la calle, Honda recomienda una funda que la cubra entera.${src('hpcx', 'PCX125, p. 154')}</p></section>
+<section aria-labelledby="s-bat"><h2 id="s-bat">La batería: lo primero que se queja</h2>
+<p>Parada, se va descargando sola. Y una batería que se queda descargada puede estropearse para siempre.${src('yx300', 'XMAX 250/300, p. 8-28')}</p>
+<ul><li><b>Cuándo sacarla.</b> Aquí no coinciden: Kymco dice a partir de 15 días sin usar la moto; Yamaha, de un mes. Honda no da cifra: habla de un periodo largo.</li>
+<li><b>Cómo guardarla.</b> Cargada del todo, en un lugar fresco. Honda pide que esté a la sombra y bien ventilado. Yamaha, que no baje de 0 °C ni pase de 30 °C.</li>
+<li><b>Cada cuánto cargarla.</b> Una vez al mes, según Kymco y el apartado de almacenamiento de Yamaha.</li>
+<li><b>Qué cable va primero.</b> Al desmontarla, el negativo. Al montarla, el positivo.${src('yx300', 'XMAX 250/300, p. 8-28')}${src('kag', 'Agility S 125, p. 75 y 76')}</li></ul>
+<p><b>No uses un cargador de coche.</b> Honda avisa de que puede sobrecalentar la batería y dañarla, y pide sacarla de la moto antes de cargarla.${src('hpcx', 'PCX125, p. 141')}</p>
+${affCharger}</section>
+<section aria-labelledby="s-gas"><h2 id="s-gas">La gasolina: ¿depósito lleno o vacío?</h2>
+<p><b>Lleno, según Yamaha,</b> y con estabilizador de gasolina. Así se evita que el depósito se oxide y que la gasolina se estropee.${src('yx400', 'XMAX 400, p. 8-4')}</p>
+<p>En la XMAX 250/300, después de echar el estabilizador hay que dejar el motor en marcha 5 minutos. Hazlo al aire libre.${src('yx300', 'p. 9-4')}</p>
+<p>En los manuales de Honda y Kymco de la tabla no hemos encontrado qué hacer con el depósito al guardarla. Honda sí avisa de no usar gasolina pasada o sucia.${src('hpcx', 'PCX125, p. 15')}</p></section>
+<section aria-labelledby="s-rue"><h2 id="s-rue">Los neumáticos</h2>
+<p>Con la moto quieta durante meses, el peso cae siempre en el mismo punto de la goma. Por eso conviene dejar las dos ruedas en el aire, como piden Honda y Yamaha. En la PCX125 se hace con el caballete central y un taco.${src('hpcx', 'PCX125, p. 154')}</p>
+<p><b>¿No puedes levantarla?</b> Yamaha da una alternativa fácil: gira un poco las ruedas una vez al mes.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-4')}</p>
+<p>Deja la presión en la cifra de tu manual. Si dudas, mira la <a href="/guias/presion-neumaticos-moto/">guía de la presión de los neumáticos</a>.</p></section>
+<section aria-labelledby="s-cad"><h2 id="s-cad">Si tu moto lleva cadena</h2>
+<p>Los scooters de la tabla no llevan cadena, pero muchas motos con marchas sí. En la CB125R, Honda pide <b>lubricar la cadena</b> antes de guardarla, después de lavar la moto.${src('hcb125', 'CB125R, p. 124')}</p>
+<p>Límpiala con un producto para cadenas con juntas tóricas y engrásala con un lubricante específico. Nada de agua a presión, cepillos de alambre ni disolventes. Y que no caiga grasa en los frenos ni en los neumáticos.${src('hcb125', 'CB125R, p. 62')}</p></section>
+<section aria-labelledby="s-tal"><h2 id="s-tal">Dos pasos extra de Yamaha</h2>
+<ul><li><b>Tapar el escape</b> con una bolsa de plástico, para que no entre humedad. Hazlo en frío y déjate una nota a la vista para quitarla antes de arrancar.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-5')}</li>
+<li><b>Proteger el motor por dentro</b> con un poco de aceite por el hueco de la bujía. Si no lo has hecho nunca, déjaselo al taller: el manual avisa del riesgo de chispas y lesiones si no se hace bien.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-4')}</li></ul></section>
+<section aria-labelledby="s-seg"><h2 id="s-seg">Por tu seguridad</h2>
+<ul><li><b>No arranques la moto en un garaje cerrado.</b> El escape suelta monóxido de carbono: no se ve, no huele y puede matar. Yamaha avisa de que abrir puertas o ventanas no basta.${src('hpcx', 'PCX125, p. 4 y 5')}${src('yx300', 'XMAX 250/300, p. 1-2 y 1-3')}</li>
+<li><b>La gasolina arde y explota con facilidad.</b> Manéjala al aire libre, con el motor parado y lejos de chispas, llamas y calor. Limpia enseguida lo que se derrame.${src('hpcx', 'PCX125, p. 15 y 78')}</li>
+<li><b>La batería suelta hidrógeno, que es explosivo, y lleva ácido.</b> Cárgala en un sitio ventilado, sin chispas ni cigarrillos cerca, y lejos de los niños.${src('yx400', 'XMAX 400, p. 7-30 y 7-31')}</li></ul></section>
+<section aria-labelledby="s-des"><h2 id="s-des">Despierta tu moto: antes de volver a rodar</h2>
+<p>Honda pide revisar todo lo que marca el programa de mantenimiento, y Kymco, un control general. Esta lista te sirve de guía:${src('hpcx', 'PCX125, p. 90 y 154')}${src('kag', 'Agility S 125, p. 66')}</p>
+<ol><li><b>Quita lo que pusiste:</b> la funda, los tacos y la bolsa del escape.</li>
+<li><b>Monta la batería</b> bien cargada. Primero el positivo y después el negativo.</li>
+<li><b>Neumáticos:</b> mira su estado y ajusta la presión en frío.</li>
+<li><b>Frenos:</b> prueba que funcionan. Mira también el nivel del líquido y el desgaste de las pastillas.</li>
+<li><b>Aceite y refrigerante:</b> comprueba el nivel y busca fugas, también en el suelo.</li>
+<li><b>Gasolina:</b> que haya suficiente y no esté pasada.</li>
+<li><b>Acelerador:</b> abre suave y se cierra del todo, con el manillar en cualquier posición.</li>
+<li><b>Luces, intermitentes y bocina:</b> que funcione todo.</li>
+<li><b>Caballete lateral:</b> comprueba que corta el encendido, si tu moto lo lleva.</li>
+<li><b>Papeles:</b> seguro en vigor e <a href="/guias/itv-moto/">ITV al día</a>.</li></ol>
+<p><b>¿No arranca a la primera?</b> Tranquilo: Kymco avisa de que puede pasar tras unos días parada. Pide girar un poco el acelerador y repetir el arranque varias veces.${src('kag', 'Agility S 125, p. 42')}</p>
+<p><b>Si la batería está muerta, cárgala.</b> Honda no recomienda arrancar con pinzas desde la batería de un coche: puede dañar el sistema eléctrico.${src('hpcx', 'PCX125, p. 141')}</p>
+<p>Si algo no te cuadra, llévala al taller antes de rodar.</p></section>
+<section aria-labelledby="s-sgo"><h2 id="s-sgo">¿Y el seguro, si no la muevo?</h2>
+<p><b>Sigue siendo obligatorio.</b> La ley pide a todo propietario de un vehículo a motor con estacionamiento habitual en España que tenga un seguro y lo mantenga en vigor. Que esté parada en el garaje no es, por sí solo, una excepción.</p>
+<p>La excepción es darla de <b>baja temporal</b> (o definitiva) en la DGT y no usarla. Según la DGT:</p>
+<ul><li>No puedes circular mientras esté de baja.</li>
+<li>Tiene que estar en una propiedad privada. Si se queda en la vía pública, necesita seguro e ITV en vigor.</li>
+<li>Dura un año como máximo y se puede prorrogar. Si no la prorrogas, la moto vuelve sola a estar de alta.</li>
+<li>Guarda el justificante y llévalo a tu aseguradora para que paralice la póliza.</li>
+<li>Pide el alta antes de volver a circular.</li></ul>
+<p class="n">Fuentes: ${ext('lrc')} (apartados 1 y 8) y ${ext('baja')}.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Aceite, neumáticos y mantenimiento de algunos scooters muy matriculados:</p>
+${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax125', 'yamaha-nmax125', 'honda-forza125']))}
+<p class="n">Ojo: la tabla de arriba usa los manuales de la XMAX 400 y la XMAX 250/300, no el de la XMAX 125. <a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Hay que quitar la batería si no uso la moto en invierno?', 'Es lo que piden los manuales que hemos leído. Kymco (Agility S 125) lo dice a partir de 15 días parada y Yamaha (XMAX), a partir de un mes. Si la dejas puesta, Honda y Kymco piden desconectar el polo negativo.'],
+      ['¿Guardo la moto con el depósito lleno o vacío?', 'Yamaha pide guardarla con el depósito lleno y estabilizador de gasolina, para que el depósito no se oxide y la gasolina no se estropee. En los manuales de Honda y Kymco que hemos revisado no hemos encontrado indicaciones sobre esto.'],
+      ['¿Es buena idea arrancarla de vez en cuando en el garaje?', 'Nunca en un garaje cerrado: el monóxido de carbono del escape puede matar, y Yamaha avisa de que abrir puertas o ventanas no basta. Lo que piden los manuales para que la batería aguante es desmontarla y mantenerla cargada.'],
+      ['¿Qué hago si no puedo levantar la moto del suelo?', 'Gira un poco las ruedas una vez al mes. Es la alternativa que da Yamaha para que los neumáticos no se estropeen siempre en el mismo punto.'],
+      ['¿Necesito seguro si la moto está parada en el garaje?', 'Sí. El seguro es obligatorio aunque no la uses. La excepción es darla de baja temporal o definitiva en la DGT y no usarla; además, la DGT indica que debe estar en una propiedad privada, fuera de la vía pública.'],
+      ['¿Qué reviso antes de volver a usarla?', 'Batería, presión y estado de los neumáticos, frenos, niveles de aceite y refrigerante, fugas, gasolina, acelerador, luces y bocina. Honda pide, además, revisar todo lo que marca el programa de mantenimiento.'],
+    ],
+    fuentes: ['hpcx', 'hforza', 'yx400', 'yx300', 'kag', 'hcb125', 'lrc', 'baja'],
+    cta: cta('Tu moto descansa, sus fechas no: MotoAlDía te avisa — gratis, sin registro', 'Apunta la ITV, el seguro y la próxima revisión antes de guardarla: verás el aviso al abrir la app y puedes llevar las fechas al calendario de tu móvil.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';
-  const d = 'Guías claras para el motero novato: la ITV de la moto, qué moto llevar con el A2, el A1 o el B y el rodaje de una moto nueva. Con fuentes oficiales.';
+  const d = 'Guías claras para el motero novato: la ITV, qué moto llevar con el A2, el A1 o el B, el rodaje, los neumáticos y cómo guardarla en invierno. Con fuentes.';
   const canon = SITE + '/guias/';
   const body = `<h1>Guías para moteros</h1>
 <p>Lo que necesitas saber, explicado sin agobios y con la fuente oficial al lado.</p>

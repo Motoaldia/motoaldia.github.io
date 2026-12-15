@@ -69,7 +69,7 @@ if (!UMAMI) throw new Error('No encuentro el script de Umami en index.html');
 
 // ---------- Aceite verificado en fuente del fabricante ----------
 // MODELS (index.html) sigue diciendo «Pendiente de verificar» en estas motos; aquí va el dato
-// comprobado por Sara en fuente oficial, con su fuente y la fecha de comprobación.
+// comprobado en fuente oficial, con su fuente y la fecha de comprobación.
 // `lastmod` es la fecha en que cambió la ficha (para el sitemap). Solo datos con fuente.
 const OIL_OK = {
   'honda-forza350': {
