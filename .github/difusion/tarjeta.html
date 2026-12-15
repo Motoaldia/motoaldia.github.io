@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600&family=Barlow+Condensed:wght@700&display=block" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{width:1200px;height:630px}
+body{background:#14181A;color:#ECEFEA;font-family:Barlow,sans-serif;position:relative;overflow:hidden}
+.band{position:absolute;inset:0 0 auto 0;height:14px;background:repeating-linear-gradient(135deg,#F2C200 0 28px,#1B2023 28px 56px)}
+.wrap{position:absolute;inset:70px 80px 60px 80px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:18px}
+.top svg{width:64px;height:64px}
+.brand{font:700 40px/1 "Barlow Condensed",sans-serif;letter-spacing:.5px}
+.brand span{background:#F2C200;color:#1B2023;padding:0 10px;border-radius:6px;margin-left:4px}
+h1{font:700 96px/1.0 "Barlow Condensed",sans-serif;margin-top:auto;max-width:1040px;text-wrap:balance}
+p{font-size:36px;line-height:1.25;color:#9AA5A8;margin-top:26px;max-width:980px;font-weight:500}
+.url{position:absolute;right:80px;top:96px;font:600 28px/1 Barlow,sans-serif;color:#F2C200}
+.plate{position:absolute;right:-70px;top:170px;width:360px;height:360px;opacity:.07}
+</style></head><body>
+<div class="band"></div>
+<svg class="plate" viewBox="0 0 1024 1024"><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#F2C200" stroke-width="120" stroke-linecap="round"/><polyline points="387,567 483,663 679,448" fill="none" stroke="#F2C200" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div class="wrap">
+  <div class="top"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="224" fill="#1B2023"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#2E363B" stroke-width="120" stroke-linecap="round"/><path d="M 278.7 793.3 A 330 330 0 1 1 745.3 793.3" fill="none" stroke="#F2C200" stroke-width="120" stroke-linecap="round" stroke-dasharray="1290 2000"/><polyline points="387,567 483,663 679,448" fill="none" stroke="#F2C200" stroke-width="104" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="brand">Moto<span>AlDía</span></div></div>
+  <h1 id="t"></h1>
+  <p id="s"></p>
+</div>
+<div class="url">motoaldia.es</div>
+<script>const q=new URLSearchParams(location.hash.slice(1));t.textContent=q.get('t')||'';s.textContent=q.get('s')||''</script>
+</body></html>

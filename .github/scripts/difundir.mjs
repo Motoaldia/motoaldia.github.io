@@ -3,22 +3,29 @@
 //
 //   node .github/scripts/difundir.mjs push <sha-anterior>
 //     Avisa a los buscadores (IndexNow: Bing, Yandex, Seznam, Naver...) de las páginas
-//     nuevas o cambiadas en los sitemaps y anuncia en redes las páginas NUEVAS (máx. 2).
-//   node .github/scripts/difundir.mjs diario
-//     Publica en redes UNA página del sitio, rotando día a día (guías primero).
+//     nuevas o cambiadas en los sitemaps. No publica en redes.
+//   node .github/scripts/difundir.mjs diario [AAAA-MM-DD]
+//     Publica en redes el post de hoy (fecha de Madrid) de .github/difusion/posts.json,
+//     con su tarjeta de imagen. Si no hay post para hoy, no publica nada.
+//   node .github/scripts/difundir.mjs tarjeta AAAA-MM-DD salida.png
+//     Solo genera la tarjeta de ese día (para revisarla).
 //
 // Redes (cada una se activa sola si están sus secretos en GitHub; si no, se salta):
 //   Bluesky:  BLUESKY_HANDLE, BLUESKY_APP_PASSWORD
 //   Telegram: TELEGRAM_BOT_TOKEN, TELEGRAM_CHAT_ID   (el bot debe ser admin del canal)
-//   Mastodon: MASTODON_URL (p. ej. https://mastodon.social), MASTODON_TOKEN
+//   Mastodon: MASTODON_URL (p. ej. https://masto.es), MASTODON_TOKEN
 // Solo publica en cuentas propias de MotoAlDía. Nada de foros, comentarios ni cuentas ajenas.
 import fs from 'node:fs';
+import path from 'node:path';
 import { execFileSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 
 const SITE = 'https://motoaldia.es';
 const HOST = 'motoaldia.es';
 const INDEXNOW_KEY = '257b598392fd99c253ad01a2a297754b';
 const SITEMAPS = ['sitemap-main.xml', 'sitemap-guias.xml', 'sitemap-motos.xml'];
+const POSTS = '.github/difusion/posts.json';
+const TARJETA = '.github/difusion/tarjeta.html';
 const env = process.env;
 
 const parse = xml => [...xml.matchAll(/<url><loc>([^<]+)<\/loc>(?:<lastmod>([^<]*)<\/lastmod>)?<\/url>/g)]
@@ -29,21 +36,10 @@ const readAt = (sha, f) => {
   catch { return ''; }
 };
 const urlsFrom = read => SITEMAPS.flatMap(f => parse(read(f)));
-
-function info(loc) {
-  const file = loc.replace(SITE, '.').replace(/\/$/, '/index.html');
-  const html = readNow(file);
-  const get = re => (html.match(re) || [])[1] || '';
-  const dec = s => s.replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
-  return {
-    loc,
-    title: dec(get(/<title>([^<]+)<\/title>/)).replace(/\s*\|\s*MotoAlDía$/, ''),
-    desc: dec(get(/<meta name="description" content="([^"]*)"/)),
-  };
-}
-
-const withUtm = (loc, src) => `${loc}?utm_source=${src}&utm_medium=social`;
-const clip = (s, n) => (s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…');
+const hoyMadrid = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid' }).format(new Date());
+const withUtm = (loc, src) => `${loc}${loc.includes('?') ? '&' : '?'}utm_source=${src}&utm_medium=social&utm_campaign=post`;
+const enc = new TextEncoder();
+const bytes = s => enc.encode(s).length;
 
 async function indexNow(urls) {
   if (!urls.length) return console.log('IndexNow: nada que avisar');
@@ -54,73 +50,123 @@ async function indexNow(urls) {
   console.log(`IndexNow: ${urls.length} URL → HTTP ${r.status}`);
 }
 
-async function bluesky(p) {
+async function tarjeta(p, out) {
+  let chromium;
+  try { ({ chromium } = await import('playwright')); } catch { console.log('Tarjeta: sin Playwright, se publica sin imagen'); return null; }
+  const browser = await chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+    const hash = new URLSearchParams({ t: p.titular, s: p.subtitulo || '' }).toString();
+    await page.goto(pathToFileURL(path.resolve(TARJETA)).href + '#' + hash, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: out, type: 'png' });
+    return out;
+  } finally { await browser.close(); }
+}
+
+function textoCompleto(p) {
+  const tags = (p.etiquetas || []).map(e => '#' + e).join(' ');
+  return tags ? `${p.texto}\n\n${tags}` : p.texto;
+}
+
+async function bluesky(p, img) {
   if (!env.BLUESKY_HANDLE || !env.BLUESKY_APP_PASSWORD) return;
   const api = 'https://bsky.social/xrpc/';
   const s = await (await fetch(api + 'com.atproto.server.createSession', {
     method: 'POST', headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ identifier: env.BLUESKY_HANDLE, password: env.BLUESKY_APP_PASSWORD }),
   })).json();
-  if (!s.accessJwt) throw new Error('Bluesky: no se pudo iniciar sesión');
-  const url = withUtm(p.loc, 'bluesky');
-  const text = clip(`🏍️ ${p.title}\n\n${p.desc}`, 290);
+  if (!s.accessJwt) throw new Error('no se pudo iniciar sesión');
+  const auth = { authorization: `Bearer ${s.accessJwt}` };
+  const text = textoCompleto(p);
+  // Etiquetas clicables (las posiciones van en bytes UTF-8).
+  const facets = [];
+  for (const m of text.matchAll(/#([\p{L}\p{N}_]+)/gu)) {
+    const start = bytes(text.slice(0, m.index));
+    facets.push({ index: { byteStart: start, byteEnd: start + bytes(m[0]) }, features: [{ $type: 'app.bsky.richtext.facet#tag', tag: m[1] }] });
+  }
+  const external = { uri: withUtm(p.url, 'bluesky'), title: p.titular, description: p.subtitulo || '' };
+  if (img) {
+    const up = await fetch(api + 'com.atproto.repo.uploadBlob', {
+      method: 'POST', headers: { ...auth, 'content-type': 'image/png' }, body: fs.readFileSync(img),
+    });
+    const j = await up.json();
+    if (j.blob) external.thumb = j.blob; else console.log('Bluesky: imagen no subida', up.status);
+  }
   const record = {
-    $type: 'app.bsky.feed.post', text, createdAt: new Date().toISOString(), langs: ['es'],
-    embed: { $type: 'app.bsky.embed.external', external: { uri: url, title: p.title, description: clip(p.desc, 300) } },
+    $type: 'app.bsky.feed.post', text, facets, createdAt: new Date().toISOString(), langs: ['es'],
+    embed: { $type: 'app.bsky.embed.external', external },
   };
   const r = await fetch(api + 'com.atproto.repo.createRecord', {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${s.accessJwt}` },
+    method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
     body: JSON.stringify({ repo: s.did, collection: 'app.bsky.feed.post', record }),
   });
-  console.log(`Bluesky: HTTP ${r.status}`);
+  console.log(`Bluesky: HTTP ${r.status}${r.ok ? '' : ' ' + (await r.text()).slice(0, 300)}`);
 }
 
-async function telegram(p) {
+async function telegram(p, img) {
   if (!env.TELEGRAM_BOT_TOKEN || !env.TELEGRAM_CHAT_ID) return;
-  const r = await fetch(`https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/sendMessage`, {
-    method: 'POST', headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: `🏍️ ${p.title}\n\n${p.desc}\n\n${withUtm(p.loc, 'telegram')}` }),
-  });
+  const caption = `${textoCompleto(p)}\n\n${withUtm(p.url, 'telegram')}`;
+  const api = `https://api.telegram.org/bot${env.TELEGRAM_BOT_TOKEN}/`;
+  let r;
+  if (img) {
+    const fd = new FormData();
+    fd.append('chat_id', env.TELEGRAM_CHAT_ID);
+    fd.append('caption', caption);
+    fd.append('photo', new Blob([fs.readFileSync(img)], { type: 'image/png' }), 'tarjeta.png');
+    r = await fetch(api + 'sendPhoto', { method: 'POST', body: fd });
+  } else {
+    r = await fetch(api + 'sendMessage', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: env.TELEGRAM_CHAT_ID, text: caption }),
+    });
+  }
   console.log(`Telegram: HTTP ${r.status}`);
 }
 
-async function mastodon(p) {
+async function mastodon(p, img) {
   if (!env.MASTODON_URL || !env.MASTODON_TOKEN) return;
-  const r = await fetch(`${env.MASTODON_URL.replace(/\/$/, '')}/api/v1/statuses`, {
-    method: 'POST', headers: { 'content-type': 'application/json', authorization: `Bearer ${env.MASTODON_TOKEN}` },
-    body: JSON.stringify({ status: clip(`🏍️ ${p.title}\n\n${p.desc}`, 420) + `\n\n${withUtm(p.loc, 'mastodon')}\n\n#moto #motos #motoristas`, language: 'es' }),
+  const base = env.MASTODON_URL.replace(/\/$/, '');
+  const auth = { authorization: `Bearer ${env.MASTODON_TOKEN}` };
+  const media_ids = [];
+  if (img) {
+    const fd = new FormData();
+    fd.append('file', new Blob([fs.readFileSync(img)], { type: 'image/png' }), 'tarjeta.png');
+    fd.append('description', `${p.titular}. ${p.subtitulo || ''}`.trim());
+    const j = await (await fetch(`${base}/api/v2/media`, { method: 'POST', headers: auth, body: fd })).json();
+    if (j.id) media_ids.push(j.id);
+  }
+  const status = `${p.texto}\n\n${withUtm(p.url, 'mastodon')}\n\n${(p.etiquetas || []).map(e => '#' + e).join(' ')}`.trim();
+  const r = await fetch(`${base}/api/v1/statuses`, {
+    method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
+    body: JSON.stringify({ status, media_ids, language: 'es' }),
   });
   console.log(`Mastodon: HTTP ${r.status}`);
 }
 
-async function anunciar(p) {
-  console.log(`Anuncio: ${p.title} (${p.loc})`);
-  for (const red of [bluesky, telegram, mastodon]) {
-    try { await red(p); } catch (e) { console.log(`${red.name}: ${e.message}`); }
-  }
+function postDe(fecha) {
+  const data = JSON.parse(readNow(POSTS) || '{"posts":[]}');
+  return data.posts.find(p => p.fecha === fecha);
 }
 
-const [mode, before] = process.argv.slice(2);
-const now = urlsFrom(readNow);
+const [mode, arg, out] = process.argv.slice(2);
 
 if (mode === 'push') {
-  const prev = before && !/^0+$/.test(before) ? urlsFrom(f => readAt(before, f)) : [];
+  const prev = arg && !/^0+$/.test(arg) ? urlsFrom(f => readAt(arg, f)) : [];
   const prevMap = new Map(prev.map(u => [u.loc, u.lastmod]));
-  const changed = now.filter(u => prevMap.get(u.loc) !== u.lastmod).map(u => u.loc);
-  const nuevas = now.filter(u => prev.length && !prevMap.has(u.loc) && !u.loc.endsWith('/guias/') && !u.loc.endsWith('/motos/'));
+  const changed = urlsFrom(readNow).filter(u => prevMap.get(u.loc) !== u.lastmod).map(u => u.loc);
   try { await indexNow(changed); } catch (e) { console.log(`IndexNow: ${e.message}`); }
-  // Guías antes que fichas de motos; como mucho 2 anuncios por subida.
-  nuevas.sort((a, b) => (b.loc.includes('/guias/') - a.loc.includes('/guias/')));
-  for (const u of nuevas.slice(0, 2)) await anunciar(info(u.loc));
-} else if (mode === 'diario') {
-  const pool = [
-    ...now.filter(u => /\/guias\/.+\/$/.test(u.loc)),
-    ...now.filter(u => /\/motos\/.+\/$/.test(u.loc)),
-  ];
-  if (!pool.length) process.exit(0);
-  const day = Math.floor(Date.now() / 864e5);
-  await anunciar(info(pool[day % pool.length].loc));
+} else if (mode === 'diario' || mode === 'tarjeta') {
+  const fecha = arg || hoyMadrid();
+  const p = postDe(fecha);
+  if (!p) { console.log(`Sin post para ${fecha}: hoy no se publica nada.`); process.exit(0); }
+  const img = await tarjeta(p, out || path.join(env.RUNNER_TEMP || '/tmp', `tarjeta-${fecha}.png`)).catch(e => (console.log('Tarjeta:', e.message), null));
+  if (mode === 'tarjeta') { console.log(img || 'sin imagen'); process.exit(0); }
+  console.log(`Post ${fecha}: ${p.titular} (${p.url})`);
+  for (const red of [bluesky, telegram, mastodon]) {
+    try { await red(p, img); } catch (e) { console.log(`${red.name}: ${e.message}`); }
+  }
 } else {
-  console.error('Uso: difundir.mjs push <sha-anterior> | diario');
+  console.error('Uso: difundir.mjs push <sha-anterior> | diario [AAAA-MM-DD] | tarjeta AAAA-MM-DD salida.png');
   process.exit(1);
 }

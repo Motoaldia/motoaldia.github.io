@@ -1,0 +1,99 @@
+{
+  "_como": "Cola de publicaciones de MotoAlDía. Una por día (fecha de Madrid). El workflow «Difundir» publica la del día a las 19:17 en Bluesky (y Mastodon/Telegram si tienen claves). Sin entrada para el día, no publica nada. Reglas en .github/difusion/LEEME.md.",
+  "posts": [
+    {
+      "fecha": "2026-12-15",
+      "url": "https://motoaldia.es/",
+      "titular": "Tu moto, siempre en regla y a punto",
+      "subtitulo": "ITV, seguro y mantenimiento al día, y fichas de miles de motos",
+      "texto": "Arrancamos 🏍️\n\nMotoAlDía es una app gratis para motoristas en España: cuenta atrás para la ITV, el seguro y la revisión, avisos de mantenimiento y fichas de miles de motos con datos de la DGT.\n\nCada día, un consejo útil por aquí 👇",
+      "etiquetas": [
+        "moto",
+        "motos",
+        "motoristas"
+      ]
+    },
+    {
+      "fecha": "2026-12-16",
+      "url": "https://motoaldia.es/guias/invernaje-moto/",
+      "titular": "¿Moto parada este invierno?",
+      "subtitulo": "Batería, gasolina, ruedas y funda: lo que dicen los manuales",
+      "texto": "Si tu moto va a estar parada este invierno, ojo con la batería 🔋\n\nKymco pide quitarla a partir de 15 días parada; Yamaha, a partir de un mes.\n\nLo que dicen los manuales sobre gasolina, ruedas y funda 👇",
+      "etiquetas": [
+        "moto",
+        "motos",
+        "invierno"
+      ]
+    },
+    {
+      "fecha": "2026-12-17",
+      "url": "https://motoaldia.es/?jugar=1",
+      "titular": "¿Cuántos metros aguantas?",
+      "subtitulo": "Minijuego gratis: corre con tu moto sin descargar nada",
+      "texto": "Reto del día 🏁\n\n¿Cuántos metros aguantas con tu moto antes del piñazo? Juego gratis en el navegador, sin descargar nada.\n\nDeja tu récord en las respuestas 👇",
+      "etiquetas": [
+        "moto",
+        "motos",
+        "juegos"
+      ]
+    },
+    {
+      "fecha": "2026-12-18",
+      "url": "https://motoaldia.es/guias/itv-moto/",
+      "titular": "¿Cada cuánto pasa la ITV tu moto?",
+      "subtitulo": "Moto: a los 4 años y luego cada 2 · Ciclomotor: a los 3",
+      "texto": "Pregunta rápida: ¿cada cuánto pasa la ITV tu moto? 🤔\n\n• Moto: la primera a los 4 años y luego cada 2\n• Ciclomotor: a los 3 y luego cada 2\n\nQué llevar y lo de la pegatina V-19 👇",
+      "etiquetas": [
+        "ITV",
+        "moto",
+        "motos"
+      ]
+    },
+    {
+      "fecha": "2026-12-19",
+      "url": "https://motoaldia.es/guias/carne-a2-que-moto/",
+      "titular": "Carné A2: ¿qué moto puedo llevar?",
+      "subtitulo": "Hasta 35 kW y 0,2 kW/kg, también motos grandes limitadas",
+      "texto": "¿Te estás sacando el A2? ✅\n\nPuedes llevar motos de hasta 35 kW (algo menos de 47 CV) y 0,2 kW/kg, también motos más grandes limitadas.\n\nY con el B de más de 3 años, una 125. Todo explicado 👇",
+      "etiquetas": [
+        "carnéA2",
+        "moto",
+        "motos"
+      ]
+    },
+    {
+      "fecha": "2026-12-20",
+      "url": "https://motoaldia.es/guias/presion-neumaticos-moto/",
+      "titular": "Presión de ruedas: en frío y la del manual",
+      "subtitulo": "Ejemplo: Honda PCX125 (2024), 2,00 bar delante y 2,25 detrás",
+      "texto": "Dos fallos típicos con la presión de las ruedas 🛞\n\n1. Medirla en caliente\n2. Usar la que pone en el flanco\n\nLa buena es la del manual, en frío. Ejemplo: PCX125 (2024), 2,00 bar delante y 2,25 detrás.\n\nGuía 👇",
+      "etiquetas": [
+        "moto",
+        "neumáticos"
+      ]
+    },
+    {
+      "fecha": "2026-12-21",
+      "url": "https://motoaldia.es/guias/rodaje-moto-nueva/",
+      "titular": "Rodaje: no es igual en todas",
+      "subtitulo": "500 km Honda · 1.000 km Kymco · 1.600 km Yamaha",
+      "texto": "¿Moto nueva estas fiestas? 🎄\n\nEl rodaje no es igual en todas: 500 km en Honda (PCX125, Forza 350), 1.000 en la Kymco Agility S 125 y 1.600 en la Yamaha XMAX.\n\nQué hacer y qué no 👇",
+      "etiquetas": [
+        "motonueva",
+        "moto"
+      ]
+    },
+    {
+      "fecha": "2026-12-22",
+      "url": "https://motoaldia.es/",
+      "titular": "ITV, seguro y revisión, al día",
+      "subtitulo": "Cuentas atrás y avisos para tu moto. Gratis",
+      "texto": "Moteros: ¿sabéis cuántos días os quedan para la ITV, el seguro y la próxima revisión? 📅\n\nMotoAlDía os lo dice con cuentas atrás y avisos de mantenimiento por kilómetros. Gratis 👇",
+      "etiquetas": [
+        "moto",
+        "motos",
+        "motoristas"
+      ]
+    }
+  ]
+}
