@@ -1,0 +1,47 @@
+name: Difundir MotoAlDía
+# Avisa a los buscadores de lo nuevo y lo anuncia en las redes propias de MotoAlDía.
+# Las redes se activan añadiendo sus secretos en Settings > Secrets and variables > Actions.
+
+on:
+  push:
+    branches: [main]
+    paths: ['sitemap*.xml']
+  schedule:
+    - cron: '17 18 * * *' # 19:17 en Madrid (invierno), una publicación al día
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: difundir
+  cancel-in-progress: false
+
+jobs:
+  difundir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 20
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Esperar a que GitHub Pages publique
+        if: github.event_name == 'push'
+        run: sleep 90
+      - name: Difundir
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          MASTODON_URL: ${{ secrets.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            node .github/scripts/difundir.mjs push "${{ github.event.before }}"
+          else
+            node .github/scripts/difundir.mjs diario
+          fi
