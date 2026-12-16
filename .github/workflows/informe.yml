@@ -1,5 +1,5 @@
 name: Informe semanal de visitas
-# Cada lunes abre un issue con las visitas de la semana (Umami). Necesita el secreto UMAMI_API_KEY.
+# Cada lunes abre un issue con las visitas de la semana (Umami). Necesita el secreto UMAMI_SHARE_ID (enlace para compartir de Umami).
 on:
   schedule:
     - cron: '23 7 * * 1' # lunes 8:23 en Madrid (invierno)
@@ -18,5 +18,5 @@ jobs:
           node-version: 22
       - run: node .github/scripts/informe.mjs
         env:
-          UMAMI_API_KEY: ${{ secrets.UMAMI_API_KEY }}
+          UMAMI_SHARE_ID: ${{ secrets.UMAMI_SHARE_ID }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

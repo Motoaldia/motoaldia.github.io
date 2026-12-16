@@ -1,17 +1,20 @@
 #!/usr/bin/env node
 // Informe semanal de visitas de motoaldia.es (lo lanza .github/workflows/informe.yml).
-// Lee Umami Cloud con UMAMI_API_KEY y abre un issue en GitHub con el resumen (le llega al dueño por correo).
-const KEY = process.env.UMAMI_API_KEY;
+// Lee Umami Cloud (plan gratis) por el enlace para compartir (secreto UMAMI_SHARE_ID, la parte final de
+// https://cloud.umami.is/share/<id>) y abre un issue en GitHub con el resumen (le llega al dueño por correo).
+const SHARE = process.env.UMAMI_SHARE_ID;
 const SITE_ID = 'dfd2fe87-68e6-46e8-a160-28e0de2b4a8f';
-const API = 'https://api.umami.is/v1';
-if (!KEY) { console.log('Falta UMAMI_API_KEY: no hay informe.'); process.exit(0); }
+const API = 'https://cloud.umami.is/analytics/eu/api';
+if (!SHARE) { console.log('Falta UMAMI_SHARE_ID: no hay informe.'); process.exit(0); }
+const share = await (await fetch(`${API}/share/${SHARE}`)).json();
+if (!share.token) { console.log('Enlace de Umami no válido.'); process.exit(1); }
 
 const DAY = 864e5;
 const endAt = Date.now();
 const startAt = endAt - 7 * DAY;
 const get = async (path, extra = '') => {
   const r = await fetch(`${API}/websites/${SITE_ID}/${path}?startAt=${startAt}&endAt=${endAt}${extra}`,
-    { headers: { 'x-umami-api-key': KEY, accept: 'application/json' } });
+    { headers: { 'x-umami-share-token': share.token, 'x-umami-share-context': '1', accept: 'application/json' } });
   if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
   return r.json();
 };
@@ -21,7 +24,7 @@ const prev = (s, k) => (typeof s[k] === 'object' ? s[k].prev : s.comparison?.[k]
 const s = await get('stats');
 const [ref, urls, countries] = await Promise.all([
   get('metrics', '&type=referrer&limit=10').catch(() => []),
-  get('metrics', '&type=url&limit=10').catch(() => []),
+  get('metrics', '&type=path&limit=10').catch(() => []),
   get('metrics', '&type=country&limit=5').catch(() => []),
 ]);
 const row = (k, label) => {
