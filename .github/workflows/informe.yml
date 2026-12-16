@@ -1,0 +1,22 @@
+name: Informe semanal de visitas
+# Cada lunes abre un issue con las visitas de la semana (Umami). Necesita el secreto UMAMI_SHARE_ID (enlace para compartir de Umami).
+on:
+  schedule:
+    - cron: '23 7 * * 1' # lunes 8:23 en Madrid (invierno)
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  informe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node .github/scripts/informe.mjs
+        env:
+          UMAMI_SHARE_ID: ${{ secrets.UMAMI_SHARE_ID }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
