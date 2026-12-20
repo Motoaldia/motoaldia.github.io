@@ -94,6 +94,64 @@
         "motos",
         "motoristas"
       ]
+    },
+    {
+      "fecha": "2026-12-23",
+      "url": "https://motoaldia.es/guias/aceite-moto/",
+      "titular": "¿Qué aceite lleva tu moto?",
+      "subtitulo": "10W-40, JASO MA o MB: lo que pide tu manual",
+      "texto": "¿Echas el aceite que te dicen en el taller sin mirar? 🛢️\n\nNo todas piden el mismo: la Honda PCX125 (2024) lleva 10W-30 JASO MB y la Yamaha YZF-R125 (2021), 10W-40 JASO MA.\n\nQué significa cada cosa 👇",
+      "etiquetas": [
+        "moto",
+        "mantenimiento"
+      ]
+    },
+    {
+      "fecha": "2026-12-24",
+      "url": "https://motoaldia.es/motos/yamaha-nmax-125/",
+      "titular": "¿Llevas una NMAX 125?",
+      "subtitulo": "10W-40 JASO MB · ruedas 110/70-13 y 130/70-13",
+      "texto": "Feliz Nochebuena, moteros 🎄\n\n¿Tienes una Yamaha NMAX 125? Aceite 10W-40 JASO MB y ruedas 110/70-13 delante y 130/70-13 detrás. Correa, nada de cadena.\n\nSu ficha completa 👇",
+      "etiquetas": [
+        "NMAX",
+        "moto",
+        "scooter"
+      ]
+    },
+    {
+      "fecha": "2026-12-25",
+      "url": "https://motoaldia.es/motos/yamaha-mt-07/",
+      "titular": "¿MT-07 con el A2? Sí, limitada",
+      "subtitulo": "689 cc · carné A, o A2 con versión limitada",
+      "texto": "Feliz Navidad 🎁\n\n¿Te ha caído una MT-07? 689 cc, carné A o A2 con versión limitada. Aceite 10W-40 JASO MA, y la cadena pide engrase y tensión a menudo.\n\nSu ficha 👇",
+      "etiquetas": [
+        "MT07",
+        "moto",
+        "motos"
+      ]
+    },
+    {
+      "fecha": "2026-12-26",
+      "url": "https://motoaldia.es/motos/honda-sh125i/",
+      "titular": "Honda SH125i: lo básico",
+      "subtitulo": "10W-30 JASO MB · ruedas de 16 pulgadas",
+      "texto": "¿Sabes qué aceite lleva tu SH125i? 🤔\n\n10W-30 JASO MB, no el 10W-40 de muchas. Ruedas 100/80-16 y 120/80-16, y se lleva con el B de 3 años o el A1.\n\nSu ficha 👇",
+      "etiquetas": [
+        "SH125",
+        "moto",
+        "scooter"
+      ]
+    },
+    {
+      "fecha": "2026-12-27",
+      "url": "https://motoaldia.es/?jugar=1",
+      "titular": "Reto de fiestas: ¿cuántos metros?",
+      "subtitulo": "Minijuego gratis en el navegador, sin descargar nada",
+      "texto": "¿Sin rodar por el frío? Rueda en el móvil 🏁\n\nMinijuego gratis en el navegador: aguanta todos los metros que puedas con tu moto. Sin descargar nada.\n\nDeja tu récord en las respuestas 👇",
+      "etiquetas": [
+        "moto",
+        "juegos"
+      ]
     }
   ]
 }
