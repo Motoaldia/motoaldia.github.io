@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -34,6 +34,23 @@ const F = {
   fuchs: ['Fuchs (fabricante de lubricantes): la norma JASO (en inglés)', 'https://www.fuchs.com/es/en/products/product-program/automotive-lubricants/automotive-news/jaso/'],
   rd679: ['Real Decreto 679/2006, gestión de los aceites industriales usados (texto consolidado, BOE): artículos 5 y 6', 'https://www.boe.es/buscar/pdf/2006/BOE-A-2006-9832-consolidado.pdf'],
   plimpio: ['Ministerio para la Transición Ecológica: glosario de residuos (punto limpio y aceites usados)', 'https://www.miteco.gob.es/es/calidad-y-evaluacion-ambiental/temas/prevencion-y-gestion-residuos/flujos/domesticos/gestion/terminologia.html'],
+  // Segunda mano
+  dgtinf: ['DGT (sede electrónica): informe de un vehículo', 'https://sede.dgt.gob.es/es/vehiculos/informacion-de-vehiculos/informe-de-un-vehiculo/'],
+  dgttra: ['DGT (sede electrónica): transferencia o cambio de titularidad de un vehículo', 'https://sede.dgt.gob.es/es/vehiculos/transferencias-de-vehiculos/index.html'],
+  dgtnot: ['DGT (sede electrónica): notificación de venta', 'https://sede.dgt.gob.es/es/vehiculos/notificacion-de-venta/'],
+  rgv32: ['Real Decreto 2822/1998, Reglamento General de Vehículos (texto consolidado, BOE): artículos 32 y 33', 'https://boe.es/buscar/pdf/1999/BOE-A-1999-1826-consolidado.pdf'],
+  compv: ['Compraventa de vehículos: transferencia, administracion.gob.es', 'https://administracion.gob.es/pag_Home/Tu-espacio-europeo/derechos-obligaciones/ciudadanos/vehiculos/compraventa/matriculacion.html'],
+  larioja: ['Gobierno de La Rioja, Tributos: compraventa de vehículos usados', 'https://www.larioja.org/tributos/es/portada/asistencia-tributaria-contribuyente/guias-breves/compraventa-vehiculos-usados'],
+  trlcu: ['Real Decreto Legislativo 1/2007, Ley de Consumidores (texto consolidado, BOE): artículos 120 y 121', 'https://boe.es/buscar/epub/2007/BOE-A-2007-20555-consolidado.epub'],
+  garant: ['Garantías en la compra de bienes, administracion.gob.es', 'https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/garantias'],
+  cmad: ['Comunidad de Madrid, Consumo: garantía en compras a un particular (Código Civil, artículos 1461 y 1484)', 'https://www.comunidad.madrid/faq/garantia-compras-particular'],
+  cresp: ['Junta de Andalucía, Consumo Responde: la compra de vehículos usados', 'https://www.consumoresponde.es/art%C3%ADculos/la_compra_de_vehiculos_usados_o_de_segunda_mano'],
+  yuasa: ['Yuasa (fabricante de baterías, EE. UU.): cuándo cambiar la batería de la moto (en inglés)', 'https://www.yuasabatteries.com/resources/guides/when-to-replace-your-motorcycle-battery/'],
+  // Arranque en frío
+  hcb650: ['Honda España: manual del propietario CB650R y CBR650R, en español', 'https://motos.honda.es/wp-content/uploads/manuales/CB650RAC_CBR650RAC_OM_35MKY7001_spa_WEB.pdf'],
+  yuasag: ['Yuasa (EE. UU.): mantenimiento y almacenamiento de la batería (en inglés)', 'https://www.yuasabatteries.com/resources/battery-maintenance-storage/'],
+  yuasaw: ['Yuasa (EE. UU.): la batería en invierno (en inglés)', 'https://www.yuasabatteries.com/winter-battery-storage/'],
+  exide: ['Exide (fabricante de baterías): consejos de invierno para la batería del coche (en inglés)', 'https://www.exidegroup.com/uk/en/winter-tips-for-long-battery-life'],
 };
 
 export function buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch }) {
@@ -75,7 +92,7 @@ ${g.cta}
 
   // ---------- Guía 1: ITV ----------
   const itv = guia({
-    slug: 'itv-moto', published: '2026-12-13', checked: '13 de diciembre de 2026',
+    slug: 'itv-moto', published: '2026-12-13', modified: '2026-12-20', checked: '13 de diciembre de 2026',
     h1: 'Cuándo pasa la ITV una moto (y un ciclomotor)',
     title: 'Cuándo pasa la ITV una moto (y un ciclomotor) | MotoAlDía',
     desc: 'Una moto pasa la primera ITV a los 4 años y después cada 2; un ciclomotor, a los 3 y luego cada 2. Qué llevar, la pegatina V-19, los puntos y las históricas.',
@@ -103,7 +120,8 @@ ${g.cta}
 <p>Si te para la Guardia Civil o la policía, pueden pedirte el informe de la última inspección. La vigencia también se comprueba en el Registro de Vehículos.</p></section>
 <section aria-labelledby="s-cad"><h2 id="s-cad">Si se te pasa la fecha</h2>
 <p>Circular con la ITV caducada <b>no quita puntos</b>: no está en la lista de infracciones que restan puntos de la Ley de Tráfico. Pero sí se sanciona con multa. Y si la moto tiene deficiencias que supongan un riesgo especialmente grave, los agentes pueden inmovilizarla.</p>
-<p>Lo más fácil es no llegar ahí: apunta la fecha en MotoAlDía y te avisa a tiempo.</p></section>
+<p>Lo más fácil es no llegar ahí: apunta la fecha en MotoAlDía y te avisa a tiempo.</p>
+<p>¿Te ha salido desfavorable? Mira <a href="/guias/itv-desfavorable-moto/">qué hacer si la ITV de la moto sale desfavorable</a>.</p></section>
 <section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
 <p>Aceite, neumáticos, mantenimiento y qué revisar de segunda mano de las motos más matriculadas:</p>
 ${list(motos.slice(0, 6))}
@@ -327,7 +345,7 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
 <p class="aff">${chargerBtn}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const invernaje = guia({
-    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-15', checked: '15 de diciembre de 2026',
+    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-16', checked: '15 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales oficiales, el BOE y la DGT el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Cómo guardar la moto en invierno y volver a arrancarla',
     title: 'Cómo guardar la moto en invierno | MotoAlDía',
@@ -392,7 +410,7 @@ ${affCharger}</section>
 <li><b>Papeles:</b> seguro en vigor e <a href="/guias/itv-moto/">ITV al día</a>.</li></ol>
 <p><b>¿No arranca a la primera?</b> Tranquilo: Kymco avisa de que puede pasar tras unos días parada. Pide girar un poco el acelerador y repetir el arranque varias veces.${src('kag', 'Agility S 125, p. 42')}</p>
 <p><b>Si la batería está muerta, cárgala.</b> Honda no recomienda arrancar con pinzas desde la batería de un coche: puede dañar el sistema eléctrico.${src('hpcx', 'PCX125, p. 141')}</p>
-<p>Si algo no te cuadra, llévala al taller antes de rodar.</p></section>
+<p>¿Sigue sin arrancar? Mira <a href="/guias/moto-no-arranca-en-frio/">qué hacer si la moto no arranca en frío</a>. Y si algo no te cuadra, llévala al taller antes de rodar.</p></section>
 <section aria-labelledby="s-sgo"><h2 id="s-sgo">¿Y el seguro, si no la muevo?</h2>
 <p><b>Sigue siendo obligatorio.</b> La ley pide a todo propietario de un vehículo a motor con estacionamiento habitual en España que tenga un seguro y lo mantenga en vigor. Que esté parada en el garaje no es, por sí solo, una excepción.</p>
 <p>La excepción es darla de <b>baja temporal</b> (o definitiva) en la DGT y no usarla. Según la DGT:</p>
@@ -519,11 +537,291 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-mt07', 'yamaha-nmax125
     cta: cta('Lleva el historial de aceite de tu moto en MotoAlDía — gratis, sin registro', 'Apunta cada cambio y los kilómetros, y tendrás el historial en el móvil. Para saber cuándo toca, usa el intervalo de tu manual.'),
   });
 
-  const guias = [itv, a2, rodaje, presion, invernaje, aceite];
+  // ---------- Guía 7: segunda mano ----------
+  // Tasas, plazos y garantías leídos en DGT, BOE y webs oficiales de consumo y tributos (16-12-2026).
+  // SIN cifra a propósito: porcentaje y plazo del impuesto de transmisiones (dependen de la comunidad autónoma).
+  // Las listas «qué mirar» son consejo práctico nuestro, no norma: la guía lo dice.
+  const usadaBtns = amzBtn('candado moto antirrobo', 'Buscar candado en Amazon', true, 'equipo') + amzBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon', true) + amzBtn('aceite moto 4 tiempos', 'Buscar aceite de moto en Amazon', true, 'aceite');
+  const affUsada = usadaBtns ? `<h3>Lo que suele hacer falta el primer día</h3>
+<p>Un <b>candado</b>, un <b>manómetro</b> para medir la presión en frío y, si toca cambio, el <b>aceite</b> que pide tu manual. Antes de comprarlos, pregunta si el vendedor te deja alguno.</p>
+<p class="aff">${usadaBtns}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const usada = guia({
+    slug: 'moto-segunda-mano', published: '2026-12-16', modified: '2026-12-16', checked: '16 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en las fuentes oficiales el 16 de diciembre de 2026. Las tasas cambian: mira el importe en la DGT antes de pagar. Si la norma cambia, manda la fuente oficial. Esta guía es informativa y no sustituye a un asesor.',
+    h1: 'Comprar una moto de segunda mano, paso a paso',
+    title: 'Comprar una moto de segunda mano: guía | MotoAlDía',
+    desc: 'Comprar una moto de segunda mano sin agobios: informe de la DGT, papeles, qué mirar en frío y en marcha, contrato, cambio de titularidad y garantía.',
+    intro: 'Informe de la DGT, papeles, qué mirar, contrato, cambio de titularidad y garantía.',
+    lead: '<b>Respuesta corta:</b> antes de pagar, pide el <b>informe completo de la DGT</b> (8,67 €), mira la moto <b>con el motor frío</b> y comprueba que los papeles cuadran con el bastidor. Firmad un <b>contrato</b> en todas sus hojas. Después, paga el impuesto de tu comunidad y pide el <b>cambio de titularidad</b>: tienes <b>30 días</b>. Si compras a un particular, puedes reclamar por defectos ocultos durante <b>6 meses</b>; si compras a un profesional, la garantía es de <b>1 año como mínimo</b>.',
+    body: `<section aria-labelledby="s-inf"><h2 id="s-inf">Primero, el informe de la DGT</h2>
+<p>Lo puede pedir cualquiera. Solo necesitas la matrícula, así que pídesela al vendedor antes de ir a verla.</p>
+<div class="tw"><table><thead><tr><th scope="col">Informe</th><th scope="col">Qué cuenta</th><th scope="col">Precio</th></tr></thead><tbody>
+<tr><td>Reducido</td><td>Primera matriculación en España y si hay algo que impida transferirla o circular</td><td>Gratis</td></tr>
+<tr><td><b>Completo</b></td><td>Titular, número de titulares, historial de ITV, kilómetros, cargas y datos técnicos</td><td>8,67&nbsp;€</td></tr>
+<tr><td>Datos técnicos</td><td>Identificación, potencia, masas e historial de ITV</td><td>8,67&nbsp;€</td></tr>
+<tr><td>Cargas</td><td>Identificación y cargas que puedan afectar al cambio de titularidad</td><td>8,67&nbsp;€</td></tr>
+</tbody></table></div>
+<p><b>Cuál pedir:</b> empieza por el reducido, que es gratis. Si la moto te convence, saca el <b>completo</b> antes de dejar señal: es el que recomienda la DGT.</p>
+<p><b>Cómo:</b> por internet (con certificado digital, DNI electrónico o Cl@ve) o en la app miDGT. El completo también se puede pedir en el 060 o en una oficina de Tráfico, con cita.</p>
+<p><b>Qué mirar en él:</b></p>
+<ul><li>Que el titular sea quien te la vende.</li>
+<li>Que los kilómetros suban de una ITV a otra y cuadren con el cuadro.</li>
+<li>Que no haya embargos, precintos ni reserva de dominio (una financiera que aún tiene derechos sobre la moto).</li></ul>
+<p class="n">Fuente: ${ext('dgtinf')}. Importe de la tasa 4.1, comprobado el 16 de diciembre de 2026.</p></section>
+<section aria-labelledby="s-pap"><h2 id="s-pap">Qué papeles pedir</h2>
+<ul><li><b>Permiso de circulación</b> original.</li>
+<li><b>Tarjeta ITV</b> (ficha técnica). El número de bastidor tiene que ser el mismo que el grabado en la moto.</li>
+<li><b>Último informe de la ITV.</b> Una moto la pasa a los 4 años y después cada 2. Más en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</li>
+<li><b>DNI del vendedor.</b> Si no es el titular, pide que te acredite por escrito que puede venderla.</li>
+<li><b>Impuesto de circulación</b> del año anterior, pagado. La DGT lo exige para el cambio, igual que tener pagadas las multas de la moto.</li>
+<li><b>Facturas de taller</b> y libro de mantenimiento, si los tiene. No son obligatorios, pero dicen mucho.</li>
+<li><b>Manual y segunda llave.</b> Sin el manual te costará saber qué aceite o qué presión lleva.</li></ul>
+<p><b>¿La puedes llevar tú?</b> Míralo antes de enamorarte. Si tienes el A2 y la moto está limitada, comprueba la limitación en la ficha técnica de esa unidad. Te lo contamos en la <a href="/guias/carne-a2-que-moto/">guía del carné A2</a>.</p>
+<p class="n">Fuentes: ${ext('dgttra')} y ${ext('cresp')}.</p></section>
+<section aria-labelledby="s-frio"><h2 id="s-frio">Qué mirar con la moto en frío</h2>
+<p>Pide al vendedor que <b>no la arranque antes de que llegues</b>. Un motor ya caliente puede esconder un mal arranque. Queda de día y, si puedes, ve con alguien que sepa de motos.</p>
+<ol><li><b>El bastidor:</b> compáralo con los papeles. Si parece limado o no cuadra, vete.</li>
+<li><b>Golpes y caídas:</b> mira estriberas, manetas, puños, escape y topes de la dirección. Un arañazo no es grave; varias piezas torcidas, sí.</li>
+<li><b>Fugas:</b> busca manchas de aceite o líquido en el motor, en las barras de la horquilla y en el suelo.</li>
+<li><b>Neumáticos:</b> busca grietas, cortes o un desgaste raro. Si se ven los testigos de desgaste, Honda pide cambiarlos de inmediato.${src('hpcx', 'PCX125, p. 98')}</li>
+<li><b>Frenos:</b> mira cuánto queda de pastilla y si los discos tienen escalón o surcos.</li>
+<li><b>Cadena,</b> si la lleva: ni seca, ni oxidada, ni colgando.</li>
+<li><b>Dirección:</b> gira el manillar de tope a tope. Tiene que ir suave, sin saltos.</li>
+<li><b>Electricidad:</b> luces, intermitentes, bocina y testigos del cuadro.</li>
+<li><b>Arranque:</b> arráncala tú, siempre al aire libre, porque el humo del escape puede matar. Tiene que coger el ralentí sin ruidos raros ni humo que no se va.</li></ol>
+<p>Compara también los kilómetros del cuadro con los de la ITV.</p>
+<p class="n">Es una lista práctica nuestra, no una norma. Varios puntos los recomienda también ${ext('cresp')}.</p></section>
+<section aria-labelledby="s-mar"><h2 id="s-mar">Qué mirar en marcha</h2>
+<p>Antes de probarla, confirma tres cosas: que tu carné vale para esa moto, que el <b>seguro está en vigor</b> y que te cubre a ti. Pídeselo por escrito al vendedor. Y ponte todo el equipo.</p>
+<ul><li><b>Frena bien</b> con los dos frenos, sin vibraciones ni ruidos.</li>
+<li><b>Va recta</b> en un tramo llano y despejado, con las manos en el manillar. Si tira hacia un lado, desconfía.</li>
+<li><b>Acelera limpia,</b> sin tirones.</li>
+<li><b>Cambia suave,</b> si tiene marchas: no se salta ninguna y el embrague no patina. En un scooter, sale sin temblar.</li>
+<li><b>No deja testigos encendidos</b> en el cuadro al rodar.</li>
+<li><b>Al volver,</b> mira otra vez si gotea algo.</li></ul>
+<p><b>¿No te deja probarla o tienes dudas?</b> Propón llevarla a un taller de tu confianza antes de pagar. Si el vendedor se niega a todo, hay más motos.</p>
+<p>En las <a href="/motos/">fichas de motos</a> tienes qué revisar de segunda mano en los modelos más matriculados.</p></section>
+<section aria-labelledby="s-con"><h2 id="s-con">El contrato</h2>
+<p>Hacedlo siempre por escrito. Tiene que llevar los <b>datos de la moto</b>, el <b>precio</b> y la <b>fecha y hora</b> de la firma, y los dos tenéis que <b>firmar todas las hojas</b>. Si vende una empresa, pide la factura.</p>
+<p>Te recomendamos añadir:</p>
+<ul><li>Nombre, DNI y domicilio de los dos.</li>
+<li>Marca, modelo, matrícula, bastidor y kilómetros.</li>
+<li>Los defectos que el vendedor conoce.</li>
+<li>Que se vende sin cargas ni multas pendientes.</li>
+<li>Qué se entrega: llaves, manual, facturas y accesorios.</li></ul>
+<p><b>Si dejas señal,</b> que figure en el contrato y con recibo. Paga de una forma que deje rastro, como una transferencia.</p>
+<p class="n">Fuentes: ${ext('compv')} y ${ext('cresp')}.</p></section>
+<section aria-labelledby="s-tit"><h2 id="s-tit">El cambio de titularidad: quién hace qué</h2>
+<div class="tw"><table><thead><tr><th scope="col">Quién</th><th scope="col">Qué hace</th><th scope="col">Plazo</th><th scope="col">Tasa</th></tr></thead><tbody>
+<tr><td><b>Tú</b> (compras)</td><td>Pagar el impuesto y pedir el cambio de titularidad en la DGT</td><td>30 días</td><td>55,70&nbsp;€ (moto)<br>27,85&nbsp;€ (ciclomotor)</td></tr>
+<tr><td><b>Quien vende</b></td><td>Notificar la venta a la DGT</td><td>10 días</td><td>8,67&nbsp;€</td></tr>
+</tbody></table></div>
+<p><b>Ojo: no circules todavía.</b> El Reglamento General de Vehículos dice que la moto no puede circular sin el permiso renovado a tu nombre. Pide el cambio cuanto antes y pregunta en el 060 cómo moverla mientras tanto.</p>
+<p><b>Si se te pasan los 30 días,</b> la norma prevé inmovilizar la moto y abrir un expediente sancionador.</p>
+<p><b>Qué necesitas:</b> el contrato o la factura, el justificante del impuesto, la tasa pagada y tu identificación. Se hace por internet o en Tráfico, con cita. En la oficina, la solicitud va firmada por los dos.</p>
+<p><b>¿ITV caducada?</b> La DGT cambia el titular, pero no te renueva el permiso hasta que la moto la pase. Mejor que la pase el vendedor antes.</p>
+<p><b>Si vendes tú,</b> notifícalo enseguida. Si no, sigues siendo el titular para Tráfico hasta que la moto se ponga a nombre de otra persona, y pueden seguir llegándote multas.</p>
+<p class="n">Fuentes: ${ext('dgttra')}, ${ext('dgtnot')} y ${ext('rgv32')}. Tasas comprobadas el 16 de diciembre de 2026.</p></section>
+<section aria-labelledby="s-itp"><h2 id="s-itp">El impuesto de transmisiones</h2>
+<ul><li><b>Si compras a un particular,</b> pagas tú el Impuesto de Transmisiones Patrimoniales en la <b>comunidad autónoma donde vives</b>. Se usa el modelo 620 o el 621 y casi siempre se puede hacer por internet.</li>
+<li><b>Si compras a un profesional,</b> la operación va con IVA y no pagas este impuesto. Guarda la factura.</li></ul>
+<p><b>¿Cuánto es?</b> Depende de tu comunidad, así que no te damos un porcentaje: búscalo en la web de tributos de la tuya. Mira también el plazo y si hay alguna exención. Aunque no tengas que pagar, la DGT pide el justificante.</p>
+<p><b>Hazlo antes de ir a Tráfico:</b> sin ese justificante no hay cambio de titularidad.</p>
+<p class="n">Fuentes: ${ext('compv')}, ${ext('dgttra')} y ${ext('larioja')}.</p></section>
+<section aria-labelledby="s-gar"><h2 id="s-gar">Qué garantía tienes</h2>
+<div class="tw"><table><thead><tr><th scope="col"></th><th scope="col">A un particular</th><th scope="col">A un profesional</th></tr></thead><tbody>
+<tr><td><b>Norma</b></td><td>Código Civil</td><td>Ley de Consumidores</td></tr>
+<tr><td><b>Plazo</b></td><td>6 meses</td><td>3 años; se puede pactar menos, pero nunca menos de 1 año</td></tr>
+<tr><td><b>Qué cubre</b></td><td>Defectos ocultos que ya existían antes de la venta</td><td>Faltas de conformidad que ya existían en la entrega</td></tr>
+<tr><td><b>Qué puedes pedir</b></td><td>Deshacer la compra o una rebaja del precio</td><td>Reparación, rebaja o, si el fallo no es leve, deshacer la compra</td></tr>
+</tbody></table></div>
+<p><b>Entre particulares,</b> el vendedor responde aunque no conociera el defecto, pero no puedes exigirle la reparación. Si no hay acuerdo, toca ir al juzgado. Por eso compensa revisar bien antes.</p>
+<p><b>Con un profesional,</b> si el fallo aparece en los dos primeros años se supone que ya estaba en la entrega, salvo prueba en contrario. En una moto usada, ese plazo también se puede acortar por pacto, sin bajar del de la garantía. Mira qué pone tu contrato.</p>
+<p><b>Fíjate en quién firma como vendedor.</b> Si la tienda solo hace de intermediaria de un particular, pregunta por escrito qué garantía tienes.</p>
+<p class="n">Fuentes: ${ext('cmad')}, ${ext('cresp')}, ${ext('trlcu')} y ${ext('garant')}.</p></section>
+<section aria-labelledby="s-casa"><h2 id="s-casa">Ya es tuya: los primeros días</h2>
+<ol><li><b>Seguro.</b> Es obligatorio para el propietario, aunque la moto esté parada. Contrátalo antes de moverla y no des por hecho que te cubre el del vendedor.</li>
+<li><b>Aceite.</b> Si no hay factura del último cambio, cámbialo y empieza de cero. Mira cuál lleva en la <a href="/guias/aceite-moto/">guía del aceite</a>.</li>
+<li><b>Neumáticos.</b> Ajusta la <a href="/guias/presion-neumaticos-moto/">presión en frío</a> a la de tu manual.</li>
+<li><b>Frenos y líquidos.</b> Si no sabes cuándo se revisaron, pide una revisión en el taller.</li>
+<li><b>Batería.</b> Pregunta cuántos años tiene. Yuasa habla de una vida media de 2 a 5 años y aconseja que la comprueben si pasa de 3 o arranca perezosa.<br><a class="n" href="${esc(F.yuasa[1])}" rel="noopener" target="_blank">Yuasa, cuándo cambiar la batería</a></li>
+<li><b>Apúntalo todo.</b> Kilómetros de compra, ITV, seguro y último aceite: así empiezas con el historial limpio.</li></ol>
+<p class="n">Sobre el seguro: ${ext('lrc')}.</p>
+${affUsada}</section>
+<section aria-labelledby="s-ale"><h2 id="s-ale">Señales para salir corriendo</h2>
+<ul><li>Te mete prisa o te pide una señal sin haber visto la moto.</li>
+<li>El precio es muchísimo más bajo que el de otras iguales.</li>
+<li>No te da la matrícula ni te deja ver los papeles.</li>
+<li>El titular es otra persona y no lo explica.</li>
+<li>El bastidor no coincide o no se lee.</li></ul></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Qué revisar de segunda mano en algunos modelos muy matriculados:</p>
+${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-nmax125', 'yamaha-xmax125', 'yamaha-mt07', 'honda-forza125']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué informe de la DGT pido antes de comprar una moto?', 'El completo: cuesta 8,67 € e incluye titulares, historial de ITV, kilómetros y cargas. Antes puedes pedir el reducido, que es gratis y avisa de si hay algo que impida transferirla o circular.'],
+      ['¿Cuánto tiempo tengo para cambiar la titularidad de la moto?', '30 días desde la firma del contrato. El vendedor tiene 10 días para notificar la venta. Hazlo cuanto antes: hasta que no tengas el permiso renovado, la moto no puede circular.'],
+      ['¿Cuánto cuesta el cambio de titularidad de una moto?', 'La tasa de la DGT es de 55,70 € para una moto y de 27,85 € para un ciclomotor (dato comprobado el 16 de diciembre de 2026). Si compras a un particular, suma el impuesto de transmisiones de tu comunidad autónoma.'],
+      ['¿Quién paga el impuesto de transmisiones, el comprador o el vendedor?', 'El comprador, en la comunidad autónoma donde vive. Si compras a un profesional, la operación va con IVA y no pagas este impuesto.'],
+      ['¿Tengo garantía si compro la moto a un particular?', 'Sí, pero limitada: durante 6 meses responde de los defectos ocultos que ya existían antes de la venta. Puedes pedir deshacer la compra o una rebaja del precio, no exigir la reparación.'],
+      ['¿Y si la compro en una tienda o concesionario?', 'La garantía legal es de 3 años, aunque en una moto usada se puede pactar un plazo menor, nunca inferior a 1 año desde la entrega.'],
+      ['¿Puedo comprar una moto con la ITV caducada?', 'Sí, y la DGT puede cambiar el titular, pero no te renueva el permiso de circulación hasta que la moto pase la ITV. Lo más cómodo es que la pase el vendedor antes.'],
+    ],
+    fuentes: ['dgtinf', 'dgttra', 'dgtnot', 'rgv32', 'compv', 'larioja', 'trlcu', 'garant', 'cmad', 'cresp', 'lrc', 'hpcx', 'yuasa'],
+    cta: cta('Estrena historial con tu moto usada en MotoAlDía — gratis, sin registro', 'Apunta los kilómetros, la ITV, el seguro y el último cambio de aceite, y lleva el historial de tu moto en el móvil.'),
+  });
+
+  // ---------- Guía 8: no arranca en frío ----------
+  // Arranque y averías: manuales Honda (PCX125, CB650R/CBR650R) y Yamaha (XMAX 250/300). Batería: Yuasa y Exide.
+  const frioBtn = amzBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon', true, 'bateria');
+  const affFrio = frioBtn ? `<h3>Si vas a cargarla en casa</h3>
+<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya.</p>
+<p class="aff">${frioBtn}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const web = (k, txt) => `<br><a class="n" href="${esc(F[k][1])}" rel="noopener" target="_blank">${esc(txt)}</a>`;
+  const frio = guia({
+    slug: 'moto-no-arranca-en-frio', published: '2026-12-16', modified: '2026-12-16', checked: '16 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en los manuales oficiales y en las webs de los fabricantes de baterías el 16 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
+    h1: 'La moto no arranca en frío: qué hacer, paso a paso',
+    title: 'La moto no arranca en frío: qué hacer | MotoAlDía',
+    desc: 'Si la moto no arranca en frío, mira primero la batería. Qué comprobar según el ruido que hace, cómo cargarla y qué no hacer, según Honda, Yamaha y Yuasa.',
+    intro: 'Qué mirar según el ruido que hace, cómo cargar la batería y qué no hacer.',
+    lead: '<b>Respuesta corta:</b> si la moto no arranca en frío, <b>mira primero la batería</b>, sobre todo si el motor de arranque gira despacio o no gira. Si gira con fuerza y aun así no arranca, comprueba la gasolina, los testigos del cuadro y los pasos de arranque. Pulsa el botón <b>5 segundos como mucho</b> y espera 10 antes de repetir.',
+    body: `<section aria-labelledby="s-rui"><h2 id="s-rui">¿Qué hace cuando pulsas el botón?</h2>
+<p>El ruido te dice por dónde empezar:</p>
+<div class="tw"><table><thead><tr><th scope="col">Qué pasa</th><th scope="col">Qué mirar primero</th></tr></thead><tbody>
+<tr><td><b>Nada</b>, el motor de arranque no gira</td><td>Pasos de arranque, botón rojo de parada, fusible, cables de la batería y batería</td></tr>
+<tr><td><b>Gira despacio</b></td><td>Bornes de la batería y carga</td></tr>
+<tr><td><b>Gira con fuerza</b>, pero no arranca</td><td>Gasolina, testigos del cuadro y bujía (en el taller)</td></tr>
+</tbody></table></div>
+<p class="n">Resumen de los apartados de averías de ${ext('hpcx')} (p. 122), ${ext('hcb650')} (p. 147) y ${ext('yx300')} (p. 8-33).</p></section>
+<section aria-labelledby="s-min"><h2 id="s-min">Lo primero: un minuto de comprobaciones</h2>
+<p>Pasa más de lo que parece, y no cuesta nada mirarlo:</p>
+<ol><li><b>Botón rojo de parada:</b> en la posición de marcha, si tu moto lo lleva.${src('hcb650', 'CB650R y CBR650R, p. 90')}</li>
+<li><b>Caballete lateral:</b> subido. En la PCX125, con él bajado no arranca.${src('hpcx', 'PCX125, p. 71')}</li>
+<li><b>Scooter:</b> aprieta la maneta del freno trasero mientras pulsas.${src('hpcx', 'PCX125, p. 72')}</li>
+<li><b>Moto con marchas:</b> en punto muerto, con la luz N encendida.${src('hcb650', 'CB650R y CBR650R, p. 90')}</li>
+<li><b>Gasolina:</b> que haya de verdad.</li>
+<li><b>Testigos:</b> si se queda encendido el de avería del motor, llama al taller.${src('hpcx', 'PCX125, p. 122')}</li></ol></section>
+<section aria-labelledby="s-arr"><h2 id="s-arr">Cómo intentarlo sin agotar la batería</h2>
+<p>Insistir sin parar es la forma más rápida de quedarte sin batería. Esto es lo que pide Honda en la CB650R y la CBR650R:${src('hcb650', 'CB650R y CBR650R, p. 90 y 91')}</p>
+<ol><li>Da el contacto y pulsa el botón de arranque <b>sin tocar el acelerador</b>.</li>
+<li>Si no arranca en <b>5 segundos</b>, quita el contacto y espera <b>10 segundos</b>. Así la batería recupera tensión.</li>
+<li>Repite con el acelerador <b>un poquito abierto</b>, unos 3 mm.</li></ol>
+<p>En la PCX125, Honda da los mismos tiempos: 5 segundos como mucho y 10 de espera.${src('hpcx', 'PCX125, p. 71 a 73')}</p>
+<p><b>¿Sigue sin arrancar?</b> Los dos manuales tienen un paso más, con el acelerador abierto a fondo. Cambia según la moto, así que síguelo con el tuyo delante.</p></section>
+<section aria-labelledby="s-frio"><h2 id="s-frio">Por qué pasa justo cuando hace frío</h2>
+<p>La batería pierde fuerza y, a la vez, al motor le cuesta más girar, porque el aceite está más espeso. Exide, fabricante de baterías, calcula que <b>a 0 °C una batería cargada ha perdido cerca de un tercio de su fuerza de arranque</b>.${web('exide', 'Exide, consejos de invierno (habla de baterías de coche)')}</p>
+<p>Por eso una batería floja puede aguantar todo el verano y fallar la primera mañana de helada. Si la usas a diario y solo haces trayectos cortos, vigílala más.</p></section>
+<section aria-labelledby="s-bat"><h2 id="s-bat">Cómo saber si es la batería</h2>
+<ul><li><b>Por el sonido.</b> Yamaha lo resume así: si el motor de arranque gira rápido, la batería está bien; si gira despacio, revisa los cables y cárgala.${src('yx300', 'XMAX 250/300, p. 8-33')}</li>
+<li><b>Por las luces.</b> Yuasa aconseja recargarla si las luces pierden fuerza o el arranque suena flojo.${web('yuasag', 'Yuasa, mantenimiento de la batería')}</li>
+<li><b>Con un voltímetro.</b> Mídela con la moto apagada. Yuasa pide recargarla <b>por debajo de 12,4 V</b>. Esa cifra es para baterías de plomo, no para las de litio.${web('yuasag', 'Yuasa, mantenimiento de la batería')}</li>
+<li><b>Por los bornes.</b> Con el contacto quitado, mira que los cables no estén flojos ni tengan polvillo blanco o verdoso.</li></ul>
+<p><b>¿Cargarla o cambiarla?</b> Cárgala primero. Si después de cargarla no se recupera, Honda pide consultar al concesionario.${src('hpcx', 'PCX125, p. 141')} Yuasa habla de una vida media de 2 a 5 años y aconseja comprobarla si pasa de 3.${web('yuasa', 'Yuasa, cuándo cambiar la batería')}</p></section>
+<section aria-labelledby="s-car"><h2 id="s-car">Cómo cargarla bien</h2>
+<ol><li><b>Usa un cargador para motos.</b> Uno de coche puede sobrecalentar la batería y dañarla para siempre.${src('hpcx', 'PCX125, p. 141')}</li>
+<li><b>Sácala de la moto antes de cargarla,</b> como pide Honda. Primero se suelta el cable negativo; al montarla, primero va el positivo.${src('yx300', 'XMAX 250/300, p. 8-28')}</li>
+<li><b>Mira qué tipo es.</b> La de la XMAX 250/300 es sellada (VRLA) y un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28')}</li>
+<li><b>Cárgala en un sitio ventilado,</b> sin chispas ni cigarrillos cerca. Desprende hidrógeno, que es explosivo.${src('hpcx', 'PCX125, p. 93')}</li></ol>
+<p>Si está hinchada, rajada o pierde líquido, no la cargues: llévala al taller.</p>
+${affFrio}</section>
+<section aria-labelledby="s-no"><h2 id="s-no">Lo que no debes hacer</h2>
+<ul><li><b>Arrancarla con pinzas desde un coche.</b> Honda no lo recomienda: puede dañar el sistema eléctrico de la moto.${src('hpcx', 'PCX125, p. 141')}${src('hcb650', 'CB650R y CBR650R, p. 159')}</li>
+<li><b>Probar una y otra vez en un garaje cerrado.</b> Cuando arranque, soltará monóxido de carbono: no se ve, no huele y puede matar. Sácala fuera.${src('hpcx', 'PCX125, p. 4 y 5')}</li>
+<li><b>Poner un fusible de más amperios.</b> Usa siempre el que marca el manual. Si el nuevo se funde enseguida, al taller.${src('yx300', 'XMAX 250/300, p. 8-28')}</li></ul></section>
+<section aria-labelledby="s-tal"><h2 id="s-tal">Cuándo llamar al taller o a la asistencia</h2>
+<ul><li>La batería está cargada y sigue sin arrancar.</li>
+<li>Se queda encendido el testigo de avería del motor.</li>
+<li>Huele mucho a gasolina o ves una fuga. No sigas probando.</li>
+<li>Se funde el fusible otra vez.</li></ul>
+<p>Mira también si tu seguro incluye asistencia en casa: no todas las pólizas la tienen.</p></section>
+<section aria-labelledby="s-pre"><h2 id="s-pre">Para que no te vuelva a pasar</h2>
+<ul><li><b>Mantenla cargada.</b> Yuasa aconseja recargarla si la moto lleva más de dos semanas parada.${web('yuasag', 'Yuasa, mantenimiento de la batería')}</li>
+<li><b>Que no se quede vacía con helada.</b> Una batería descargada se congela a unos −3 °C y puede rajarse; cargada del todo, aguanta mucho más frío.${web('yuasaw', 'Yuasa, la batería en invierno')}</li>
+<li><b>Usa el aceite de tu manual.</b> El primer número (el 10 de 10W-30) indica cómo se comporta en frío. Te lo contamos en la <a href="/guias/aceite-moto/">guía del aceite</a>.</li>
+<li><b>¿Va a estar parada semanas?</b> Sigue la guía para <a href="/guias/invernaje-moto/">guardar la moto en invierno</a>.</li></ul></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Aceite y mantenimiento de algunas de las más matriculadas:</p>
+${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-sh125i', 'yamaha-mt07']))}
+<p class="n">Las instrucciones de esta guía salen de los manuales citados. Si tu moto es otra, busca en el suyo el apartado «El motor no arranca». <a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Por qué mi moto no arranca en frío pero en caliente sí?', 'Lo primero que hay que mirar es la batería. Con frío pierde fuerza y al motor le cuesta más girar, así que una batería floja falla antes por la mañana. Si está cargada y sigue pasando, llévala al taller.'],
+      ['¿Cuánto tiempo puedo pulsar el botón de arranque?', 'Honda indica 5 segundos como máximo. Si no arranca, quita el contacto y espera 10 segundos antes de repetir, para que la batería recupere tensión.'],
+      ['¿Puedo arrancar la moto con pinzas desde un coche?', 'Honda no lo recomienda, porque puede dañar el sistema eléctrico de la moto. Es mejor cargar la batería con un cargador para motos o llamar a la asistencia.'],
+      ['¿Con cuántos voltios hay que cargar la batería de la moto?', 'Yuasa pide recargarla cuando baja de 12,4 V. Mídela con la moto apagada. Vale para baterías de plomo de 12 V; en las de litio, sigue las instrucciones de su fabricante.'],
+      ['¿Cuánto dura la batería de una moto?', 'Yuasa habla de una vida media de 2 a 5 años. Si la tuya pasa de 3 o la moto arranca perezosa, pide que la comprueben.'],
+      ['El motor de arranque gira, pero la moto no arranca. ¿Qué miro?', 'Repasa los pasos de arranque, comprueba que hay gasolina y mira si se queda encendido el testigo de avería del motor. Si está encendido, Honda pide llevarla al concesionario cuanto antes.'],
+    ],
+    fuentes: ['hpcx', 'hcb650', 'yx300', 'yuasag', 'yuasaw', 'yuasa', 'exide'],
+    cta: cta('Que la batería no te pille por sorpresa — gratis, sin registro', 'Apunta en MotoAlDía cuándo la cambiaste y te recuerda cuándo toca revisarla, junto con la ITV, el seguro y el aceite.'),
+  });
+
+  // ---------- Guía 9: ITV desfavorable ----------
+  const art = (n) => `<br><a class="n" href="${esc(F.rd920[1])}" rel="noopener" target="_blank">Real Decreto 920/2017, ${esc(n)}</a>`;
+  const desfav = guia({
+    slug: 'itv-desfavorable-moto', published: '2026-12-20', modified: '2026-12-20', checked: '20 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en el texto consolidado del Real Decreto 920/2017 (BOE) el 20 de diciembre de 2026. Las tarifas y la forma de pedir cita dependen de cada estación y comunidad autónoma. Si la norma cambia, manda la fuente oficial.',
+    h1: 'ITV desfavorable en la moto: qué hacer y qué plazo tienes',
+    title: 'ITV desfavorable en la moto: qué hacer y plazo | MotoAlDía',
+    desc: 'Si la ITV de tu moto sale desfavorable, tienes 2 meses para repararla y volver. Mientras, solo puedes ir al taller y a la estación. Qué hacer, paso a paso.',
+    intro: 'Qué significa cada resultado, el plazo de 2 meses y qué hacer, paso a paso.',
+    lead: '<b>Respuesta corta:</b> si la ITV de tu moto sale <b>desfavorable</b>, tienes <b>2 meses</b> para reparar los defectos graves y volver a pasarla. Mientras tanto, la moto <b>solo puede circular para ir al taller y a la estación</b>. Si sale <b>negativa</b>, no puede circular en absoluto: se mueve en grúa o remolque.',
+    body: `<section aria-labelledby="s-res"><h2 id="s-res">Los resultados de la ITV, de un vistazo</h2>
+<p>Lo que decide el resultado es el defecto más serio que encuentren:</p>
+<div class="tw"><table><thead><tr><th scope="col">Resultado</th><th scope="col">¿Puedes circular?</th><th scope="col">Qué hacer</th></tr></thead><tbody>
+<tr><td><b>Favorable</b><br>sin defectos o solo leves (DL)</td><td>Sí</td><td>Arregla los leves en 2 meses. No hay que volver.</td></tr>
+<tr><td><b>Desfavorable</b><br>algún defecto grave (DG)</td><td>Solo al taller y a la estación</td><td>Repara y vuelve en 2 meses.</td></tr>
+<tr><td><b>Negativa</b><br>algún defecto muy grave (DMG)</td><td>No: en grúa o remolque</td><td>Repara y vuelve en 2 meses.</td></tr>
+</tbody></table></div>
+<p class="n">Real Decreto 920/2017, artículos 9 y 11. Las motos y los ciclomotores siguen las mismas reglas.</p></section>
+<section aria-labelledby="s-def"><h2 id="s-def">Qué significa cada tipo de defecto</h2>
+<ul><li><b>Leve (DL):</b> no afecta de forma significativa a la seguridad ni al medio ambiente.</li>
+<li><b>Grave (DG):</b> reduce la seguridad de la moto o pone en riesgo a otros.</li>
+<li><b>Muy grave (DMG):</b> es un riesgo directo e inmediato para la seguridad vial.</li></ul>
+<p>Varios defectos en la misma pieza pueden sumar y subir de categoría.${art('artículo 9')}</p></section>
+<section aria-labelledby="s-pasos"><h2 id="s-pasos">Qué hacer, paso a paso</h2>
+<ol><li><b>Lee el informe con calma.</b> La estación te da una copia impresa con cada defecto y su calificación.${art('artículo 10')}</li>
+<li><b>Apunta la fecha de hoy.</b> Los 2 meses cuentan desde esta primera inspección.${art('artículo 11')}</li>
+<li><b>Lleva la moto al taller.</b> Con desfavorable puedes ir rodando, pero directo y sin desvíos. Con negativa, en grúa o remolque.</li>
+<li><b>Repara todo lo del informe,</b> también los defectos leves.</li>
+<li><b>Vuelve a la ITV antes de que pasen los 2 meses.</b> Puedes ir a la misma estación o a otra.${art('artículo 11, apartado 8')}</li></ol>
+<p>Una bombilla fundida o un catadióptrico roto a veces se cambian en casa siguiendo el manual. Los frenos, la dirección o la suspensión, siempre en el taller.</p></section>
+<section aria-labelledby="s-seg"><h2 id="s-seg">Cómo es la segunda inspección</h2>
+<p>En la segunda visita revisan otra vez las piezas que tenían defectos. Si encuentran otros nuevos, también cuentan para el resultado.${art('artículo 11, apartado 6')}</p>
+<p>Si sale favorable, te dan la pegatina V-19 y listo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</p></section>
+<section aria-labelledby="s-plazo"><h2 id="s-plazo">¿Y si se pasan los 2 meses?</h2>
+<p>No es el fin del mundo, pero sale peor: ya no basta con revisar lo que falló y te harán la <b>inspección completa</b> otra vez. Eso, sin contar la posible sanción.${art('artículo 11, apartado 4')}</p>
+<p>Además, la DGT apunta en su registro que la moto no puede circular.${art('artículo 11, apartado 5')} Si te paran, lo verán.</p></section>
+<section aria-labelledby="s-rec"><h2 id="s-rec">Si no estás de acuerdo con el resultado</h2>
+<p>Cada comunidad autónoma tiene un procedimiento para corregir resultados que sean claramente incorrectos.${art('artículo 10')} Pregunta en la propia estación cómo reclamar. Mientras tanto, cumple el plazo.</p></section>
+<section aria-labelledby="s-pre"><h2 id="s-pre">Para que no te pase la próxima vez</h2>
+<ul><li><b>Neumáticos:</b> revisa el dibujo y la presión. Lo tienes en la <a href="/guias/presion-neumaticos-moto/">guía de la presión de los neumáticos</a>.</li>
+<li><b>Luces:</b> enciende todas antes de ir, también los intermitentes y la luz de freno con cada maneta.</li>
+<li><b>Papeles:</b> lleva el seguro en vigor y la ficha técnica.</li>
+<li><b>¿Moto de segunda mano?</b> Mira su historial de ITV antes de comprarla, como explicamos en la <a href="/guias/moto-segunda-mano/">guía de segunda mano</a>.</li></ul></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Neumáticos, aceite y mantenimiento de las motos más matriculadas:</p>
+${list(motos.slice(0, 6))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Cuánto tiempo tengo para volver a la ITV si sale desfavorable?', 'Dos meses como máximo, contados desde la primera inspección desfavorable. Si vuelves más tarde, te hacen la inspección completa otra vez.'],
+      ['¿Puedo circular con la moto si la ITV sale desfavorable?', 'Solo para llevarla al taller y para volver a la estación. Para cualquier otra cosa, la moto no puede circular.'],
+      ['¿Qué diferencia hay entre ITV desfavorable y negativa?', 'Desfavorable significa que hay algún defecto grave: puedes ir rodando al taller y a la estación. Negativa significa que hay algún defecto muy grave: la moto no puede circular y hay que moverla en grúa o remolque.'],
+      ['¿Tengo que volver a la misma estación de ITV?', 'No. Puedes volver a la misma o a otra estación, la que elijas.'],
+      ['¿Qué pasa con los defectos leves?', 'La ITV sale favorable, pero tienes que repararlos en 2 meses como mucho. No hace falta volver a la estación para demostrarlo.'],
+      ['En la segunda inspección, ¿revisan toda la moto?', 'Revisan las piezas que tenían defectos. Si ven otros nuevos, también cuentan. Si vuelves fuera de plazo, la inspección es completa.'],
+    ],
+    fuentes: ['rd920', 'adm'],
+    cta: cta('Que no se te pase el plazo: MotoAlDía te avisa — gratis, sin registro', 'Apunta en MotoAlDía la fecha de tu ITV y la app te recuerda la siguiente. También el seguro, las revisiones y lo que toca cambiar.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';
-  const d = 'Guías claras para el motero novato: la ITV, qué moto llevar con el A2, el A1 o el B, el rodaje, el aceite, los neumáticos y cómo guardarla en invierno.';
+  const d = 'Guías claras para moteros novatos: la ITV y qué hacer si sale desfavorable, qué moto llevar con cada carné, la segunda mano, el rodaje, el aceite y más.';
   const canon = SITE + '/guias/';
   const body = `<h1>Guías para moteros</h1>
 <p>Lo que necesitas saber, explicado sin agobios y con la fuente oficial al lado.</p>
