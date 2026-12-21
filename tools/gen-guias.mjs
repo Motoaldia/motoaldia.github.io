@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -51,6 +51,17 @@ const F = {
   yuasag: ['Yuasa (EE. UU.): mantenimiento y almacenamiento de la batería (en inglés)', 'https://www.yuasabatteries.com/resources/battery-maintenance-storage/'],
   yuasaw: ['Yuasa (EE. UU.): la batería en invierno (en inglés)', 'https://www.yuasabatteries.com/winter-battery-storage/'],
   exide: ['Exide (fabricante de baterías): consejos de invierno para la batería del coche (en inglés)', 'https://www.exidegroup.com/uk/en/winter-tips-for-long-battery-life'],
+  // Cadena
+  kz900: ['Kawasaki: manual del propietario Z900, en español, publicado por Auteco (distribuidor en Colombia)', 'https://blog.auteco.com.co/wp-content/uploads/2020/06/Manual-de-propietario_z900.pdf'],
+  didf: ['D.I.D (fabricante de cadenas): preguntas frecuentes (en inglés)', 'https://didchain.com/pages/faq-frequently-asked-questions'],
+  // Regalos y equipación
+  rd518: ['Real Decreto 518/2026, que modifica el Reglamento General de Circulación (BOE): artículo 118 y disposiciones transitorias', 'https://www.boe.es/boe/dias/2026/06/26/pdfs/BOE-A-2026-13889.pdf'],
+  dgtvul: ['DGT: nota de prensa sobre los cambios del Reglamento General de Circulación (23 de junio de 2026)', 'https://www.dgt.es/comunicacion/notas-de-prensa/20260623-RD-usuarios-vulnerables/'],
+  dgtmoto: ['DGT: viaja seguro en moto', 'https://www.dgt.es/muevete-con-seguridad/viaja-seguro/en-moto/'],
+  dgtair: ['DGT: guía y catálogo de airbags para motoristas de ANESDOR (19 de diciembre de 2025)', 'https://www.dgt.es/comunicacion/notas-de-prensa/20251219-impulso-airbag-para-motoristas/index.html'],
+  ocug: ['OCU: cómo elegir guantes de moto', 'https://www.ocu.org/coches/coches/consejos/guantes-moto-como-elegir'],
+  eurof: ['Eurofins (laboratorio de ensayos): normas europeas de la ropa de moto (en inglés)', 'https://www.eurofins.com/textile-leather/articles/safeguarding-bikers-navigating-eu-regulations-for-motorcyclist-protective-garments/'],
+  devol: ['Compraventa de productos: devoluciones, administracion.gob.es', 'https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/devolucion'],
 };
 
 export function buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch }) {
@@ -144,7 +155,7 @@ ${list(motos.slice(0, 6))}
   const a2limitada = motos.filter(m => m.lic !== 'A2' && g(m.lic) === 'A2');
   const a1 = motos.filter(m => g(m.lic) === 'A1');
   const a2 = guia({
-    slug: 'carne-a2-que-moto', published: '2026-12-13', checked: '13 de diciembre de 2026',
+    slug: 'carne-a2-que-moto', published: '2026-12-13', modified: '2026-12-21', checked: '13 de diciembre de 2026',
     h1: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     title: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     desc: 'Con el A2 llevas motos de hasta 35 kW y 0,2 kW/kg, también limitadas. Qué permiten el AM y el A1, la 125 con el B de más de 3 años y cómo pasar del A2 al A.',
@@ -177,7 +188,8 @@ ${list(a2directo)}
 ${list(a2limitada)}</section>
 <section aria-labelledby="s-fa1"><h2 id="s-fa1">Fichas de 125 (A1 o B de más de 3 años)</h2>
 ${list(a1)}
-<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p>
+<p class="n">¿Buscas un detalle para quien acaba de sacarse el carné? <a href="/guias/regalos-para-moteros/">Regalos para moteros que empiezan</a>.</p></section>`,
     faq: [
       ['¿Qué moto puedo llevar con el A2?', 'Una de hasta 35 kW (algo menos de 47 CV) y con una relación potencia/peso de 0,2 kW/kg como máximo. Con el A2 también puedes llevar todo lo del A1 y del AM.'],
       ['¿Puedo llevar una moto grande limitada con el A2?', 'Sí, siempre que, una vez limitada, no pase de 35 kW ni de 0,2 kW/kg, y que la versión original no tenga más del doble de potencia (es decir, 70 kW como máximo).'],
@@ -345,7 +357,7 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
 <p class="aff">${chargerBtn}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const invernaje = guia({
-    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-16', checked: '15 de diciembre de 2026',
+    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-21', checked: '15 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales oficiales, el BOE y la DGT el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Cómo guardar la moto en invierno y volver a arrancarla',
     title: 'Cómo guardar la moto en invierno | MotoAlDía',
@@ -377,7 +389,8 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
 <li><b>Cada cuánto cargarla.</b> Una vez al mes, según Kymco y el apartado de almacenamiento de Yamaha.</li>
 <li><b>Qué cable va primero.</b> Al desmontarla, el negativo. Al montarla, el positivo.${src('yx300', 'XMAX 250/300, p. 8-28')}${src('kag', 'Agility S 125, p. 75 y 76')}</li></ul>
 <p><b>No uses un cargador de coche.</b> Honda avisa de que puede sobrecalentar la batería y dañarla, y pide sacarla de la moto antes de cargarla.${src('hpcx', 'PCX125, p. 141')}</p>
-${affCharger}</section>
+${affCharger}
+<p class="n">¿Es para regalar? Mira los <a href="/guias/regalos-para-moteros/">regalos para moteros que empiezan</a>.</p></section>
 <section aria-labelledby="s-gas"><h2 id="s-gas">La gasolina: ¿depósito lleno o vacío?</h2>
 <p><b>Lleno, según Yamaha,</b> y con estabilizador de gasolina. Así se evita que el depósito se oxide y que la gasolina se estropee.${src('yx400', 'XMAX 400, p. 8-4')}</p>
 <p>En la XMAX 250/300, después de echar el estabilizador hay que dejar el motor en marcha 5 minutos. Hazlo al aire libre.${src('yx300', 'p. 9-4')}</p>
@@ -388,7 +401,7 @@ ${affCharger}</section>
 <p>Deja la presión en la cifra de tu manual. Si dudas, mira la <a href="/guias/presion-neumaticos-moto/">guía de la presión de los neumáticos</a>.</p></section>
 <section aria-labelledby="s-cad"><h2 id="s-cad">Si tu moto lleva cadena</h2>
 <p>Los scooters de la tabla no llevan cadena, pero muchas motos con marchas sí. En la CB125R, Honda pide <b>lubricar la cadena</b> antes de guardarla, después de lavar la moto.${src('hcb125', 'CB125R, p. 124')}</p>
-<p>Límpiala con un producto para cadenas con juntas tóricas y engrásala con un lubricante específico. Nada de agua a presión, cepillos de alambre ni disolventes. Y que no caiga grasa en los frenos ni en los neumáticos.${src('hcb125', 'CB125R, p. 62')}</p></section>
+<p>Límpiala con un producto para cadenas con juntas tóricas y engrásala con un lubricante específico. Nada de agua a presión, cepillos de alambre ni disolventes. Y que no caiga grasa en los frenos ni en los neumáticos. Aquí tienes <a href="/guias/engrasar-cadena-moto/">cada cuánto engrasarla y cómo hacerlo</a>.${src('hcb125', 'CB125R, p. 62')}</p></section>
 <section aria-labelledby="s-tal"><h2 id="s-tal">Dos pasos extra de Yamaha</h2>
 <ul><li><b>Tapar el escape</b> con una bolsa de plástico, para que no entre humedad. Hazlo en frío y déjate una nota a la vista para quitarla antes de arrancar.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-5')}</li>
 <li><b>Proteger el motor por dentro</b> con un poco de aceite por el hueco de la bujía. Si no lo has hecho nunca, déjaselo al taller: el manual avisa del riesgo de chispas y lesiones si no se hace bien.${src('yx400', 'XMAX 400, p. 8-4')}${src('yx300', 'XMAX 250/300, p. 9-4')}</li></ul></section>
@@ -817,11 +830,161 @@ ${list(motos.slice(0, 6))}
     cta: cta('Que no se te pase el plazo: MotoAlDía te avisa — gratis, sin registro', 'Apunta en MotoAlDía la fecha de tu ITV y la app te recuerda la siguiente. También el seguro, las revisiones y lo que toca cambiar.'),
   });
 
-  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav];
+  // ---------- Guía 10: regalos para moteros que empiezan ----------
+  // Obligaciones y consejos: BOE, DGT, OCU, Eurofins y administracion.gob.es (21-12-2026).
+  // Sin precios ni modelos concretos a propósito: los botones son búsquedas, no recomendaciones de un producto.
+  const regBtn = (q, txt) => { const b = amzBtn(q, txt, true, 'equipo'); return b ? `\n<p class="aff">${b}</p>` : ''; };
+  const regAviso = amzBtn('guantes moto homologados', 'x', true, 'equipo') ? `<p class="n"><b>Enlaces de afiliado:</b> los botones de Amazon abren una búsqueda. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const regalos = guia({
+    slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-21', checked: '21 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados el 21 de diciembre de 2026. La selección de ideas es nuestra; las obligaciones, las normas y los plazos salen de estas fuentes. Si la norma cambia, manda la fuente oficial.',
+    h1: 'Regalos para moteros que empiezan: qué acierta y qué no',
+    title: 'Regalos para moteros que empiezan | MotoAlDía',
+    desc: 'Regalos para moteros novatos que sí se usan: guantes, manómetro, candado, mantenedor de batería y más. Qué etiqueta mirar, cómo acertar la talla y qué evitar.',
+    intro: 'Ideas que sí se usan, qué etiqueta mirar, cómo acertar la talla y qué evitar.',
+    lead: '<b>Respuesta corta:</b> el regalo más seguro para un motero que empieza son unos <b>guantes de moto con etiqueta EN 13594</b>: desde el 1 de octubre de 2026, los guantes de protección son obligatorios fuera de ciudad. Si no sabes su talla, regala algo que no la necesite: un <b>manómetro</b>, un <b>candado</b> o un <b>mantenedor de batería</b>. El casco, mejor que se lo pruebe.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué regalar, de un vistazo</h2>
+<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scope="col">¿Necesitas su talla?</th><th scope="col">Qué comprobar</th></tr></thead><tbody>
+<tr><td><b>Guantes</b></td><td>Sí</td><td>Etiqueta EN 13594</td></tr>
+<tr><td><b>Manómetro</b></td><td>No</td><td>Que sirva para válvula de moto</td></tr>
+<tr><td><b>Candado</b></td><td>No</td><td>Que encaje en su moto</td></tr>
+<tr><td><b>Mantenedor de batería</b></td><td>No</td><td>Que sea para su tipo de batería</td></tr>
+<tr><td><b>Kit para la cadena</b></td><td>No</td><td>Que su moto lleve cadena</td></tr>
+<tr><td><b>Braga para el cuello</b></td><td>No</td><td>Que quepa bajo el casco</td></tr>
+<tr><td><b>Chaqueta</b></td><td>Sí</td><td>Clase EN 17092</td></tr>
+<tr><td><b>Casco</b></td><td>Sí, y probárselo</td><td>Homologación R22</td></tr>
+</tbody></table></div>
+${regAviso}</section>
+<section aria-labelledby="s-gua"><h2 id="s-gua">Guantes: el regalo que además es obligatorio</h2>
+<p>Desde el 1 de octubre de 2026, conductor y pasajero de moto o ciclomotor tienen que llevar <b>guantes de protección en vías interurbanas</b>. En ciudad no son obligatorios, pero las manos se agradecen igual.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
+<ul><li><b>La etiqueta.</b> Busca por dentro la norma <b>EN 13594</b>. Hay nivel 1 y nivel 2; el 2 protege más y lleva el puño más largo.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
+<li><b>La talla.</b> Mide el contorno de la mano por debajo de los nudillos. De 20 a 22 cm suele ser una talla 8 o M. Cada marca tiene su tabla: mírala.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
+<li><b>La época.</b> Los hay de invierno y de verano. En Reyes, los de invierno se estrenan al día siguiente.</li></ul>
+<p>Truco para no estropear la sorpresa: mira la talla en la etiqueta de unos guantes que ya use.</p>${regBtn('guantes moto invierno EN 13594', 'Buscar guantes de invierno en Amazon')}</section>
+<section aria-labelledby="s-sin"><h2 id="s-sin">Regalos que no necesitan talla</h2>
+<h3>Manómetro para los neumáticos</h3>
+<p>Pequeño y útil. Le sirve para medir la presión en casa, con la goma fría, que es como hay que hacerlo. Si no sabe por dónde empezar, pásale la <a href="/guias/presion-neumaticos-moto/">guía de la presión de los neumáticos</a>.</p>${regBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon')}
+<h3>Candado</h3>
+<p>Para el que aparca en la calle. Hay candados de disco, cadenas y candados en U. Si es de disco, comprueba que entra en el suyo, y mejor con un cable de aviso para no arrancar con él puesto.</p>${regBtn('candado moto antirrobo', 'Buscar candado en Amazon')}
+<h3>Mantenedor de batería</h3>
+<p>Si la moto pasa semanas parada en el garaje, este es su regalo. Tiene que ser <b>para baterías de moto</b> y para el tipo que lleva la suya, y hace falta un enchufe cerca. Se entiende mejor con la <a href="/guias/invernaje-moto/">guía para guardar la moto en invierno</a>.</p>${regBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon')}
+<h3>Kit para limpiar y engrasar la cadena</h3>
+<p>Limpiador, cepillo y lubricante. Antes, mira su moto: <b>la mayoría de los scooters no lleva cadena</b>. Si la lleva, el producto debe ser apto para cadenas con retenes (juntas tóricas). Aquí explicamos <a href="/guias/engrasar-cadena-moto/">cada cuánto se engrasa y cómo</a>.${web('hcb125', 'Honda CB125R, manual, p. 62')}</p>${regBtn('kit limpieza cadena moto', 'Buscar kit de cadena en Amazon')}
+<h3>Braga para el cuello</h3>
+<p>Un detalle pequeño que en enero se usa a diario. La DGT recomienda la braga o el cuello polar contra el frío.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p>${regBtn('braga cuello moto invierno', 'Buscar braga de cuello en Amazon')}</section>
+<section aria-labelledby="s-cha"><h2 id="s-cha">Si el presupuesto da para más</h2>
+<h3>Chaqueta con protecciones</h3>
+<p>Fíjate en la clase de la norma <b>EN 17092</b> que pone en la etiqueta:${web('eurof', 'Eurofins, normas de la ropa de moto')}</p>
+<ul><li><b>AAA:</b> la que más protege.</li><li><b>AA:</b> protección intermedia.</li><li><b>A:</b> uso ligero, lo mínimo.</li><li><b>B:</b> aguanta el roce como la A, pero viene sin protectores de impacto.</li><li><b>C:</b> solo sirve para sujetar protectores, con otra prenda.</li></ul>
+<h3>Airbag</h3>
+<p>Regalazo, pero no lo compres a ciegas. La DGT apoya una guía con un catálogo de modelos que cumplen los requisitos legales: comprueba que la marca y el modelo están ahí. Y que sea compatible con su chaqueta.${web('dgtair', 'DGT, airbag para motoristas')}</p></section>
+<section aria-labelledby="s-cas"><h2 id="s-cas">¿Y un casco?</h2>
+<p>Buen regalo, mala sorpresa: <b>tiene que probárselo</b>. Mejor id juntos a la tienda o regala un vale. La DGT da estos consejos:${web('dgtmoto', 'DGT, viaja seguro en moto')}</p>
+<ul><li>Mide la cabeza por encima de las cejas y de las orejas: 54 cm son una talla 54.</li>
+<li>Si duda entre dos tallas, la más ajustada.</li>
+<li>Para carretera, mejor integral.</li>
+<li><b>Nunca de segunda mano:</b> no sabes si ha tenido un golpe.</li></ul>
+<p>Tiene que estar homologado según el Reglamento R22 de Naciones Unidas: lleva una etiqueta con una «E» y un número.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p></section>
+<section aria-labelledby="s-no"><h2 id="s-no">Lo que mejor no regalar</h2>
+<ul><li><b>Guantes o chaquetas «estilo motero»</b> sin etiqueta de protección. Son moda, no equipación.</li>
+<li><b>Aceite, pastillas o neumáticos a ojo.</b> Cada moto pide los suyos. Si quieres ir por ahí, mira antes <a href="/motos/">la ficha de su moto</a> y su manual.</li>
+<li><b>Pegatinas o pintura para el casco.</b> La DGT aconseja no pintarlo ni ponerle adhesivos.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li></ul></section>
+<section aria-labelledby="s-dev"><h2 id="s-dev">Por si no aciertas: los cambios</h2>
+<ul><li><b>Comprado por internet a una tienda:</b> en general hay 14 días naturales para devolverlo desde que lo recibes. Si lo compras con mucha antelación, el plazo puede acabar antes de Reyes: pregunta si lo amplían por Navidad.</li>
+<li><b>Comprado en tienda física:</b> si no tiene ningún defecto, la ley no obliga a cambiarlo. Muchas tiendas lo hacen: pregunta el plazo y guarda el tique.</li>
+<li><b>Hecho a medida o personalizado:</b> no tiene esos 14 días.</li></ul>
+<p class="n">Fuente: ${ext('devol')}.</p></section>
+<section aria-labelledby="s-gra"><h2 id="s-gra">Un regalo gratis</h2>
+<p>¿Acaba de estrenar carné o moto? Mándale la guía de <a href="/guias/carne-a2-que-moto/">qué moto puede llevar con su carné</a> o la del <a href="/guias/rodaje-moto-nueva/">rodaje de una moto nueva</a>. No cuesta nada y le quita un montón de dudas.</p></section>`,
+    faq: [
+      ['¿Qué le regalo a alguien que acaba de sacarse el carné de moto?', 'Unos guantes de moto con etiqueta EN 13594 si conoces su talla. Si no, algo que no la necesite: un manómetro, un candado, una braga para el cuello o un mantenedor de batería.'],
+      ['¿Son obligatorios los guantes de moto en España?', 'Sí, en vías interurbanas y desde el 1 de octubre de 2026, tanto para quien conduce como para el pasajero. En todo tipo de vías es obligatorio, además, el calzado cerrado que cubra todo el pie.'],
+      ['¿Es buena idea regalar un casco?', 'Sí, pero no por sorpresa: tiene que probárselo. La DGT aconseja elegir la talla más ajustada si hay duda y no comprar nunca un casco de segunda mano.'],
+      ['¿Cómo sé si unos guantes son de moto de verdad?', 'Busca en la etiqueta interior la norma EN 13594 y el nivel, 1 o 2. Si no aparece, no cuentes con que protejan en una caída.'],
+      ['¿Qué le regalo a alguien que tiene un scooter?', 'Guantes, candado, manómetro, braga para el cuello o mantenedor de batería. El kit de cadena no: la mayoría de los scooters no lleva cadena.'],
+      ['¿Se puede devolver un regalo de moto?', 'Si se compró por internet a una tienda, en general hay 14 días naturales desde que se recibe. En tienda física depende de lo que ofrezca cada comercio, salvo que el producto tenga un defecto.'],
+    ],
+    fuentes: ['rd518', 'dgtvul', 'dgtmoto', 'dgtair', 'ocug', 'eurof', 'devol', 'hcb125'],
+    cta: cta('Otro regalo que no cuesta nada: MotoAlDía — gratis, sin registro', 'Le recuerda la ITV, el seguro y las revisiones, y guarda el historial de su moto en el móvil.'),
+  });
+
+  // ---------- Guía 11: engrasar la cadena ----------
+  // Leído en los manuales oficiales el 21-12-2026. Yamaha acepta queroseno y D.I.D lo desaconseja: se cuentan las dos cosas.
+  const cadBtn = amzBtn('limpiador y lubricante cadena moto juntas toricas', 'Buscar kit de cadena en Amazon', true, 'cadena');
+  const affCad = cadBtn ? `<p class="aff">${cadBtn}</p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const cadena = guia({
+    slug: 'engrasar-cadena-moto', published: '2026-12-21', modified: '2026-12-21', checked: '21 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en los manuales y en la web de D.I.D el 21 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
+    h1: 'Cada cuánto engrasar la cadena de la moto (y cómo se hace)',
+    title: 'Cada cuánto engrasar la cadena de la moto | MotoAlDía',
+    desc: 'La cadena de la moto se engrasa cada 800 o 1.000 km, y siempre después de lavarla o de rodar con lluvia. Cómo limpiarla, qué usar y cómo medir la holgura.',
+    intro: 'Cada cuántos kilómetros, cómo limpiarla, qué producto usar y cómo medir la holgura.',
+    lead: '<b>Respuesta corta:</b> la cadena se engrasa <b>cada 800 o 1.000 km</b>, según los manuales de Honda y Yamaha que hemos leído, y <b>también después de lavar la moto o de rodar con lluvia</b>. Límpiala antes, usa un lubricante para cadenas con juntas tóricas y hazlo siempre con el <b>motor apagado</b>. Si tienes un scooter, lo más seguro es que no lleve cadena.',
+    body: `<section aria-labelledby="s-cua"><h2 id="s-cua">Cada cuántos kilómetros, según el manual</h2>
+<div class="tw"><table><thead><tr><th scope="col">Moto</th><th scope="col">Revisar y engrasar</th><th scope="col">Holgura</th></tr></thead><tbody>
+<tr><td>Honda CB125R (2018)${src('hcb125', 'p. 55 y 90')}</td><td>Cada 1.000 km</td><td>30–40 mm</td></tr>
+<tr><td>Honda CB650R y CBR650R${src('hcb650', 'p. 112 y 138')}</td><td>Cada 1.000 km</td><td>43–48 mm</td></tr>
+<tr><td>Yamaha YZF-R125 (2021)${src('yr125', 'p. 6-6 y 6-26')}</td><td>Cada 1.000 km y tras lavado, lluvia o zonas húmedas</td><td>30–40 mm</td></tr>
+<tr><td>Yamaha MT-07 (manual de 2014)${src('ymt07', 'p. 6-5 y 6-23')}</td><td>Cada 800 km y tras lavado, lluvia o zonas mojadas</td><td>51–56 mm</td></tr>
+</tbody></table></div>
+<p class="n">Son ejemplos: ni los kilómetros ni la holgura valen para otra moto. Los tuyos están en la tabla de mantenimiento de tu manual.</p>
+<h3>Cuándo toca antes</h3>
+<ul><li><b>Si ha llovido o la has lavado.</b> Sécala y engrásala cuanto antes, para que no se oxide. Yamaha añade el mar y las carreteras con sal.${src('ymt07', 'MT-07, p. 7-3')}</li>
+<li><b>Si la ves seca.</b> Kawasaki no espera a los kilómetros: en la Z900 pide engrasarla tras la lluvia o cuando se reseque.${src('kz900', 'Z900, p. 127')}</li>
+<li><b>Si ruedas por polvo.</b> Con polvo o humedad se gasta más rápido.${src('yr125', 'YZF-R125, p. 6-27')}</li>
+<li><b>Si la vas a guardar.</b> Engrásala antes de dejarla parada. Tienes el resto de pasos en la guía de <a href="/guias/invernaje-moto/">invernaje</a>.</li></ul></section>
+<section aria-labelledby="s-como"><h2 id="s-como">Cómo limpiarla y engrasarla, paso a paso</h2>
+<ol><li><b>Motor apagado y punto muerto.</b> La rueda se gira con la mano, nunca con el motor: la cadena puede atraparte los dedos. Si no tienes caballete que levante la rueda, avanza la moto poco a poco.</li>
+<li><b>Limpia.</b> Paño seco y limpiador para cadenas con juntas tóricas, o detergente neutro. Si está muy sucia, un cepillo suave.${src('hcb125', 'CB125R, p. 63')}</li>
+<li><b>Seca.</b> El lubricante va sobre la cadena limpia y seca.</li>
+<li><b>Engrasa.</b> Poca cantidad, a los dos lados de los rodillos, dando la vuelta completa a la cadena. Después, quita lo que sobre con un paño.${src('kz900', 'Z900, p. 127')}</li>
+<li><b>Mira los frenos y los neumáticos.</b> No puede quedar ni una gota: con grasa, ni frenan ni agarran.${src('hcb125', 'CB125R, p. 63')}</li></ol></section>
+<section aria-labelledby="s-que"><h2 id="s-que">Qué producto usar y cuáles no</h2>
+<p>Muchas cadenas llevan unas gomitas entre los eslabones: las <b>juntas tóricas</b> (o retenes, <i>O-ring</i> y <i>X-ring</i> en los envases). Guardan la grasa de dentro, y un producto malo las estropea. Busca en el bote que sea apto para ellas.</p>
+<ul><li><b>Sí:</b> lubricante para cadenas con juntas tóricas. Si no lo encuentras, Honda acepta aceite de engranajes SAE 80 o 90.${src('hcb125', 'CB125R, p. 63')}</li>
+<li><b>No:</b> gasolina, benceno, cepillo de alambre, limpiadores abrasivos, vapor ni agua a presión.${src('hcb125', 'CB125R, p. 63')}</li>
+<li><b>No en Yamaha:</b> aceite de motor. Puede dañar las juntas.${src('yr125', 'YZF-R125, p. 6-27 y 6-28')}</li></ul>
+<h3>¿Y el queroseno?</h3>
+<p>Aquí no se ponen de acuerdo. Yamaha dice que limpies la cadena con queroseno y un cepillo blando.${src('yr125', 'YZF-R125, p. 6-27')}</p>
+<p>D.I.D, que fabrica cadenas, no lo recomienda para ninguna. Si dudas, un limpiador apto para juntas tóricas te evita el problema.${web('didf', 'D.I.D, preguntas frecuentes')}</p>
+${affCad}</section>
+<section aria-labelledby="s-hol"><h2 id="s-hol">Cómo saber si está floja o tensa</h2>
+<p>La holgura es lo que sube y baja la cadena cuando la empujas con el dedo. Así se mide en la CB125R y la CB650R:${src('hcb125', 'CB125R, p. 90')}${src('hcb650', 'CB650R y CBR650R, p. 138')}</p>
+<ol><li>Moto en el caballete lateral, en suelo firme y llano, en punto muerto y con el motor apagado.</li>
+<li>Empuja el tramo de abajo y mide cuánto se mueve. El punto exacto donde se mide cambia según la moto.</li>
+<li>Avanza un poco la moto y repite. Si en unos sitios está floja y en otros tensa, puede haber eslabones agarrotados: al taller.</li></ol>
+<p><b>No salgas con la cadena muy floja.</b> Honda pone el tope en 50 mm en la CB125R y en 53 mm en la CB650R. Una holgura incorrecta puede hacer que la cadena se salga o se rompa.${src('yr125', 'YZF-R125, p. 6-26')}</p>
+<p>Si hay que ajustarla y no lo has hecho nunca, que lo haga el taller: Honda lo recomienda, porque hacen falta herramientas y dejar la rueda bien alineada.${src('hcb125', 'CB125R, p. 91')}</p></section>
+<section aria-labelledby="s-cam"><h2 id="s-cam">Cuándo hay que cambiarla</h2>
+<p>Engrasar no arregla una cadena gastada. Llévala al taller si ves esto:${src('hcb125', 'CB125R, p. 62')}</p>
+<ul><li>Rodillos dañados, pasadores flojos o eslabones deformados.</li>
+<li>Falta alguna junta tórica.</li>
+<li>Dientes gastados o rotos en el piñón o la corona.</li></ul>
+<p>Una cadena nueva con piñones gastados se estropea enseguida. Por eso D.I.D pide cambiar cadena y piñones a la vez.${web('didf', 'D.I.D, preguntas frecuentes')}</p>
+<p>¿Estás mirando una moto usada? Fíjate también en esto: te lo contamos en la guía de <a href="/guias/moto-segunda-mano/">segunda mano</a>.</p></section>
+<section aria-labelledby="s-sco"><h2 id="s-sco">¿Y si tengo un scooter?</h2>
+<p>La mayoría de los scooters llevan <b>correa y variador</b>, no cadena, y la correa <b>no se engrasa</b>. Se revisa y se cambia por kilómetros, en el taller. Si no sabes qué lleva tu moto, míralo en su <a href="/motos/">ficha</a>, en «Transmisión».</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos con cadena</h2>
+${list(pick(['yamaha-mt07', 'honda-cb500', 'kawasaki-z900', 'yamaha-mt03', 'kawasaki-z650', 'honda-cb750hornet']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Cada cuántos kilómetros se engrasa la cadena de la moto?', 'Cada 1.000 km en las Honda CB125R, CB650R y CBR650R y en la Yamaha YZF-R125, y cada 800 km en la Yamaha MT-07 (manual de 2014). Mira la tabla de mantenimiento de tu manual.'],
+      ['¿Hay que engrasar la cadena después de la lluvia?', 'Sí. Yamaha y Kawasaki lo piden en sus manuales, aunque no hayan pasado los kilómetros. Sécala antes de engrasarla. Después de lavar la moto, lo mismo.'],
+      ['¿Puedo engrasar la cadena sin limpiarla?', 'Mejor no. Honda pide quitar la suciedad antes de aplicar el lubricante. Si está sucia, pásale un limpiador apto para juntas tóricas y sécala.'],
+      ['¿Puedo usar aceite de motor para la cadena?', 'Yamaha lo prohíbe, porque puede dañar las juntas tóricas. Usa un lubricante para cadenas con juntas tóricas. Honda acepta aceite de engranajes SAE 80 o 90 si no lo encuentras.'],
+      ['¿Puedo engrasar la cadena con el motor en marcha?', 'No. Es peligroso: la cadena puede atraparte los dedos. Apaga el motor, pon punto muerto y gira la rueda con la mano.'],
+      ['¿Los scooters llevan cadena?', 'La mayoría no: llevan correa y variador, y la correa no se engrasa. Se revisa y se cambia por kilómetros en el taller.'],
+    ],
+    fuentes: ['hcb125', 'hcb650', 'yr125', 'ymt07', 'kz900', 'didf'],
+    cta: cta('¿Cuándo la engrasaste por última vez? MotoAlDía te lo recuerda — gratis, sin registro', 'Apunta el engrase y tus kilómetros y la app te dice cuándo toca otra vez, junto con el aceite, la ITV y el seguro.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';
-  const d = 'Guías claras para moteros novatos: la ITV y qué hacer si sale desfavorable, qué moto llevar con cada carné, la segunda mano, el rodaje, el aceite y más.';
+  const d = 'Guías claras para moteros novatos: la ITV y qué hacer si sale desfavorable, qué moto llevar con cada carné, la segunda mano, el rodaje, regalos y más.';
   const canon = SITE + '/guias/';
   const body = `<h1>Guías para moteros</h1>
 <p>Lo que necesitas saber, explicado sin agobios y con la fuente oficial al lado.</p>
