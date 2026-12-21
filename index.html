@@ -2065,7 +2065,8 @@ const CRASHTXT=['Eso no lo cubre el seguro 😅','La ITV no aprueba esa maniobra
 let G=null;
 const svgImg=s=>{const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '));return i};
 function gameHealth(m){try{const k=tasks(m).map(t=>health(m,t).h).filter(h=>h!==null);return k.length?Math.round(k.reduce((a,b)=>a+b,0)/k.length):50}catch(e){return 50}}
-function gameBtnHTML(m){const g=S.game||{};return `<button class="gbtn" type="button" data-a="game"><span class="gbi">🎮</span><span><b>Corre con tu moto</b><small>${g.best?'Tu récord: '+nf(g.best)+' pts':'Esquiva, salta y usa el turbo'}</small></span><span class="gbg">JUGAR ›</span></button>`}
+/* El juego ya no sale en la pantalla principal: enlace discreto en el perfil, pestaña «Medallas» */
+function gameLinkHTML(){const g=S.game||{};return `<button class="link" data-p="game" type="button" style="justify-self:start">🎮 Minijuego «Corre con tu moto»${g.best?' · récord '+nf(g.best):''}</button>`}
 
 function gMHead(x,hair,girl){if(girl)gLn(x,[[-9,4],[-15,10],[-17,18]],6,hair);
  gCi(x,0,0,12,hair);gEl(x,4.2,3,8,8,'#F5CDA7');
@@ -2822,10 +2823,10 @@ function diyHTML(m){
 }
 
 /* Panel de perfil */
-let profOpen=false,profTab='av';
+let profOpen=false,profTab='md';
 function openProf(){profOpen=true;trk('perfil-abierto');renderProf()}
 function closeProf(){profOpen=false;const e=document.getElementById('prof');if(e)e.remove();renderMe()}
-function renderMe(){const b=document.getElementById('meBtn');if(!b)return;const p=prof();b.innerHTML=avatarSVG(p.av||AV0,34)+`<span>${esc(p.name||'Tu perfil')}</span>`}
+function renderMe(){const b=document.getElementById('meBtn');if(!b)return;const p=prof();const own=p.av&&Object.keys(AV0).some(k=>p.av[k]!==AV0[k]);b.innerHTML=(own?avatarSVG(p.av,34):'<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c.8-4 4-6 8-6s7.2 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')+`<span>${esc(p.name||'Tu perfil')}</span>`}
 function renderProf(){
  if(!profOpen)return;const p=prof(),a=Object.assign({},AV0,p.av||{}),M=medals(),lv=level();
  let e=document.getElementById('prof');
@@ -2834,12 +2835,12 @@ function renderProf(){
  const opt=(k,v,lab,sw)=>{const key=k+':'+v,ok=unlocked(key),on=a[k]===v;return `<button class="avo${on?' on':''}${ok?'':' lk'}" data-av="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${ok?'':`aria-disabled="true" title="Se desbloquea con ${esc(LOCK[key].t)}"`}>${sw?`<i style="background:${v}"></i>`:''}${esc(lab)}${ok?'':' 🔒'}</button>`};
  const row=(k,t,sw)=>`<div class="avr"><h4>${t}</h4><div class="avs">${AV[k].map(([v,l])=>opt(k,v,l,sw)).join('')}</div></div>`;
  const link='https://motoaldia.es/?ref='+p.code;
- e.innerHTML=`<div class="pbox"><div class="ptop"><div class="pav">${avatarSVG(a,88)}</div><div style="flex:1;min-width:0"><label class="mute" style="font-size:13px">Tu nombre de piloto<input id="pname" maxlength="24" value="${esc(p.name||'')}" placeholder="Ej.: Chris"></label>
+ e.innerHTML=`<div class="pbox"><div class="ptop">${profTab==='av'?`<div class="pav">${avatarSVG(a,88)}</div>`:''}<div style="flex:1;min-width:0"><label class="mute" style="font-size:13px">Tu nombre de piloto<input id="pname" maxlength="24" value="${esc(p.name||'')}" placeholder="Ej.: Chris"></label>
  <p style="margin:6px 0 0"><b>Nivel ${lv.t}</b> · ${lv.k} de ${M.length} medallas</p></div><button class="btn sm" data-p="close" aria-label="Cerrar">✕</button></div>
- <div class="chips ptabs">${[['av','Avatar'],['md','Medallas'],['inv','Invita'],['dt','Tus datos']].map(([k,l])=>`<button class="chip" data-p="tab" data-id="${k}" aria-pressed="${profTab===k}">${l}</button>`).join('')}</div>
+ <div class="chips ptabs">${[['md','Medallas'],['inv','Invita'],['dt','Tus datos'],['av','Avatar']].map(([k,l])=>`<button class="chip" data-p="tab" data-id="${k}" aria-pressed="${profTab===k}">${l}</button>`).join('')}</div>
  <div class="pcont">${
   profTab==='av'?`<p class="mute" style="margin:0">Lo que tiene candado se desbloquea apuntando mantenimientos y ganando medallas. Lo marcado con ⭐ es exclusivo: se gana invitando a un amigo.</p>${row('genero','Piloto')}${row('piel','Piel',1)}${row('peinado','Peinado')}${row('pelo','Color del pelo',1)}${row('cabeza','Cabeza')}${a.cabeza==='casco'?row('tipo','Casco')+row('casco','Color del casco',1)+row('acabado','Acabado')+row('deco','Decoración'):''}${a.deco==='numero'||a.ropa==='cross'?`<label class="avr">Dorsal<input id="pnum" inputmode="numeric" maxlength="2" value="${esc(a.num)}" style="max-width:90px"></label>`:''}${row('acento','Color de la decoración',1)}${a.cabeza==='casco'?row('visor','Visera'):''}${row('extra','Extras')}${row('ropa','Ropa')}${row('chaqueta','Color de la ropa',1)}${row('fondo','Fondo',1)}`:
-  profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small>${rewardsOf(x.id).length?`<small class="rw">🎁 ${rewardsOf(x.id).map(esc).join(' · ')}</small>`:''}</div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p><button class="btn" data-p="ano" type="button" style="justify-self:start">🏁 Ver tu año motero ${new Date().getFullYear()}</button>`:
+  profTab==='md'?`<div class="mgrid">${M.map(x=>`<div class="med${x.ok?' ok':''}"><span class="mi">${x.ok?x.ic:'🔒'}</span><b>${esc(x.n)}</b><small class="mute">${esc(x.d)}</small>${rewardsOf(x.id).length?`<small class="rw">🎁 ${rewardsOf(x.id).map(esc).join(' · ')}</small>`:''}</div>`).join('')}</div><p class="mute" style="margin:0;font-size:13px">Solo cuentan tus motos, no la de ejemplo.</p><button class="btn" data-p="ano" type="button" style="justify-self:start">🏁 Ver tu año motero ${new Date().getFullYear()}</button>${gameLinkHTML()}`:
   profTab==='inv'?`<h3 style="margin:0">Invita a tus amigos moteros</h3><p style="margin:0">Pásales tu enlace: MotoAlDía es gratis y les avisa de la ITV, el seguro y el mantenimiento.</p>
    <div class="row" style="gap:8px"><button class="btn pri" data-p="share">Compartir invitación</button><a class="btn" data-p="wa" href="https://wa.me/?text=${encodeURIComponent('Mira MotoAlDía, te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis: '+link)}" target="_blank" rel="noopener">Enviar por WhatsApp</a><button class="btn" data-p="copyl">Copiar enlace</button></div>
    <p class="mute" style="margin:0;word-break:break-all">${esc(link)}</p><span id="invmsg" class="mute" role="status"></span>
@@ -2860,6 +2861,7 @@ function profClick(ev){
  else if(k==='tab'){profTab=b.dataset.id;renderProf()}
  else if(k==='inst'){closeProf();window.maInstall&&maInstall(true)}
  else if(k==='ano'){closeProf();openAno()}
+ else if(k==='game'){closeProf();openGame()}
  else if(k==='share'){const d={title:'MotoAlDía',text:'Te avisa de la ITV, el seguro y el mantenimiento de la moto. Es gratis:',url:link};
   const ok=()=>{p.shared=true;trk('invitacion',{via:'compartir'});save();medalCheck();renderProf()};
   if(navigator.share)navigator.share(d).then(ok,()=>{});else{try{navigator.clipboard.writeText(d.text+' '+link).then(()=>{ok();msg('invmsg','Enlace copiado: pégalo donde quieras.')},()=>msg('invmsg','Cópialo a mano: '+link))}catch(e){msg('invmsg','Cópialo a mano.')}}}
@@ -3001,7 +3003,7 @@ function renderCore(){
  const app=document.getElementById('app');
  if(!S.motos.length){app.innerHTML='<div class="empty"><h2>Añade tu primera moto</h2><p>Guarda las fechas de ITV y seguro, controla el mantenimiento y apunta cada arreglo.</p><button class="btn pri" data-a="add">Añadir moto</button></div>';return}
  const m=cur();S.sel=m.id;
- let h=(!prof().name&&!S.profNo)?`<div class="card pcta">${avatarSVG(AV0,52)}<p><b>Crea tu perfil de piloto</b><br><span class="mute">Tu avatar, tus medallas y tus motos, guardados para la próxima vez.</span></p><span class="row" style="gap:6px;flex:none"><button class="btn sm pri" data-a="prof">Crear</button><button class="btn sm" data-a="profno" aria-label="Ahora no">✕</button></span></div>`:'';
+ let h='';
  h+='<div class="chips">'+S.motos.map(x=>`<button class="chip" data-a="sel" data-id="${esc(x.id)}" aria-pressed="${x.id===m.id}">${esc(x.name||'Moto')}</button>`).join('')+'<button class="chip" data-a="add">+ Añadir</button></div>';
  const yNow=new Date().getFullYear();
  h+=`<div class="card moto"><div class="mhero"><button class="mico mbg-${look(m).bg} mv-${moodOf(m).k}" data-a="lkopen" type="button" aria-label="Personalizar el dibujo de tu moto" style="--mc:${look(m).col}">${motoPic(m,84,moodOf(m).k)}<i class="mpen" aria-hidden="true">✏️</i></button><div style="flex:1;min-width:0"><input class="mname" data-f="name" value="${esc(m.name)}" aria-label="Nombre de tu moto" placeholder="Ponle nombre a tu moto"><small class="mute">${esc(look(m).label)}${+m.km?' · '+nf(+m.km)+' km':''} · toca el dibujo para cambiar tipo y estilo</small>${moodOf(m).t?`<small class="mood mood-${moodOf(m).k}">${moodOf(m).t}</small>`:''}</div></div>${lookOpen?lookHTML(m):''}${nextHTML(m)}${heroHealth(m)}
@@ -3012,7 +3014,7 @@ function renderCore(){
  <div class="row"><label>Kilómetros<input data-f="km" type="number" min="0" inputmode="numeric" value="${esc(m.km)}"></label></div>
  <div class="row"><label>Uso principal<select data-f="use">${Object.entries(USE_N).map(([k,v])=>`<option value="${k}"${m.use===k?' selected':''}>${v}</option>`).join('')}</select></label></div>
  ${modelById(m.model)?`<p style="margin:0"><b>Modelo:</b> ${esc(modelById(m.model).b+' '+modelById(m.model).n)} · <button class="link" data-a="tab" data-id="f">Ver ficha</button></p>`:m.id!=='demo'?'<div class="row" style="gap:8px;align-items:center;margin:0"><span class="mute" style="flex:1 1 180px">Elige tu modelo para ver su ficha y productos exactos.</span><button class="btn sm bmod" data-a="srchopen" type="button"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M15.3 15.3 20.5 20.5" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Buscar mi modelo</button></div>':'<p class="mute" style="margin:0">Busca tu modelo arriba para ver su ficha y productos exactos.</p>'}
- ${m.id==='demo'?'<div class="alert warn" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px">Esta es una <b>moto de ejemplo</b> con datos inventados.</span><button class="btn sm" data-a="add" type="button">+ Añadir la mía</button><button class="btn sm" data-a="del" type="button">🗑️ Quitar ejemplo</button></div>':`<div class="row" style="justify-content:flex-end;margin:0"><button class="link" data-a="del" type="button">🗑️ Quitar esta moto del garaje</button></div>`}${gameBtnHTML(m)}</div>`;
+ ${m.id==='demo'?'<div class="alert warn" style="margin:0;display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="flex:1 1 200px">Esta es una <b>moto de ejemplo</b> con datos inventados.</span><button class="btn sm" data-a="add" type="button">+ Añadir la mía</button><button class="btn sm" data-a="del" type="button">🗑️ Quitar ejemplo</button></div>':`<div class="row" style="justify-content:flex-end;margin:0"><button class="link" data-a="del" type="button">🗑️ Quitar esta moto del garaje</button></div>`}</div>`;
  h+=anoBtnHTML();
  if(m.id!=='demo'){const miss=DL.filter(([k])=>!m.dates[k]);const noKm=!(+m.km>0);const tot=DL.length+1,done=tot-miss.length-(noKm?1:0);
   if(done<tot)h+=`<section class="card fill" aria-labelledby="fill-h"><div class="fillh"><h2 id="fill-h" style="margin:0">Completa tu moto</h2><b>${done} de ${tot}</b></div><div class="fbar"><b style="width:${Math.round(done/tot*100)}%"></b></div>
@@ -3354,14 +3356,14 @@ el.querySelector('.splash').addEventListener('click',()=>{if(seen)close()});
 {
 const STEPS=[
  ['.search','Busca cualquier moto','Escribe la marca o el modelo, o pulsa una marca. Al abrir una moto ves sus neumáticos, aceite, pastillas y qué revisar si la compras usada.'],
- ['#app .nxg','Lo próximo de tu moto','Aquí ves los días que faltan para la ITV, el seguro y la revisión, y la pieza que antes toca. Cuando la hagas, pulsa «Hecho hoy». Si falta una fecha, toca el hueco para ponerla. Si ves «≈», la fecha es aproximada: comprueba la buena en tu ficha técnica. Debajo están la matrícula, los kilómetros y, al final, el juego «Corre con tu moto».'],
+ ['#app .nxg','Lo próximo de tu moto','Aquí ves los días que faltan para la ITV, el seguro y la revisión, y la pieza que antes toca. Cuando la hagas, pulsa «Hecho hoy». Si falta una fecha, toca el hueco para ponerla. Si ves «≈», la fecha es aproximada: comprueba la buena en tu ficha técnica. Debajo están la matrícula y los kilómetros.'],
  ['#app .chips','Varias motos','Si tienes más de una, cambia entre ellas aquí o añade otra con «+ Añadir».'],
  ['#app .nov, #app .novq','Mi primera moto','Si acabas de sacarte el carné, aquí tienes lo básico: el rodaje, la primera revisión, qué moto te deja llevar tu carné y la equipación. Puedes activarlo o quitarlo cuando quieras en tu perfil, en «Tus datos».'],
  ['#app .tabs','Todo lo de tu moto, por pestañas','Vencimientos (ITV, seguro y revisión), mantenimiento por kilómetros, ayuda con averías, lista para pasar la ITV, qué comprar, talleres, historial de arreglos y el pasaporte para vender tu moto. En «Historial», «¿Te cuadra este presupuesto?» compara lo que te piden con lo que ya pagaste.'],
  ['#app .card.dl','Te avisamos a tiempo','Pon la fecha de la ITV y del seguro: cuando falten 30 días o menos verás un aviso arriba al abrir la app.'],
  ['#app .calb','Llévalo a tu calendario','Pulsa «📅 Añadir al calendario» y la ITV, el seguro y la revisión se guardan en el calendario de tu móvil, con avisos 15 y 3 días antes.'],
  ['#app .hg, #app .tabs','Salud de cada pieza','En «Mantenimiento» ves cada pieza con su barra: verde, amarilla o roja. En las amarillas y rojas sale «🛒 Comprar», con enlaces a tiendas para buscar el recambio. En «Hazlo tú mismo» tienes guías y vídeos para hacerlo en casa.'],
- ['#meBtn','Tu perfil de piloto','Crea tu avatar, gana medallas al cuidar tu moto e invita a tus amigos. En «Tus datos» puedes instalar MotoAlDía como app. Tus datos se guardan solos.'],
+ ['#meBtn','Tu perfil de piloto','Ponte nombre, gana medallas al cuidar tu moto e invita a tus amigos. En «Tus datos» puedes instalar MotoAlDía como app. Tus datos se guardan solos.'],
  ['#anoBtn','Tu año motero','Mira el resumen de tu año: arreglos, gasto, kilómetros y medallas. Con «Compartir» creas una imagen para tus historias. Se hace en tu móvil: no enviamos tus datos.'],
  ['#helpBtn','Siempre a mano','Si tienes dudas, vuelve a ver esta guía desde aquí.']];
 let i=0,box=null;
