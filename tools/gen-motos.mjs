@@ -14,7 +14,9 @@ import { buildGuias } from './gen-guias.mjs';
 
 const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const SITE = 'https://motoaldia.es';
-const LASTMOD = '2026-12-13';
+const LASTMOD = '2026-12-20';
+// Fecha de las guías que aún no llevan `modified` propio: no cambia al regenerar las fichas.
+const GUIAS_LASTMOD = '2026-12-13';
 
 // Los más matriculados según ANESDOR (orden de aparición en las páginas).
 const IDS = [
@@ -55,10 +57,12 @@ function literal(marker, open = '[') {
 }
 const MODELS = literal('const MODELS=[');
 const TASKS = literal('const TASKS=[');
+// Intervalo de aceite comprobado en el manual, por modelo: { id: [km, 'manual'] }. El resto usa el orientativo de TASKS.
+const OIL_MAN = literal('OIL_MAN={', '{');
 // Tiendas afiliadas (solo lectura). Se usan las activas (on) de neumáticos, como en la app.
 const AFF = literal('const AFF={', '{');
 const awin = (st, u) => st.amz ? u : 'https://www.awin1.com/cread.php?awinmid=' + st.mid + '&awinaffid=' + AFF.id + '&ued=' + encodeURIComponent(u);
-const TIRE_STORES = (AFF.stores || []).filter(x => x.on && (x.cats || []).includes('neum'));
+const TIRE_STORES = (AFF.stores || []).filter(x => x.on && (x.cats || []).includes('neum') && x.mid !== 10499); // 10499: no sale en las fichas
 // Texto de la ITV tal como lo dice la app
 const ITV_TXT = (src.match(/Las motos pasan la primera ITV a los 4 años y después cada 2\./) || [])[0];
 const ITV_CIC = (src.match(/Los ciclomotores pasan la primera ITV a los 3 años y después cada 2\./) || [])[0];
@@ -74,7 +78,7 @@ if (!UMAMI) throw new Error('No encuentro el script de Umami en index.html');
 const OIL_OK = {
   'honda-forza350': {
     lastmod: '2026-12-14', checked: '14 de diciembre de 2026',
-    oil: '10W-30 JASO MB',
+    oil: '10W-30 JASO MB', km: 12000,
     items: [
       '<b>Norma completa:</b> SAE 10W-30, JASO T 903 MB, API SG o superior. Sin la etiqueta «Energy Conserving» ni «Resource Conserving».',
       '<b>Cantidad:</b> 1,3 L tras el vaciado; 1,5 L si cambias también el filtro; 1,8 L tras desmontar el motor (es la cifra que da Honda España en su ficha técnica).',
@@ -96,7 +100,7 @@ const motos = IDS.map(id => {
   if (!m) throw new Error('No existe en MODELS: ' + id);
   REQ.forEach(f => { if (m[f] == null || m[f] === '' || (Array.isArray(m[f]) && !m[f].length)) missing.push(id + ': falta ' + f); });
   const ok = OIL_OK[id];
-  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: ok ? ok.lastmod : LASTMOD, slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
+  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: ok && ok.lastmod > LASTMOD ? ok.lastmod : LASTMOD, slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
 });
 const maxDate = ds => ds.reduce((a, b) => (b > a ? b : a), LASTMOD);
 
@@ -138,10 +142,12 @@ function description(m) {
 
 function maintenance(m) {
   return TASKS.filter(t => (!t.skip || t.skip !== m.t) && (!t.only || t.only === m.t)).map(t => {
-    const p = [];
+    const p = [], man = t.id === 'aceite' ? OIL_MAN[m.id] : null;
+    if (man) return `<li><b>${esc(t.n)}</b>: cada ${fmtKm(man[0])} km o cada año, lo que llegue antes (los km, según el manual: ${esc(man[1])}; si la tuya es de otro año, mira el suyo)</li>`;
     if (t.km) p.push(`cada ${fmtKm(t.km)} km`);
     if (t.mo) p.push(t.mo % 12 === 0 ? `${t.mo / 12 === 1 ? 'cada año' : 'cada ' + t.mo / 12 + ' años'}` : `cada ${t.mo === 1 ? 'mes' : t.mo + ' meses'}`);
-    return `<li><b>${esc(t.n)}</b>: ${p.join(' o ')}${t.km && t.mo ? ', lo que llegue antes' : ''}</li>`;
+    const extra = t.id === 'aceite' ? ` (orientativo: manda tu manual${m.oilOk && m.oilOk.km ? `; el europeo de 2021 dice ${fmtKm(m.oilOk.km)} km` : ', y muchas motos piden menos km'})` : '';
+    return `<li><b>${esc(t.n)}</b>: ${t.rev ? 'revisarla ' : ''}${p.join(' o ')}${t.km && t.mo ? ', lo que llegue antes' : ''}${extra}</li>`;
   }).join('');
 }
 
@@ -228,7 +234,7 @@ function affTires(m) {
     return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum">Buscar neumáticos para tu moto (detrás: ${esc(m.tr)}) en ${esc(x.n)}</a>`;
   }).join('');
   return `<p class="aff">${links}</p>
-<p class="n">Enlace de afiliado: si compras, MotoAlDía puede recibir una pequeña comisión sin que te cueste más.${TIRE_STORES.some(x => x.amz) ? ' En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${TIRE_STORES.some(x => x.amz) ? ' En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
 }
 
 // Grupo de carné para agrupar «Otras motos».
@@ -264,10 +270,11 @@ ${affTires(m)}</section>
 <p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}</p></section>
 <section aria-labelledby="s-mant"><h2 id="s-mant">Mantenimiento orientativo</h2>
 <ul>${maintenance(m)}</ul>
-<p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p></section>
+<p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}${OIL_MAN[m.id] ? ' (salvo el del aceite)' : ''}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p>
+<p class="n">¿Le cuesta arrancar por las mañanas? <a href="/guias/moto-no-arranca-en-frio/">Qué hacer si la moto no arranca en frío</a>.</p></section>
 <section aria-labelledby="s-itv"><h2 id="s-itv">Cuándo pasa la ITV una moto</h2>
 <p>${esc(ITV_TXT)}${ITV_CIC ? ' ' + esc(ITV_CIC) : ''}</p>
-<p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</p></section>
+<p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>. ¿Te ha salido desfavorable? <a href="/guias/itv-desfavorable-moto/">Qué hacer y qué plazo tienes</a>.</p></section>
 <section aria-labelledby="s-used"><h2 id="s-used">Qué revisar si la compras de segunda mano</h2>
 <ul>${m.used.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>
 <section class="cta" aria-labelledby="s-cta"><h2 id="s-cta">Lleva el mantenimiento de tu ${esc(m.n)} en MotoAlDía — gratis, sin registro</h2>
@@ -314,19 +321,19 @@ out.push(write('sitemap-motos.xml', urlset(motosUrls)));
 // Amazon (solo lectura de AFF): búsqueda de aceite para el bloque de afiliados de las guías.
 const AMZ = (AFF.stores || []).find(x => x.amz && x.on && x.q && (x.cats || []).includes('aceite'));
 const amazonSearch = AMZ ? q => AMZ.q.replace('{q}', encodeURIComponent(q)) : null;
-const guias = buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch });
+const guias = buildGuias({ SITE, LASTMOD: GUIAS_LASTMOD, esc, page, list, motos, amazonSearch });
 for (const g of guias) {
   out.push(write(g.rel, g.html));
   report.push(`${g.rel.replace('index.html', '')}  title=${g.title.length}  desc=${g.desc.length}`);
 }
 const guiasUrls = guias.map(g => [g.url, g.lastmod]);
 out.push(write('sitemap-guias.xml', urlset(guiasUrls)));
-out.push(write('sitemap-main.xml', urlset([[SITE + '/'], [SITE + '/legal.html']])));
+out.push(write('sitemap-main.xml', urlset([[SITE + '/'], [SITE + '/legal.html', '2026-12-15']])));
 out.push(write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
 <sitemap><loc>${SITE}/sitemap-motos.xml</loc><lastmod>${maxDate(motosUrls.map(x => x[1]))}</lastmod></sitemap>
-<sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${maxDate(guiasUrls.map(x => x[1]))}</lastmod></sitemap>
+<sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${guiasUrls.map(x => x[1]).reduce((a, b) => (b > a ? b : a))}</lastmod></sitemap>
 </sitemapindex>
 `));
 out.push(write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`));
