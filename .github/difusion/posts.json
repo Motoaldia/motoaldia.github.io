@@ -132,14 +132,14 @@
     },
     {
       "fecha": "2026-12-26",
-      "url": "https://motoaldia.es/motos/honda-sh125i/",
-      "titular": "Honda SH125i: lo básico",
-      "subtitulo": "10W-30 JASO MB · ruedas de 16 pulgadas",
-      "texto": "¿Sabes qué aceite lleva tu SH125i? 🤔\n\n10W-30 JASO MB, no el 10W-40 de muchas. Ruedas 100/80-16 y 120/80-16, y se lleva con el B de 3 años o el A1.\n\nSu ficha 👇",
+      "url": "https://motoaldia.es/guias/regalos-para-moteros/",
+      "titular": "¿Regalo motero y no sabes su talla?",
+      "subtitulo": "Manómetro, candado o mantenedor de batería: no la necesitan",
+      "texto": "¿Reyes para un motero y no sabes su talla? 🎁\n\nTres regalos que no la necesitan: un manómetro, un candado o un mantenedor de batería.\n\nQué comprobar antes de comprar cada uno 👇",
       "etiquetas": [
-        "SH125",
         "moto",
-        "scooter"
+        "regalos",
+        "Reyes"
       ]
     },
     {
@@ -163,6 +163,42 @@
         "moto",
         "motos",
         "invierno"
+      ]
+    },
+    {
+      "fecha": "2026-12-29",
+      "url": "https://motoaldia.es/motos/honda-sh125i/",
+      "titular": "Honda SH125i: lo básico",
+      "subtitulo": "10W-30 JASO MB · ruedas de 16 pulgadas",
+      "texto": "¿Sabes qué aceite lleva tu SH125i? 🤔\n\n10W-30 JASO MB, no el 10W-40 de muchas. Ruedas 100/80-16 y 120/80-16, y se lleva con el B de 3 años o el A1.\n\nSu ficha 👇",
+      "etiquetas": [
+        "SH125",
+        "moto",
+        "scooter"
+      ]
+    },
+    {
+      "fecha": "2026-12-30",
+      "url": "https://motoaldia.es/guias/regalos-para-moteros/",
+      "titular": "¿Guantes de moto o de postureo?",
+      "subtitulo": "Busca la etiqueta EN 13594 por dentro",
+      "texto": "¿Vas a regalar guantes de moto? Mira la etiqueta de dentro 🧤\n\nSi no pone EN 13594, no cuentes con que protejan. Y desde octubre son obligatorios fuera de ciudad.\n\nCómo acertar con la talla sin preguntar 👇",
+      "etiquetas": [
+        "moto",
+        "guantes",
+        "Reyes"
+      ]
+    },
+    {
+      "fecha": "2027-01-03",
+      "url": "https://motoaldia.es/guias/regalos-para-moteros/",
+      "titular": "¿Un casco por sorpresa? Mejor no",
+      "subtitulo": "Hay que probárselo: regala un vale o id juntos a la tienda",
+      "texto": "¿Reyes a última hora? Un casco por sorpresa, mejor no: hay que probárselo 👑\n\nRegala un vale o id juntos. Y si compras en tienda, pregunta el plazo de cambio y guarda el tique.\n\nMás ideas 👇",
+      "etiquetas": [
+        "moto",
+        "casco",
+        "Reyes"
       ]
     }
   ]
