@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026; frío y hielo y transferencia: 22-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026; frío y hielo, transferencia, cargador, candado y guantes de invierno: 22-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -67,6 +67,17 @@ const F = {
   dgt268: ['Revista Tráfico y Seguridad Vial (DGT), n.º 268: suplemento de invierno, nieve y hielo (2024)', 'https://revista.dgt.es/Galerias/hemeroteca/revista/N268-SUP-INVIERNO.pdf'],
   tasas: ['Ministerio del Interior: tasas de Tráfico (grupo 1, permisos de circulación: códigos 1.2 y 1.5)', 'https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/tasas/trafico/'],
   devol: ['Compraventa de productos: devoluciones, administracion.gob.es', 'https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/devolucion'],
+  // Cargador de batería (22-12-2026)
+  yuasafaq: ['Yuasa (EE. UU.): preguntas frecuentes sobre baterías (en inglés)', 'https://www.yuasabatteries.com/faqs.php'],
+  yuasa1a: ['Yuasa (EE. UU.): manual del cargador y mantenedor automático de 1 A para baterías de plomo (en inglés)', 'https://www.yuasabatteries.com/wp-content/uploads/2022/07/YUA1AMPCH-MANUAL-English.x57757.pdf'],
+  yuasauk: ['Yuasa (Reino Unido): cuidado y mantenimiento de la batería de la moto (en inglés)', 'https://www.yuasa.com/uk/info-hub/motorcycle-battery-care-and-maintenance'],
+  kawbat: ['Kawasaki Motors Corp., U.S.A.: Service Policy MC 23-03, requisitos para activar y cargar baterías (14 de febrero de 2023, publicado por la NHTSA, en inglés)', 'https://static.nhtsa.gov/odi/tsbs/2023/MC-10232195-0001.pdf'],
+  // Candado (22-12-2026)
+  ssmoto: ['Sold Secure (laboratorio británico que prueba candados): grados para motos y bicis eléctricas, Powered Cycle Gold y Diamond (en inglés)', 'https://soldsecure.com/ratings/powered-cycle'],
+  // Ropa de lluvia (22-12-2026)
+  racell: ['RACE: consejos para conducir una moto con lluvia, nieve, hielo o viento', 'https://www.race.es/conducir-motos-lluvia-nieve-hielo-viento'],
+  fris343: ['Fristads (fabricante de ropa de trabajo): la norma EN 343 / EN ISO 24232 de ropa contra la lluvia (en inglés)', 'https://www.fristads.com/en/product-info/product-facts/standard-facts/en-343'],
+  krydisc: ['Kryptonite (fabricante de candados): instrucciones de su candado de disco para moto (en inglés)', 'https://support.kryptonitelock.com/hc/en-us/article_attachments/360018419633'],
 };
 
 export function buildGuias({ SITE, LASTMOD, esc, page, list, motos, amazonSearch }) {
@@ -97,13 +108,15 @@ ${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section
     ];
     const body = `<h1>${esc(g.h1)}</h1>
 <p class="lead">${g.lead}</p>
-${g.body}
+${g.aff ? g.aff + '\n' : ''}${g.body}
 ${faqHTML(g.faq)}
 ${fuentes(g.fuentes, g.fuentesNota || `Datos comprobados en la fuente oficial el ${g.checked}. Si la norma cambia, manda la fuente oficial.`)}
 ${g.cta}
 <p class="n"><a href="/guias/">Ver todas las guías</a> · <a href="/motos/">Fichas de motos</a></p>`;
+    // Cada clic de afiliado dice de qué guía viene (orden del Encargado 2, 22/12).
+    const bodyO = body.replace(/data-umami-event="afiliado-clic"(?![^>]*data-umami-event-origen)/g, `data-umami-event="afiliado-clic" data-umami-event-origen="${g.slug}"`);
     return { rel: `guias/${g.slug}/index.html`, url: canon, lastmod: g.modified || LASTMOD, title: g.title, desc: g.desc, h1: g.h1, intro: g.intro,
-      html: page({ title: g.title, desc: g.desc, canon, crumbs: [['Inicio', SITE + '/'], ['Guías', SITE + '/guias/'], [g.h1, canon]], body, extraLd }) };
+      html: page({ title: g.title, desc: g.desc, canon, crumbs: [['Inicio', SITE + '/'], ['Guías', SITE + '/guias/'], [g.h1, canon]], body: bodyO, extraLd, ogImage: g.ogImage, css: g.css }) };
   }
 
   // ---------- Guía 1: ITV ----------
@@ -282,11 +295,11 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
 <p class="aff">${gaugeBtns}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const presion = guia({
-    slug: 'presion-neumaticos-moto', published: '2026-12-15', modified: '2026-12-15', checked: '15 de diciembre de 2026',
+    slug: 'presion-neumaticos-moto', published: '2026-12-15', modified: '2026-12-22', checked: '15 de diciembre de 2026',
     fuentesNota: 'Presiones y consejos comprobados en los manuales y en las webs de los fabricantes el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Presión de los neumáticos de la moto',
-    title: 'Presión de los neumáticos de la moto: guía | MotoAlDía',
-    desc: 'Dónde mirar la presión de los neumáticos de tu moto, cómo medirla en frío, cada cuánto, qué cambia con pasajero y ejemplos de Honda, Yamaha y Kymco.',
+    title: 'Qué presión llevan los neumáticos de la moto | MotoAlDía',
+    desc: 'La presión correcta es la del manual, no la del flanco. Ejemplos en bar de Honda, Yamaha y Kymco, cómo medirla en frío, cada cuánto y si cambia con pasajero.',
     intro: 'Dónde mirarla, cómo medirla en frío, cada cuánto y qué cambia con pasajero.',
     lead: '<b>Respuesta corta:</b> la presión correcta es la que dice <b>el manual de tu moto o su pegatina</b>, no la máxima que pone en el flanco del neumático. Mídela <b>en frío</b> y mírala a menudo: Honda pide hacerlo al menos una vez al mes y Michelin, cada dos semanas. No hay una cifra que valga para todas las motos, y en muchas cambia si llevas pasajero.',
     body: `<section aria-labelledby="s-donde"><h2 id="s-donde">Dónde se mira la presión correcta</h2>
@@ -358,15 +371,15 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
   // Seguro: RDL 8/2004, art. 2.1 y 2.8.a (redacción de la Ley 5/2025) y página de baja temporal de la DGT.
   const chargerBtn = amzBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon', true, 'bateria');
   const affCharger = chargerBtn ? `<h3>Si quieres cargarla en casa</h3>
-<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya. La de la XMAX 250/300, por ejemplo, es sellada (VRLA), y Yamaha avisa de que un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28 y 9-5')}</p>
+<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya. La de la XMAX 250/300, por ejemplo, es sellada (VRLA), y Yamaha avisa de que un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28 y 9-5')} Más detalles en <a href="/guias/cargador-bateria-moto/">cómo elegir un cargador de batería para moto</a>.</p>
 <p class="aff">${chargerBtn}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const invernaje = guia({
-    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-21', checked: '15 de diciembre de 2026',
+    slug: 'invernaje-moto', published: '2026-12-15', modified: '2026-12-22', checked: '15 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales oficiales, el BOE y la DGT el 15 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Cómo guardar la moto en invierno y volver a arrancarla',
-    title: 'Cómo guardar la moto en invierno | MotoAlDía',
-    desc: 'Guarda la moto o el scooter en invierno sin sustos: batería, gasolina, neumáticos y funda según Honda, Yamaha y Kymco, y qué mirar antes de volver a rodar.',
+    title: 'Guardar la moto en invierno: batería y gasolina | MotoAlDía',
+    desc: 'Guarda la moto limpia, seca y con la batería fuera y cargada. Qué dicen Honda, Yamaha y Kymco sobre gasolina y ruedas, y qué mirar antes de volver a rodar.',
     intro: 'Batería, gasolina, neumáticos y funda, y qué mirar antes de volver a rodar.',
     lead: '<b>Respuesta corta:</b> guárdala <b>limpia y seca</b>, en un sitio fresco, seco y ventilado. <b>Desmonta la batería</b> y mantenla cargada, o al menos desconecta el polo negativo. Revisa la presión y, si puedes, deja las <b>ruedas sin tocar el suelo</b>. Antes de volver a rodar, haz una revisión completa. Y ojo: aunque no la muevas, <b>el seguro sigue siendo obligatorio</b>, salvo que la des de baja.',
     body: `<section aria-labelledby="s-fab"><h2 id="s-fab">Qué dice cada manual</h2>
@@ -561,15 +574,15 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-mt07', 'yamaha-nmax125
   // Las listas «qué mirar» son consejo práctico nuestro, no norma: la guía lo dice.
   const usadaBtns = amzBtn('candado moto antirrobo', 'Buscar candado en Amazon', true, 'equipo') + amzBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon', true) + amzBtn('aceite moto 4 tiempos', 'Buscar aceite de moto en Amazon', true, 'aceite');
   const affUsada = usadaBtns ? `<h3>Lo que suele hacer falta el primer día</h3>
-<p>Un <b>candado</b>, un <b>manómetro</b> para medir la presión en frío y, si toca cambio, el <b>aceite</b> que pide tu manual. Antes de comprarlos, pregunta si el vendedor te deja alguno.</p>
+<p>Un <b>candado</b>, un <b>manómetro</b> para medir la presión en frío y, si toca cambio, el <b>aceite</b> que pide tu manual. Antes de comprarlos, pregunta si el vendedor te deja alguno. Qué candado encaja con dónde vas a aparcar, en la guía de <a href="/guias/candado-moto/">cómo elegir candado</a>.</p>
 <p class="aff">${usadaBtns}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const usada = guia({
-    slug: 'moto-segunda-mano', published: '2026-12-16', modified: '2026-12-16', checked: '16 de diciembre de 2026',
+    slug: 'moto-segunda-mano', published: '2026-12-16', modified: '2026-12-22', checked: '16 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en las fuentes oficiales el 16 de diciembre de 2026. Las tasas cambian: mira el importe en la DGT antes de pagar. Si la norma cambia, manda la fuente oficial. Esta guía es informativa y no sustituye a un asesor.',
     h1: 'Comprar una moto de segunda mano, paso a paso',
-    title: 'Comprar una moto de segunda mano: guía | MotoAlDía',
-    desc: 'Comprar una moto de segunda mano sin agobios: informe de la DGT, papeles, qué mirar en frío y en marcha, contrato, cambio de titularidad y garantía.',
+    title: 'Comprar moto de segunda mano: qué mirar y papeles',
+    desc: 'Antes de pagar: informe completo de la DGT (8,67 €), moto con el motor frío y papeles que cuadren con el bastidor. Contrato, cambio de titular y garantía.',
     intro: 'Informe de la DGT, papeles, qué mirar, contrato, cambio de titularidad y garantía.',
     lead: '<b>Respuesta corta:</b> antes de pagar, pide el <b>informe completo de la DGT</b> (8,67 €), mira la moto <b>con el motor frío</b> y comprueba que los papeles cuadran con el bastidor. Firmad un <b>contrato</b> en todas sus hojas. Después, paga el impuesto de tu comunidad y pide el <b>cambio de titularidad</b>: tienes <b>30 días</b>. Si compras a un particular, puedes reclamar por defectos ocultos durante <b>6 meses</b>; si compras a un profesional, la garantía es de <b>1 año como mínimo</b>.',
     body: `<section aria-labelledby="s-inf"><h2 id="s-inf">Primero, el informe de la DGT</h2>
@@ -695,7 +708,7 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-nmax125', 'yamaha-xmax
   // Arranque y averías: manuales Honda (PCX125, CB650R/CBR650R) y Yamaha (XMAX 250/300). Batería: Yuasa y Exide.
   const frioBtn = amzBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon', true, 'bateria');
   const affFrio = frioBtn ? `<h3>Si vas a cargarla en casa</h3>
-<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya.</p>
+<p>Busca un cargador o mantenedor <b>para baterías de moto</b> y comprueba que sirve para el tipo de la tuya. Te lo explicamos en <a href="/guias/cargador-bateria-moto/">cómo elegir un cargador de batería para moto</a>.</p>
 <p class="aff">${frioBtn}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const web = (k, txt) => `<br><a class="n" href="${esc(F[k][1])}" rel="noopener" target="_blank">${esc(txt)}</a>`;
@@ -842,18 +855,23 @@ ${list(motos.slice(0, 6))}
   // Obligaciones y consejos: BOE, DGT, OCU, Eurofins y administracion.gob.es (21-12-2026).
   // Sin precios ni modelos concretos a propósito: los botones son búsquedas, no recomendaciones de un producto.
   const regBtn = (q, txt) => { const b = amzBtn(q, txt, true, 'equipo'); return b ? `\n<p class="aff">${b}</p>` : ''; };
-  const regAviso = amzBtn('guantes moto homologados', 'x', true, 'equipo') ? `<p class="n"><b>Enlaces de afiliado:</b> los botones de Amazon abren una búsqueda. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const regAviso = amzBtn('guantes moto homologados', 'x', true, 'equipo') ? `<p class="n"><b>Enlaces de afiliado:</b> si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const regTb = (q) => { const b = amzBtn(q, 'Ver en Amazon', true, 'equipo'); return b ? '<br>' + b.replace('class="btn o2"', 'class="btn o2" style="padding:5px 8px;margin:6px 0 0;font-size:13px;line-height:1.25"') : ''; };
+  // Estilo solo de esta página: en el móvil, cada regalo en una fila con el botón a la derecha (Diseño y vídeo 2, 22-12-2026).
+  const REG_CSS = '@media(max-width:600px){nav.bc [aria-current]{display:none}h1{font-size:28px}.lead{font-size:17px}.tr thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tr table,.tr tbody{display:block}.tr tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tr tr:last-child{border:0;padding-bottom:0}.tr td{padding:0;border:0;color:var(--mute);font-size:14px}.tr td:first-child{display:contents}.tr td:first-child br{display:none}.tr td b{grid-column:1;color:var(--ink);font-size:17px}.tr td:nth-child(2),.tr td:nth-child(3){grid-column:1}.tr td:nth-child(2)::before{content:"¿Necesitas su talla? "}.tr .btn{grid-column:2;grid-row:1/4;margin:0!important;padding:12px!important;font-size:14px!important;background:var(--y);color:#1B2023}}';
   const regalos = guia({
     slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-22', checked: '21 de diciembre de 2026',
     fuentesNota: 'Datos comprobados el 21 de diciembre de 2026. La selección de ideas es nuestra; las obligaciones, las normas y los plazos salen de estas fuentes. Si la norma cambia, manda la fuente oficial.',
-    h1: 'Regalos para moteros que empiezan: qué acierta y qué no',
-    title: 'Regalos para moteros que empiezan | MotoAlDía',
+    h1: 'Regalos para moteros: ideas para Reyes que aciertan',
+    title: 'Regalos para moteros: ideas para Reyes que aciertan | MotoAlDía',
+    ogImage: 'https://motoaldia.es/img/og-regalos.png',
+    css: REG_CSS,
     desc: 'Regalos para moteros novatos que sí se usan: guantes, manómetro, candado, mantenedor de batería y más. Qué etiqueta mirar, cómo acertar la talla y qué evitar.',
     intro: 'Ideas que sí se usan, qué etiqueta mirar, cómo acertar la talla y qué evitar.',
-    lead: '<b>Respuesta corta:</b> el regalo más seguro para un motero que empieza son unos <b>guantes de moto con etiqueta EN 13594</b>: desde el 1 de octubre de 2026, los guantes de protección son obligatorios fuera de ciudad. Si no sabes su talla, regala algo que no la necesite: un <b>manómetro</b>, un <b>candado</b> o un <b>mantenedor de batería</b>. El casco, mejor que se lo pruebe.',
-    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué regalar, de un vistazo</h2>
-${regAviso}<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scope="col">¿Necesitas su talla?</th><th scope="col">Qué comprobar</th></tr></thead><tbody>
+    lead: '<b>Respuesta corta:</b> unos <b>guantes con etiqueta EN 13594</b>. Si no sabes su talla, un <b>manómetro</b>, un <b>candado</b> o un <b>mantenedor de batería</b>.',
+    body: `<p class="n">🎁 ¿El motero eres tú? <a href="/lista-reyes/" data-umami-event="lista-reyes-clic" data-umami-event-origen="guia-regalos">Haz tu lista de Reyes</a> y mándasela a tu familia por WhatsApp.</p>
+<section aria-labelledby="s-tab"><h2 id="s-tab">Qué regalar, de un vistazo</h2>
+${regAviso}<div class="tw tr"><table><thead><tr><th scope="col">Regalo</th><th scope="col">¿Necesitas su talla?</th><th scope="col">Qué comprobar</th></tr></thead><tbody>
 <tr><td><b>Guantes</b>${regTb('guantes moto invierno EN 13594')}</td><td>Sí</td><td>Etiqueta EN 13594</td></tr>
 <tr><td><b>Manómetro</b>${regTb('manometro digital presion neumaticos moto')}</td><td>No</td><td>Que sirva para válvula de moto</td></tr>
 <tr><td><b>Candado</b>${regTb('candado moto antirrobo')}</td><td>No</td><td>Que encaje en su moto</td></tr>
@@ -867,15 +885,15 @@ ${regAviso}<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scop
 <p>Desde el 1 de octubre de 2026, conductor y pasajero de moto o ciclomotor tienen que llevar <b>guantes de protección en vías interurbanas</b>. En ciudad no son obligatorios, pero las manos se agradecen igual.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
 <ul><li><b>La etiqueta.</b> Busca por dentro la norma <b>EN 13594</b>. Hay nivel 1 y nivel 2; el 2 protege más y lleva el puño más largo.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
 <li><b>La talla.</b> Mide el contorno de la mano por debajo de los nudillos. De 20 a 22 cm suele ser una talla 8 o M. Cada marca tiene su tabla: mírala.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
-<li><b>La época.</b> Los hay de invierno y de verano. En Reyes, los de invierno se estrenan al día siguiente.</li></ul>
+<li><b>La época.</b> Los hay de invierno y de verano. En Reyes, los de invierno se estrenan al día siguiente. Todo lo que hay que mirar, en la guía de <a href="/guias/guantes-moto-invierno/">guantes de moto de invierno</a>.</li></ul>
 <p>Truco para no estropear la sorpresa: mira la talla en la etiqueta de unos guantes que ya use.</p>${regBtn('guantes moto invierno EN 13594', 'Buscar guantes de invierno en Amazon')}</section>
 <section aria-labelledby="s-sin"><h2 id="s-sin">Regalos que no necesitan talla</h2>
 <h3>Manómetro para los neumáticos</h3>
 <p>Pequeño y útil. Le sirve para medir la presión en casa, con la goma fría, que es como hay que hacerlo. Si no sabe por dónde empezar, pásale la <a href="/guias/presion-neumaticos-moto/">guía de la presión de los neumáticos</a>.</p>${regBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon')}
 <h3>Candado</h3>
-<p>Para el que aparca en la calle. Hay candados de disco, cadenas y candados en U. Si es de disco, comprueba que entra en el suyo, y mejor con un cable de aviso para no arrancar con él puesto.</p>${regBtn('candado moto antirrobo', 'Buscar candado en Amazon')}
+<p>Para el que aparca en la calle. Hay candados de disco, cadenas y candados en U. Si es de disco, comprueba que entra en el suyo, y mejor con un cable de aviso para no arrancar con él puesto. Cuál le encaja, en la guía de <a href="/guias/candado-moto/">cómo elegir candado para la moto</a>.</p>${regBtn('candado moto antirrobo', 'Buscar candado en Amazon')}
 <h3>Mantenedor de batería</h3>
-<p>Si la moto pasa semanas parada en el garaje, este es su regalo. Tiene que ser <b>para baterías de moto</b> y para el tipo que lleva la suya, y hace falta un enchufe cerca. Se entiende mejor con la <a href="/guias/invernaje-moto/">guía para guardar la moto en invierno</a>.</p>${regBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon')}
+<p>Si la moto pasa semanas parada en el garaje, este es su regalo. Tiene que ser <b>para baterías de moto</b> y para el tipo que lleva la suya, y hace falta un enchufe cerca. Qué mirar, en la guía de <a href="/guias/cargador-bateria-moto/">cómo elegir un cargador de batería</a>. Se entiende mejor con la <a href="/guias/invernaje-moto/">guía para guardar la moto en invierno</a>.</p>${regBtn('cargador mantenedor bateria moto', 'Buscar mantenedor de batería en Amazon')}
 <h3>Kit para limpiar y engrasar la cadena</h3>
 <p>Limpiador, cepillo y lubricante. Antes, mira su moto: <b>la mayoría de los scooters no lleva cadena</b>. Si la lleva, el producto debe ser apto para cadenas con retenes (juntas tóricas). Aquí explicamos <a href="/guias/engrasar-cadena-moto/">cada cuánto se engrasa y cómo</a>.${web('hcb125', 'Honda CB125R, manual, p. 62')}</p>${regBtn('kit limpieza cadena moto', 'Buscar kit de cadena en Amazon')}
 <h3>Braga para el cuello</h3>
@@ -925,7 +943,7 @@ ${regAviso}<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scop
     slug: 'engrasar-cadena-moto', published: '2026-12-21', modified: '2026-12-22', checked: '21 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales y en la web de D.I.D el 21 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Cada cuánto engrasar la cadena de la moto (y cómo se hace)',
-    title: 'Cada cuánto engrasar la cadena de la moto | MotoAlDía',
+    title: 'Cada cuánto engrasar la cadena de la moto y con qué',
     desc: 'La cadena de la moto se engrasa cada 800 o 1.000 km, y siempre después de lavarla o de rodar con lluvia. Cómo limpiarla, qué usar y cómo medir la holgura.',
     intro: 'Cada cuántos kilómetros, cómo limpiarla, qué producto usar y cómo medir la holgura.',
     lead: '<b>Respuesta corta:</b> la cadena se engrasa <b>cada 800 o 1.000 km</b>, según los manuales de Honda y Yamaha que hemos leído, y <b>también después de lavar la moto o de rodar con lluvia</b>. Límpiala antes, usa un lubricante para cadenas con juntas tóricas y hazlo siempre con el <b>motor apagado</b>. Si tienes un scooter, lo más seguro es que no lleve cadena.',
@@ -1022,11 +1040,12 @@ ${list(pick(['yamaha-mt07', 'honda-cb500', 'kawasaki-z900', 'yamaha-mt03', 'kawa
 <p class="n">Con nieve que dificulte la circulación no se puede adelantar, y no te acerques a las quitanieves.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</p></section>
 <section aria-labelledby="s-rop"><h2 id="s-rop">Cómo abrigarte</h2>
 <p>El cuerpo se enfría primero por <b>manos y pies</b>: ahí es donde más merece la pena gastar. Y con las manos heladas cuesta más frenar y embragar.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p>
-<ul><li><b>Guantes de invierno</b> que te dejen mover bien los dedos. Desde el 1 de octubre de 2026, los guantes de protección son <b>obligatorios en vías interurbanas</b>.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Qué etiqueta mirar, en la guía de <a href="/guias/regalos-para-moteros/">regalos para moteros</a>.</li>
+<ul><li><b>Guantes de invierno</b> que te dejen mover bien los dedos. Desde el 1 de octubre de 2026, los guantes de protección son <b>obligatorios en vías interurbanas</b>.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Qué etiqueta mirar, en la guía de <a href="/guias/guantes-moto-invierno/">guantes de moto de invierno</a>.</li>
 <li><b>Botas</b> que cubran pie y tobillo, mejor de cuero.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
 <li><b>Braga o cuello polar</b>, para el cuello y el aire. La máscara de neopreno, solo si hace muchísimo frío.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
 <li><b>Chaqueta y pantalón</b> de manga y pernera larga, que también protegen de la hipotermia.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
-<li><b>Que te vean.</b> En invierno anochece antes: colores claros o reflectantes y las luces de cruce siempre encendidas.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li></ul>
+<li><b>Que te vean.</b> En invierno anochece antes: colores claros o reflectantes y las luces de cruce siempre encendidas.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
+<li><b>Si además llueve,</b> mira qué ponerte en la guía de <a href="/guias/ropa-lluvia-moto/">ropa de lluvia para moto</a>.</li></ul>
 <p class="n">🎁 ¿Lo quieres regalar o pedir a los Reyes? Mira los <a href="/guias/regalos-para-moteros/">regalos para moteros que empiezan</a>.</p></section>
 <section aria-labelledby="s-sco"><h2 id="s-sco">Si vas en scooter al trabajo</h2>
 <p>Lo de arriba vale igual: la carretera helada no distingue entre una moto grande y un scooter de 125. Tres costumbres que ayudan en los trayectos de cada día:</p>
@@ -1115,7 +1134,273 @@ ${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax
     cta: cta('Estrena tu moto en MotoAlDía — gratis, sin registro', 'Apunta la ITV, el seguro y los kilómetros de compra, y la app te avisa de cada cosa antes de que toque.'),
   });
 
-  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena, hielo, transf];
+  // ---------- Guía 14: cargador de batería ----------
+  // Leído el 22-12-2026: manuales de Honda (PCX125) y Yamaha (XMAX 250/300), Yuasa (FAQ, manual del cargador de 1 A, web del Reino Unido) y la circular MC 23-03 de Kawasaki.
+  // Sin marcas ni modelos de cargador a propósito: los botones son búsquedas, no recomendaciones.
+  const carBtns = amzBtn('cargador mantenedor bateria moto 12V automatico', 'Buscar cargador para moto en Amazon', true, 'bateria') + amzBtn('cargador bateria litio LiFePO4 moto 12V', 'Buscar cargador para litio en Amazon', true, 'bateria');
+  const affCar = carBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p class="aff">${carBtns}</p>` : '';
+  const cargador = guia({
+    slug: 'cargador-bateria-moto', published: '2026-12-22', modified: '2026-12-22', aff: affCar, checked: '22 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en los manuales oficiales y en los documentos de Yuasa y Kawasaki el 22 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto o el de tu cargador dicen otra cosa, mandan ellos.',
+    h1: 'Cargador de batería para moto: cuál elegir y cómo usarlo',
+    title: 'Cargador de batería para moto: cuál elegir | MotoAlDía',
+    desc: 'Qué cargador de batería comprar para la moto: automático, de poca corriente y para tu tipo de batería (plomo, AGM o litio). Y cómo usarlo sin estropearla.',
+    intro: 'Qué mirar antes de comprarlo (tipo, amperios, mantenimiento) y cómo cargar sin estropear la batería.',
+    lead: '<b>Respuesta corta:</b> elige un <b>cargador automático para baterías de moto</b>, que sirva para el <b>tipo de tu batería</b> (plomo, AGM o litio) y que cargue <b>despacio</b>: Yuasa aconseja una corriente de <b>una décima parte de su capacidad</b>, unos 0,6 A para una batería de 6 Ah. Si la moto pasa semanas parada, que tenga <b>modo de mantenimiento</b>. Uno de coche no vale: puede sobrecalentarla.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué mirar antes de comprarlo</h2>
+<div class="tw"><table><thead><tr><th scope="col">Qué mirar</th><th scope="col">Qué buscar</th></tr></thead><tbody>
+<tr><td><b>Para qué batería es</b></td><td>Que diga «moto» o baterías pequeñas de 12 V. Los de coche dan demasiada corriente.</td></tr>
+<tr><td><b>El tipo de tu batería</b></td><td>Plomo (convencional, AGM o gel) o litio. Si es de litio, un cargador compatible con litio.</td></tr>
+<tr><td><b>Los amperios</b></td><td>Cerca de una décima parte de los Ah de tu batería.</td></tr>
+<tr><td><b>Automático y con mantenimiento</b></td><td>Que se pare o pase a mantener la carga cuando la batería está llena.</td></tr>
+<tr><td><b>Los cables</b></td><td>Pinzas y, mejor, un cable con terminales de anilla para dejarlo atornillado a la batería.</td></tr>
+</tbody></table></div>
+<p class="n">Resumen de las secciones de abajo, cada una con su fuente.</p></section>
+<section aria-labelledby="s-tip"><h2 id="s-tip">Paso 1: mira qué batería lleva tu moto</h2>
+<p>Lo pone en la etiqueta de la batería y en la tabla de especificaciones del manual. Busca dos cosas:</p>
+<ul><li><b>El tipo.</b> Las de plomo pueden ser convencionales (con tapones para rellenar agua) o selladas: AGM, gel o VRLA. Y luego están las de <b>litio</b> (a veces pone LiFePO4 o LFP).</li>
+<li><b>La capacidad, en Ah.</b> Es el número que vas a usar para elegir los amperios del cargador.</li></ul>
+<p>El tipo importa mucho. La batería de la Yamaha XMAX 250/300 es sellada (VRLA) y Yamaha avisa de que un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28')}</p></section>
+<section aria-labelledby="s-amp"><h2 id="s-amp">Paso 2: cuántos amperios</h2>
+<p>Yuasa, fabricante de baterías, aconseja cargar <b>despacio, a una décima parte de la capacidad</b> de la batería.${web('yuasafaq', 'Yuasa, preguntas frecuentes')} Kawasaki da la misma regla y avisa: cargar con más corriente de la indicada calienta la batería, puede deformar sus placas y estropearla para siempre.${web('kawbat', 'Kawasaki, circular MC 23-03')}</p>
+<div class="tw"><table><thead><tr><th scope="col">Si tu batería es de…</th><th scope="col">Una décima parte es…</th></tr></thead><tbody>
+<tr><td>5 Ah</td><td>0,5 A</td></tr>
+<tr><td>8 Ah</td><td>0,8 A</td></tr>
+<tr><td>10 Ah</td><td>1 A</td></tr>
+<tr><td>14 Ah</td><td>1,4 A</td></tr>
+</tbody></table></div>
+<p>Elige el cargador que más se acerque. Si tiene varios modos, usa el de moto o el de baterías pequeñas. Honda también pide un cargador para motos: uno de coche puede sobrecalentar la batería y dañarla para siempre.${src('hpcx', 'PCX125, p. 141')}</p></section>
+<section aria-labelledby="s-li"><h2 id="s-li">¿Y si es de litio?</h2>
+<p>Necesita un cargador <b>preparado para litio</b>. Kawasaki es clara: no se carga una batería de litio con un cargador de plomo, porque no tiene el método de carga adecuado y la daña.${web('kawbat', 'Kawasaki, circular MC 23-03')} El propio manual de un cargador de plomo de Yuasa lo dice así: nunca cargues en él baterías de litio.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')}</p>
+<p>Ojo también con las cifras: los 12,4 V para saber si hay que cargarla son de las baterías de plomo, no de las de litio. Con litio, manda el manual de su fabricante.</p></section>
+<section aria-labelledby="s-man"><h2 id="s-man">Cargador o mantenedor: ¿cuál necesito?</h2>
+<p>Muchos aparatos hacen las dos cosas. Un cargador automático <b>llena la batería y, cuando está llena, pasa solo a mantenerla</b>, como describe Yuasa en el manual de su cargador de 1 A.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')}</p>
+<ul><li><b>Usas la moto a diario</b> y solo quieres recuperar una batería floja de vez en cuando: un cargador automático te basta.</li>
+<li><b>La moto pasa semanas parada:</b> busca uno con modo de mantenimiento. Yuasa aconseja conectar un cargador automático cuando la moto va a estar guardada más de 30 días.${web('yuasafaq', 'Yuasa, preguntas frecuentes')}</li>
+<li><b>Tu moto lleva alarma o localizador:</b> gastan batería aunque esté apagada. Yuasa lo cuenta entre lo que la descarga más rápido.${web('yuasauk', 'Yuasa, cuidado de la batería')}</li></ul>
+<p>Un detalle cómodo: los terminales de anilla. Yuasa los presenta como la forma de dejar el cargador conectado de manera permanente a la batería.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')}</p></section>
+<section aria-labelledby="s-uso"><h2 id="s-uso">Cómo cargar la batería, paso a paso</h2>
+<ol><li><b>Quita el contacto.</b></li>
+<li><b>Mira si tu manual pide sacarla.</b> Honda, en la PCX125, pide sacarla de la moto para cargarla.${src('hpcx', 'PCX125, p. 141')} Al sacarla, primero el cable negativo; al montarla, primero el positivo.${src('yx300', 'XMAX 250/300, p. 8-28')}</li>
+<li><b>Conecta las pinzas o la anilla a la batería y, después, enchufa el cargador.</b> Para desconectar, al revés: primero desenchufa.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')}</li>
+<li><b>En un sitio ventilado,</b> sin chispas ni cigarrillos cerca: la batería desprende hidrógeno, que es explosivo.${src('hpcx', 'PCX125, p. 93')}</li>
+<li><b>Sin lluvia ni charcos:</b> el cargador no debe mojarse.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')}</li></ol>
+<p><b>Nunca cargues una batería congelada</b>, lo pide Yuasa.${web('yuasa1a', 'Yuasa, manual del cargador de 1 A')} Y si está hinchada, rajada o pierde líquido, no la cargues: llévala al taller.</p></section>
+<section aria-labelledby="s-cua"><h2 id="s-cua">Cuándo enchufarla</h2>
+<ul><li><b>Por la tensión.</b> Yuasa pide recargarla por debajo de <b>12,4 V</b>, medida con la moto apagada (baterías de plomo).${web('yuasag', 'Yuasa, mantenimiento de la batería')} Si se queda por debajo mucho tiempo, puede estropearse sin remedio.${web('yuasauk', 'Yuasa, cuidado de la batería')}</li>
+<li><b>Por el uso.</b> Si la moto lleva más de dos semanas parada, o el arranque suena flojo y las luces pierden fuerza.${web('yuasag', 'Yuasa, mantenimiento de la batería')}</li>
+<li><b>¿No arranca ya?</b> Sigue la guía de <a href="/guias/moto-no-arranca-en-frio/">la moto que no arranca en frío</a>: ahí está qué mirar antes de culpar a la batería.</li>
+<li><b>¿La vas a guardar el invierno?</b> Mira cómo <a href="/guias/invernaje-moto/">guardar la moto en invierno</a>.</li></ul>
+<p class="n">🎁 ¿Es para regalar? Un mantenedor es uno de los <a href="/guias/regalos-para-moteros/">regalos para moteros</a> que no necesitan talla.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Mantenimiento de algunas de las más matriculadas:</p>
+${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-sh125i', 'yamaha-mt07']))}
+<p class="n">El tipo y la capacidad de la batería de tu moto están en su manual. <a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué cargador necesito para la batería de mi moto?', 'Uno automático para baterías de moto, que sirva para el tipo de la tuya (plomo, AGM, gel o litio) y que cargue despacio. Yuasa aconseja una corriente de una décima parte de la capacidad de la batería.'],
+      ['¿Cuántos amperios debe tener el cargador de una moto?', 'Más o menos una décima parte de los Ah de la batería, según Yuasa y Kawasaki: 1 A para una de 10 Ah. Más corriente calienta la batería y puede estropearla.'],
+      ['¿Puedo cargar la batería de la moto con un cargador de coche?', 'Mejor no. Honda avisa de que un cargador de coche puede sobrecalentar la batería de la moto y dañarla para siempre. Si el tuyo tiene un modo para baterías pequeñas o de moto, usa ese.'],
+      ['¿Sirve cualquier cargador para una batería de litio?', 'No. Kawasaki indica que una batería de litio no se carga con un cargador de plomo, porque la daña. Necesitas uno preparado para litio.'],
+      ['¿Puedo dejar el cargador conectado todo el invierno?', 'Si es un cargador automático con modo de mantenimiento, está pensado para eso: cuando la batería está llena, pasa solo a mantenerla. Yuasa aconseja conectarlo si la moto va a estar parada más de 30 días. Sigue siempre el manual de tu cargador.'],
+      ['¿Hay que sacar la batería de la moto para cargarla?', 'Depende del manual. Honda, en la PCX125, pide sacarla. Si la sacas, primero se suelta el cable negativo y, al montarla, primero va el positivo.'],
+    ],
+    fuentes: ['hpcx', 'yx300', 'yuasafaq', 'yuasa1a', 'yuasauk', 'yuasag', 'kawbat'],
+    cta: cta('Que la batería no te deje tirado — gratis, sin registro', 'Apunta en MotoAlDía cuándo la cargaste o la cambiaste, y lleva al día la ITV, el seguro y el aceite.'),
+  });
+
+  // ---------- Guía 15: candado ----------
+  // Leído el 22-12-2026: manual Honda PCX125 (p. 14 y 44), Sold Secure (grados Powered Cycle) e instrucciones del candado de disco de Kryptonite.
+  // Sin marcas, modelos ni precios de candados a propósito: los botones son búsquedas, no recomendaciones. Sin cifras de robos.
+  const canBtns = amzBtn('candado disco moto cable recordatorio', 'Buscar candado de disco en Amazon', true, 'candado') + amzBtn('cadena antirrobo moto candado', 'Buscar cadena antirrobo en Amazon', true, 'candado') + amzBtn('candado en U moto', 'Buscar candado en U en Amazon', true, 'candado');
+  const affCan = canBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p class="aff">${canBtns}</p>` : '';
+  const candado = guia({
+    slug: 'candado-moto', published: '2026-12-22', modified: '2026-12-22', aff: affCan, checked: '22 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en el manual de Honda, en la web de Sold Secure y en las instrucciones de Kryptonite el 22 de diciembre de 2026. Los consejos de «cuál para cada sitio» son nuestros a partir de esas fuentes, no una norma. Si tu seguro te pide un candado concreto, manda tu póliza.',
+    h1: 'Candado para moto: cuál elegir (de disco, cadena o en U)',
+    title: 'Candado para moto: disco, cadena o U, cuál elegir | MotoAlDía',
+    desc: 'Qué candado comprar para la moto según dónde aparcas: de disco para paradas cortas, cadena o U a un punto fijo en la calle. Cómo atarla y qué es Sold Secure.',
+    intro: 'De disco, cadena o en U: cuál encaja en tu moto y en el sitio donde la dejas, y cómo atarla bien.',
+    lead: '<b>Respuesta corta:</b> depende de dónde la dejes. Para <b>paradas cortas</b>, un <b>candado de disco</b> con cable de aviso. Si pasa <b>horas o la noche en la calle</b>, una <b>cadena o un candado en U</b> que la ate <b>por el chasis a algo fijo</b>, y además el de disco. Bloquear solo el manillar se queda corto: Honda aconseja usar también algún antirrobo.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Los tres tipos, de un vistazo</h2>
+<div class="tw"><table><thead><tr><th scope="col">Tipo</th><th scope="col">Para qué sirve</th><th scope="col">Ojo con</th></tr></thead><tbody>
+<tr><td><b>De disco</b></td><td>Bloquea la rueda. Pequeño, cabe bajo el asiento. Bueno para paradas cortas.</td><td>No ata la moto a nada: se puede levantar. Y hay que acordarse de quitarlo.</td></tr>
+<tr><td><b>Cadena con candado</b></td><td>Ata la moto a una farola, un anclaje o un aparcamiento de motos. La más flexible para buscar punto fijo.</td><td>Pesa y abulta. Llévala tensa, sin dejar mucha cadena suelta.</td></tr>
+<tr><td><b>En U</b></td><td>Rígido y difícil de cortar. Rodea la rueda o la ata a un punto fijo cercano.</td><td>Hace falta que el punto fijo quede muy cerca de la moto.</td></tr>
+</tbody></table></div>
+<p class="n">Lo que mejor funciona es <b>combinar dos</b>: el de disco y una cadena o U. Lo explicamos abajo.</p></section>
+<section aria-labelledby="s-sit"><h2 id="s-sit">Cuál según dónde aparcas</h2>
+<ul><li><b>Parada corta</b> (la panadería, recoger a alguien): candado de disco y manillar bloqueado. Honda pide bloquear siempre el manillar y el contacto, y llevarte la llave.${src('hpcx', 'PCX125, p. 14')}</li>
+<li><b>Horas en la calle</b> (el trabajo, la facultad): cadena o U a un punto fijo y, además, el de disco.</li>
+<li><b>La noche en la calle:</b> lo mismo, y con el nivel de seguridad más alto que puedas. Kryptonite, fabricante de candados, aconseja usar <b>disco y cadena o U a la vez</b> en zonas con muchos robos o cuando la moto pasa mucho tiempo aparcada.${web('krydisc', 'Kryptonite, instrucciones del candado de disco')}</li>
+<li><b>Garaje comunitario o trastero:</b> también ahí, según Kryptonite, si va a pasar mucho tiempo parada.${web('krydisc', 'Kryptonite, instrucciones del candado de disco')} Si te dejan, un anclaje atornillado al suelo o a la pared te da el punto fijo. ¿La guardas todo el invierno? Mira cómo <a href="/guias/invernaje-moto/">guardar la moto en invierno</a>.</li></ul>
+<p>El manual de la Honda PCX125, un scooter muy de ciudad, recomienda junto al bloqueo de la dirección un candado en U para la rueda o algo parecido.${src('hpcx', 'PCX125, p. 44')}</p></section>
+<section aria-labelledby="s-atar"><h2 id="s-atar">Cómo atarla bien</h2>
+<p>Estos consejos son de las instrucciones de Kryptonite:${web('krydisc', 'Kryptonite, instrucciones del candado de disco')}</p>
+<ol><li><b>A algo que no se pueda cortar</b> ni por encima de lo cual se pueda levantar la moto. Una señal baja o un árbol joven no valen.</li>
+<li><b>Por el chasis</b>, no solo por la rueda: la cadena o la U tienen que abrazar a la vez el punto fijo y el chasis.</li>
+<li><b>Con poco hueco</b> dentro de la cadena o de la U: cuanto menos espacio, más difícil meter herramientas.</li>
+<li><b>El candado, lejos del suelo</b> y con la cerradura mirando hacia abajo.</li></ol></section>
+<section aria-labelledby="s-disco"><h2 id="s-disco">El candado de disco: el error de siempre</h2>
+<p>Arrancar con él puesto. Kryptonite lo avisa en sus instrucciones: <b>quítalo siempre antes de mover la moto</b>, y comprueba que ha quedado bien cerrado antes de irte.${web('krydisc', 'Kryptonite, instrucciones del candado de disco')}</p>
+<ul><li><b>Usa un cable de aviso:</b> un cable de color que va del candado al manillar. Si lo ves, el candado sigue puesto.</li>
+<li><b>Comprueba que entra en tu disco</b> antes de comprarlo: el perno tiene que pasar por los agujeros del disco de tu moto.</li>
+<li><b>Mejor en la rueda delantera,</b> donde lo ves al subirte.</li></ul></section>
+<section aria-labelledby="s-ss"><h2 id="s-ss">Qué significa «Sold Secure» en la caja</h2>
+<p>Sold Secure es un laboratorio británico que ataca candados con herramientas durante un tiempo fijo y les da un grado. Para motos y bicis eléctricas tiene dos:${web('ssmoto', 'Sold Secure, grados Powered Cycle')}</p>
+<ul><li><b>Powered Cycle Gold:</b> mucha resistencia frente a un ladrón decidido, en casa o fuera.</li>
+<li><b>Powered Cycle Diamond:</b> su grado más alto. Lo prueban también con radial y herramientas eléctricas, pensado para zonas de mucho riesgo.</li></ul>
+<p>Sold Secure aconseja un grado más alto cuanto más vale la moto, y preguntar al seguro por si pide uno concreto.${web('ssmoto', 'Sold Secure, grados Powered Cycle')} Ojo: un candado «Pedal Cycle» (de bici) no es lo mismo. Su grado más alto, el Pedal Cycle Diamond, equivale al Gold de motos.</p></section>
+<section aria-labelledby="s-seg"><h2 id="s-seg">¿Y si me la roban? El seguro</h2>
+<p>El seguro obligatorio cubre los daños que causes a otros, no el robo.${web('lrc', 'Ley del seguro de vehículos, artículo 2')} El robo solo está cubierto si tu póliza lo incluye: míralo en tus condiciones. Y si tu seguro pide un candado concreto, cumple lo que diga.</p>
+<p class="n">🎁 ¿Es para regalar? El candado está entre los <a href="/guias/regalos-para-moteros/">regalos para moteros</a> que no necesitan talla. ¿Acabas de comprar una moto usada? Repasa la <a href="/guias/moto-segunda-mano/">guía de segunda mano</a>.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Mantenimiento de algunas de las que más se aparcan en la calle:</p>
+${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-forza125']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué candado es mejor para la moto?', 'Depende de dónde la dejes. Para paradas cortas, uno de disco. Si pasa horas o la noche en la calle, una cadena o un candado en U que la ate por el chasis a un punto fijo, y además el de disco.'],
+      ['¿Basta con bloquear el manillar?', 'No es lo ideal. Honda pide bloquear siempre el manillar y el contacto, y aconseja usar también algún sistema antirrobo, como un candado en U para la rueda.'],
+      ['¿Cadena o candado en U?', 'La cadena es más flexible para llegar a un punto fijo; la U es rígida y compacta, pero necesita el punto fijo muy cerca. Las dos sirven si atan el chasis a algo que no se pueda cortar.'],
+      ['¿Qué pasa si arranco con el candado de disco puesto?', 'Es el error más típico. Kryptonite avisa de que hay que quitarlo siempre antes de mover la moto. Un cable de aviso del candado al manillar ayuda a no olvidarlo.'],
+      ['¿Qué significa Sold Secure Gold o Diamond?', 'Son los dos grados que da el laboratorio británico Sold Secure a los candados de moto. Diamond es el más alto y se prueba también con radial. Cuanto más vale la moto, más alto conviene.'],
+      ['¿El seguro de moto cubre el robo?', 'El obligatorio no: cubre los daños que causes a otros. El robo solo está cubierto si tu póliza lo incluye.'],
+    ],
+    fuentes: ['hpcx', 'krydisc', 'ssmoto', 'lrc'],
+    cta: cta('Tu moto, al día y bien atada — gratis, sin registro', 'Apunta en MotoAlDía la ITV, el seguro y el mantenimiento, y la app te avisa antes de que toque.'),
+  });
+
+  // ---------- Guía 16: guantes de invierno ----------
+  // Leído el 22-12-2026: Real Decreto 518/2026 (art. 118.1.b y disposición transitoria segunda), DGT «Viaja seguro en moto» y OCU (cifras de la norma EN 13594).
+  // Sin marcas, modelos ni precios de guantes a propósito: los botones son búsquedas, no recomendaciones.
+  const guaBtns = amzBtn('guantes moto invierno EN 13594', 'Buscar guantes de invierno en Amazon', true, 'guantes') + amzBtn('guantes moto invierno impermeables EN 13594 nivel 2', 'Buscar guantes de nivel 2 en Amazon', true, 'guantes');
+  const affGua = guaBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Antes de comprar, mira en la ficha que pongan EN 13594 y su tabla de tallas. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p class="aff">${guaBtns}</p>` : '';
+  const guantes = guia({
+    slug: 'guantes-moto-invierno', published: '2026-12-22', modified: '2026-12-22', aff: affGua, checked: '22 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en el BOE, la DGT y la OCU el 22 de diciembre de 2026. Las cifras de la norma EN 13594 son las que publica la OCU. Si sale la orden del Ministerio del Interior con los requisitos de los guantes, manda ella.',
+    h1: 'Guantes de moto de invierno: cómo elegirlos (etiqueta EN 13594)',
+    title: 'Guantes de moto de invierno: cómo elegirlos | MotoAlDía',
+    desc: 'Cómo elegir guantes de moto de invierno: etiqueta EN 13594, nivel 1 o 2, nudillos, un forro que deje mover los dedos y la talla. Y cuándo son obligatorios.',
+    intro: 'Qué etiqueta mirar (EN 13594, nivel 1 o 2), cómo acertar la talla y cómo abrigar sin perder tacto.',
+    lead: '<b>Respuesta corta:</b> busca por dentro la etiqueta <b>EN 13594</b>, mejor de <b>nivel 2</b> (puño más largo y protección de nudillos), con <b>forro térmico que te deje mover los dedos</b> y de tu talla, medida por debajo de los nudillos. Desde el 1 de octubre de 2026, los guantes de protección son <b>obligatorios en vías interurbanas</b>.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué mirar antes de comprarlos</h2>
+<div class="tw"><table><thead><tr><th scope="col">Qué mirar</th><th scope="col">Qué buscar</th></tr></thead><tbody>
+<tr><td><b>La etiqueta</b></td><td>EN 13594 en la etiqueta de dentro, con su nivel: 1 o 2.</td></tr>
+<tr><td><b>Los nudillos</b></td><td>Protección de nudillos: en el nivel 2 siempre; en el 1, si pone «1KP».</td></tr>
+<tr><td><b>El puño</b></td><td>Largo, que entre por encima o por debajo de la manga sin dejar la muñeca al aire.</td></tr>
+<tr><td><b>El forro</b></td><td>Térmico, pero que puedas mover los dedos y notar las manetas.</td></tr>
+<tr><td><b>La talla</b></td><td>Ni holgados ni justos. Mide la mano y mira la tabla de la marca.</td></tr>
+</tbody></table></div>
+<p class="n">Resumen de las secciones de abajo, cada una con su fuente.</p></section>
+<section aria-labelledby="s-niv"><h2 id="s-niv">Nivel 1 o nivel 2: qué cambia</h2>
+<p>La norma EN 13594 tiene dos niveles. Según la OCU, el 2 pide bastante más:${web('ocug', 'OCU, cómo elegir guantes de moto')}</p>
+<div class="tw"><table><thead><tr><th scope="col">Qué pide</th><th scope="col">Nivel 1</th><th scope="col">Nivel 2</th></tr></thead><tbody>
+<tr><td><b>Puño desde la muñeca</b></td><td>15 mm como mínimo</td><td>50 mm como mínimo</td></tr>
+<tr><td><b>Roce contra el asfalto antes de agujerearse</b></td><td>3 segundos</td><td>6 segundos</td></tr>
+<tr><td><b>Fuerza para que se salga de la mano</b></td><td>27 N</td><td>52 N</td></tr>
+<tr><td><b>Protección de nudillos</b></td><td>Opcional (si la lleva, pone «1KP»)</td><td>Obligatoria</td></tr>
+</tbody></table></div>
+<p>Para invierno encaja bien el nivel 2: el puño largo tapa la muñeca, que es por donde entra el frío. Si no aparece la norma en la etiqueta, no cuentes con que protejan en una caída.</p></section>
+<section aria-labelledby="s-cal"><h2 id="s-cal">Calor sin perder tacto</h2>
+<p>El cuerpo se enfría primero por <b>manos y pies</b>, así que la DGT aconseja invertir en buenos guantes y botas, mejor de cuero. Y los guantes tienen que ser <b>flexibles</b> para agarrar bien los mandos.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p>
+<ul><li><b>Más gordo no es mejor.</b> Los de invierno llevan forro térmico y materiales aislantes, pero son más gruesos y quitan destreza.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
+<li><b>Pruébalos con gesto de moto:</b> cierra la mano como en el puño del acelerador, aprieta una maneta y busca el botón del intermitente. Si te cuesta, son demasiado gruesos o de otra talla.</li>
+<li><b>¿Lluvia?</b> Si vas a diario al trabajo, mira que la ficha diga que son impermeables: un guante empapado deja de abrigar. Para el resto del cuerpo, mira la <a href="/guias/ropa-lluvia-moto/">ropa de lluvia para moto</a>.</li>
+<li><b>Calefactables:</b> los hay que se calientan con pilas.${web('ocug', 'OCU, cómo elegir guantes de moto')} Siguen teniendo que llevar la etiqueta EN 13594.</li></ul>
+<p>Para el resto del cuerpo, mira la guía de <a href="/guias/moto-frio-hielo/">conducir la moto con frío o hielo</a>.</p></section>
+<section aria-labelledby="s-tal"><h2 id="s-tal">Cómo acertar la talla</h2>
+<ol><li><b>Mide el contorno de la mano</b> por debajo de los nudillos, sin contar el pulgar.</li>
+<li><b>Busca la tabla de la marca:</b> cada una usa números o letras (S, M, L) a su manera. Como orientación, la OCU da de 20 a 22 cm para una talla 8 o M, y de 22 a 24 cm para una 9 o L.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
+<li><b>Que no queden ni muy holgados ni muy justos,</b> y que las costuras no molesten.${web('ocug', 'OCU, cómo elegir guantes de moto')} En invierno, un guante justo aprieta y abriga menos.</li></ol>
+<p class="n">🎁 ¿Son para regalar? Mira la talla en unos guantes que ya use: más ideas en los <a href="/guias/regalos-para-moteros/">regalos para moteros</a>.</p></section>
+<section aria-labelledby="s-obl"><h2 id="s-obl">¿Son obligatorios?</h2>
+<p>Sí, en <b>vías interurbanas</b>, desde el 1 de octubre de 2026, para quien conduce y para el pasajero de moto o ciclomotor. El Reglamento General de Circulación dice «guantes de protección» y deja que el Ministerio del Interior fije sus requisitos técnicos por orden. Hasta entonces, valen guantes de protección como los que se usan ahora.${web('rd518', 'Real Decreto 518/2026, artículo 118 y disposición transitoria segunda')}</p>
+<p>En ciudad no los exige ese artículo, pero el frío y el asfalto son los mismos.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Mantenimiento de algunas de las que más se usan para ir a trabajar:</p>
+${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-forza125']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué guantes de moto son buenos para el invierno?', 'Unos con la etiqueta EN 13594, mejor de nivel 2, con forro térmico que te deje mover los dedos y de tu talla. La DGT recuerda que las manos son de lo primero que se enfría.'],
+      ['¿Qué significa EN 13594 en unos guantes?', 'Es la norma europea de guantes de protección para moteros. Tiene nivel 1 y nivel 2; el 2 lleva el puño más largo, resiste más el roce y siempre protege los nudillos.'],
+      ['¿Qué significa 1KP en la etiqueta?', 'Que el guante es de nivel 1 y, además, lleva protección de nudillos, que en ese nivel es opcional.'],
+      ['¿Son obligatorios los guantes en moto?', 'Sí, en vías interurbanas desde el 1 de octubre de 2026, para el conductor y el pasajero. Interior fijará por orden sus requisitos técnicos; hasta entonces, valen los guantes de protección que se usan ahora.'],
+      ['¿Cómo sé mi talla de guantes de moto?', 'Mide el contorno de la mano por debajo de los nudillos y míralo en la tabla de la marca. Como orientación, de 20 a 22 cm suele ser una 8 o M.'],
+      ['¿Los guantes más gruesos abrigan más?', 'Abrigan, pero quitan destreza. Si no puedes accionar bien las manetas y los botones, no son los tuyos: busca un forro térmico más fino o una talla que no apriete.'],
+    ],
+    fuentes: ['rd518', 'dgtmoto', 'ocug'],
+    cta: cta('Que el frío no te pare — gratis, sin registro', 'Apunta en MotoAlDía la ITV, el seguro y el mantenimiento, y la app te avisa antes de que toque.'),
+  });
+
+
+  // ---------- Guía 17: ropa de lluvia ----------
+  // Leído el 22-12-2026: RACE (traje de agua y chaqueta protectora, adherencia, pintura), DGT «Viaja seguro en moto» (colores, reflectante, guantes),
+  // Fristads (clases de la EN 343 / EN ISO 24232), Eurofins (EN 17092) y Real Decreto 518/2026 (guantes). Sin marcas, modelos ni precios.
+  const lluBtns = amzBtn('traje de agua moto impermeable reflectante', 'Buscar traje de agua en Amazon', true, 'lluvia') + amzBtn('cubrebotas impermeable moto', 'Buscar cubrebotas en Amazon', true, 'lluvia') + amzBtn('guantes moto impermeables EN 13594', 'Buscar guantes impermeables en Amazon', true, 'lluvia');
+  const affLlu = lluBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Antes de comprar, mira en la ficha la tabla de tallas y si indica la norma de lluvia. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p class="aff">${lluBtns}</p>` : '';
+  const lluvia = guia({
+    slug: 'ropa-lluvia-moto', published: '2026-12-22', modified: '2026-12-22', checked: '22 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en el RACE, la DGT, el BOE y las webs de Fristads y Eurofins el 22 de diciembre de 2026. Las clases de la norma de lluvia son las que publica Fristads. Si la norma cambia, manda la norma.',
+    h1: 'Ropa de lluvia para moto: qué ponerte para no calarte',
+    title: 'Ropa de lluvia para moto: traje de agua o impermeable | MotoAlDía',
+    desc: 'Qué ropa de lluvia llevar en moto: traje de agua encima o ropa impermeable, qué significan las clases EN 343, guantes, pies y que te vean.',
+    intro: 'Traje de agua o ropa con membrana, qué etiqueta mirar, manos, pies y que te vean.',
+    lead: '<b>Respuesta corta:</b> un <b>traje de agua para moto encima de tu chaqueta y pantalón de moto</b>, o ropa de moto que ya sea impermeable. Súmale <b>guantes que no calen</b>, algo para los pies y <b>colores claros o reflectantes</b>. Ojo: el traje de agua te mantiene seco, pero no te protege en una caída; eso lo hace la ropa de moto con etiqueta <b>EN 17092</b>.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué mirar antes de comprarla</h2>
+${affLlu}
+<div class="tw"><table><thead><tr><th scope="col">Qué mirar</th><th scope="col">Qué buscar</th></tr></thead><tbody>
+<tr><td><b>El tipo</b></td><td>Traje de agua que va encima, o chaqueta y pantalón de moto impermeables.</td></tr>
+<tr><td><b>La etiqueta</b></td><td>Si la lleva, EN 343 o EN ISO 24232 con dos números del 1 al 4.</td></tr>
+<tr><td><b>La talla</b></td><td>Que te quepa encima de la chaqueta con protecciones sin tirar.</td></tr>
+<tr><td><b>Que te vean</b></td><td>Colores claros o tiras reflectantes.</td></tr>
+<tr><td><b>Los cierres</b></td><td>Cuello, puños y tobillos que se ajusten para que no entre agua.</td></tr>
+</tbody></table></div>
+<p class="n">Resumen de las secciones de abajo, cada una con su fuente cuando da un dato.</p></section>
+<section aria-labelledby="s-tip"><h2 id="s-tip">Traje de agua o ropa impermeable</h2>
+<p>El RACE pide, para ir en moto con mal tiempo, <b>una chaqueta protectora y además un traje de agua impermeable</b> para la moto.${web('racell', 'RACE, conducir una moto con lluvia')} Hay dos caminos:</p>
+<ul><li><b>Traje de agua encima.</b> Es una capa fina que te pones sobre tu equipo de siempre cuando llueve y que luego guardas. Si vas al trabajo en scooter, cabe en el hueco del asiento o en el baúl.</li>
+<li><b>Chaqueta y pantalón de moto impermeables.</b> No tienes que parar a ponerte nada, pero te sirven solo si son tu ropa de moto de cada día.</li></ul>
+<p>Dos piezas (chaqueta y pantalón) se ponen y quitan más fácil; una sola pieza deja menos huecos por la cintura. En los dos casos, pruébatelo sentado en la moto: con los brazos estirados hacia el manillar, no debe tirar ni dejar las muñecas al aire.</p></section>
+<section aria-labelledby="s-eti"><h2 id="s-eti">Qué significa la etiqueta de lluvia</h2>
+<p>La ropa contra la lluvia puede llevar la norma <b>EN 343</b>, que en 2025 pasó a llamarse <b>EN ISO 24232</b> con el mismo contenido y las mismas clases.${web('fris343', 'Fristads, la norma EN 343 / EN ISO 24232')}</p>
+<div class="tw"><table><thead><tr><th scope="col">Número</th><th scope="col">Qué mide</th><th scope="col">Cómo leerlo</th></tr></thead><tbody>
+<tr><td><b>El primero</b></td><td>Lo que aguanta sin que pase el agua</td><td>Del 1 al 4: el 4 es el más impermeable</td></tr>
+<tr><td><b>El segundo</b></td><td>Lo que deja salir el sudor (transpirabilidad)</td><td>Del 1 al 4: el 4 es el que mejor transpira</td></tr>
+</tbody></table></div>
+<p>Si una prenda no lleva esta norma, solo tienes la palabra del fabricante de que es impermeable. Si la lleva, te ayuda a comparar. Para trayectos largos, un buen segundo número evita acabar mojado por dentro de sudor.</p>
+<p>La protección en una caída es otra norma: la <b>EN 17092</b> de la ropa de moto, con clases como AAA, AA, A o B.${web('eurof', 'Eurofins, normas europeas de la ropa de moto')} Un traje de agua no la sustituye: va encima.</p></section>
+<section aria-labelledby="s-man"><h2 id="s-man">Manos y pies</h2>
+<ul><li><b>Guantes.</b> La DGT recuerda que los guantes protegen del frío, del calor y de la lluvia.${web('dgtmoto', 'DGT, viaja seguro en moto')} Desde el 1 de octubre de 2026 son obligatorios en vías interurbanas.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Un guante empapado deja de abrigar: busca que la ficha diga impermeable y que lleve la etiqueta EN 13594. Lo tienes todo en la guía de <a href="/guias/guantes-moto-invierno/">guantes de moto de invierno</a>.</li>
+<li><b>Pies.</b> Unas botas que no calen o unos cubrebotas impermeables encima de tu calzado. Que no se suelten y no se enganchen en las estriberas ni en los pedales.</li>
+<li><b>Por dónde entra el agua.</b> Los puños del guante, por encima o por debajo de la manga, siempre igual en los dos brazos; el pantalón, por encima de la bota.</li></ul></section>
+<section aria-labelledby="s-ver"><h2 id="s-ver">Que te vean con lluvia</h2>
+<p>La DGT aconseja colores claros o reflectantes en chaqueta y pantalón, y recuerda que <b>el chaleco reflectante hace que te vean mejor</b>.${web('dgtmoto', 'DGT, viaja seguro en moto')} Con lluvia se ve peor: si tu traje de agua es oscuro, un chaleco reflectante encima soluciona el problema.</p></section>
+<section aria-labelledby="s-con"><h2 id="s-con">Además de la ropa</h2>
+<ul><li><b>El suelo agarra menos.</b> Según el RACE, con lluvia la adherencia se queda en la mitad que en seco. Más distancia de seguridad, nada de frenadas bruscas y sin inclinar de más.${web('racell', 'RACE, conducir una moto con lluvia')}</li>
+<li><b>Ojo con la pintura.</b> Los pasos de cebra y otras marcas pintadas pueden resbalar mucho mojados.${web('racell', 'RACE, conducir una moto con lluvia')}</li>
+<li><b>Después de rodar con lluvia,</b> engrasa la cadena: lo piden manuales como los de Yamaha y Kawasaki. Cómo, en la guía de <a href="/guias/engrasar-cadena-moto/">engrasar la cadena</a>.</li>
+<li><b>Neumáticos.</b> Con agua, el dibujo y la presión importan más. Mira la guía de la <a href="/guias/presion-neumaticos-moto/">presión de los neumáticos</a>.</li></ul>
+<p class="n">Si además hace frío, mira cómo <a href="/guias/moto-frio-hielo/">conducir la moto con frío o hielo</a>.</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Mantenimiento de algunas de las que más se usan para ir a trabajar:</p>
+${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-forza125']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué ropa llevar en moto cuando llueve?', 'Un traje de agua para moto encima de tu chaqueta y pantalón de moto, o ropa de moto impermeable, más guantes que no calen, algo para los pies y colores claros o reflectantes.'],
+      ['¿El traje de agua protege en una caída?', 'No. Te mantiene seco, pero la protección en caída la da la ropa de moto con la etiqueta EN 17092. El traje de agua va encima, no en su lugar.'],
+      ['¿Qué significa EN 343 en una prenda de lluvia?', 'Es la norma europea de ropa contra la lluvia, que ahora se llama EN ISO 24232. Lleva dos números del 1 al 4: el primero, lo impermeable que es; el segundo, lo que transpira. Cuanto más alto, mejor.'],
+      ['¿Traje de agua de una pieza o de dos?', 'El de dos piezas se pone y se quita más fácil y la chaqueta sirve sola. El de una pieza deja menos huecos por la cintura. Sea cual sea, pruébatelo sentado en la moto y encima de tu equipo.'],
+      ['¿Qué talla de traje de agua necesito?', 'La que te quepa encima de la chaqueta y el pantalón con protecciones sin tirar al estirar los brazos hacia el manillar. Mira la tabla de tallas de la marca.'],
+      ['¿Hay que hacer algo en la moto después de rodar con lluvia?', 'Si tiene cadena, engrásala: lo piden manuales como los de Yamaha y Kawasaki, aunque no hayan pasado los kilómetros. Sécala antes.'],
+    ],
+    fuentes: ['racell', 'dgtmoto', 'fris343', 'eurof', 'rd518'],
+    cta: cta('Que la lluvia no te pille sin la moto al día — gratis, sin registro', 'Apunta en MotoAlDía la ITV, el seguro y el mantenimiento, y la app te avisa antes de que toque.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena, hielo, transf, cargador, candado, guantes, lluvia];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';

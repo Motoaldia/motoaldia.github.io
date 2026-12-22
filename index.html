@@ -710,6 +710,26 @@ table.spec{width:100%;border-collapse:collapse}
 .dat>summary small{font:400 14px/1.3 Barlow,sans-serif}.dat>summary::after{content:"";position:absolute;right:6px;top:50%;width:10px;height:10px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:translateY(-70%) rotate(45deg)}.dat[open]>summary::after{transform:translateY(-30%) rotate(225deg)}
 .datb{display:grid;gap:14px;padding-top:14px}
 #srch.top{display:block}#srch.own{margin:0 0 12px}.addm{width:100%;margin-bottom:12px}.volv{margin-bottom:14px}
+/* Tienda en el móvil (22/12) */
+.aff .pcard{border:1px solid var(--line);border-radius:14px}
+@media(max-width:600px){
+.hq.tq{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.chips.tcat{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.chips.tcat .chip{padding:0 4px;font-size:15px;justify-content:center;text-align:center}
+.aff .pgrid{gap:0}
+.aff .pcard{grid-template-columns:44px 1fr;gap:10px;padding:10px 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;overflow:visible}
+.aff .pgrid>.pcard:first-child{border-top:0}
+.aff .pimg{width:44px;height:44px;border-radius:10px}.aff .pimg svg{width:36px;height:36px}
+.aff .pinfo{grid-template-columns:1fr auto;column-gap:10px;align-items:center}
+.aff .pinfo b,.aff .pinfo small{grid-column:1}.aff .pinfo b{align-self:end;line-height:1.2}.aff .pinfo small{align-self:start}
+.aff .pbtns{grid-column:2;grid-row:1/3;flex-direction:column;margin:0}
+.aff .pbtns .btn{min-height:44px;justify-content:center;white-space:nowrap}
+.aff .pbtns .btn+.btn{padding:0 8px;font-size:13px}
+}
+details.prod>summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details.prod>summary::after{content:"+";margin-left:auto;font-size:22px}details.prod[open]>summary::after{content:"–"}
+.aff .pgrid{margin-top:8px}details.prod{padding-top:6px;padding-bottom:6px}
+@media(max-width:359px){.aff .pinfo{grid-template-columns:1fr}.aff .pbtns{grid-column:1;grid-row:auto;flex-direction:row;margin-top:6px}}
 </style>
 <footer class="legal"><nav aria-label="Guías e información legal"><ul>
  <li><a href="https://motoaldia.es/guias/">Guías para moteros</a></li>
@@ -1414,7 +1434,7 @@ function prodHTML(cat,md){
   equipo:[['helmet','Casco homologado','Norma ECE 22.06','casco moto ece 22.06'],['gloves','Guantes homologados','Con protecciones en palma y nudillos','guantes moto homologados'],['jacket','Chaqueta con protecciones','Hombros, codos y espalda','chaqueta moto protecciones'],['lock','Candado de disco','Mejor si lleva alarma','candado disco moto alarma']]}[cat];
  if(!P)return '';
  const tir=AFF.stores.find(x=>x.on&&!x.amz&&x.cats.includes(cat));
- const card=([ic,n,sp,q,ty],i)=>`<div class="pcard"><div class="pimg" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64">${PD[ic]}</svg></div><div class="pinfo"><b>${esc(n)}</b><small>${esc(sp)}</small><div class="pbtns"><a class="btn pri sm" href="${amz.q.replace('{q}',encodeURIComponent(q.trim()))}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="${cat}">🛒 Ver en Amazon</a>${ty&&tir?`<a class="btn sm" href="${awin(tir,tir.url)}" target="_blank" rel="sponsored noopener" data-aff="${esc(tir.n)}" data-cat="${cat}">${esc(tir.n)}</a>`:''}</div></div></div>`;
+ const card=([ic,n,sp,q,ty],i)=>`<div class="pcard"><div class="pimg" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64">${PD[ic]}</svg></div><div class="pinfo"><b>${esc(n)}</b><small>${esc(sp)}</small><div class="pbtns"><a class="btn pri sm" href="${amz.q.replace('{q}',encodeURIComponent(q.trim()))}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="${cat}">Ver en Amazon</a>${ty&&tir?`<a class="btn sm" href="${awin(tir,tir.url)}" target="_blank" rel="sponsored noopener" data-aff="${esc(tir.n)}" data-cat="${cat}">${esc(tir.n)}</a>`:''}</div></div></div>`;
  return `<div class="card aff"><h3 style="margin:0">Lo que necesitas${md?' para tu '+esc(B):''}</h3><div class="pgrid">${P.map(card).join('')}</div><p class="mute" style="margin:0;font-size:12.5px">Enlaces de afiliado: si compras, MotoAlDía recibe una pequeña comisión sin coste extra para ti. Comprueba siempre que sea compatible con tu moto. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p></div>`}
 function affHTML(cat,query){const L=AFF.stores.filter(x=>x.on&&x.cats.includes(cat));if(!L.length)return '';
  return `<div class="card aff"><h3 style="margin:0">Dónde comprarlo</h3><div class="row" style="gap:8px">${L.map(x=>{const u=x.q&&query?x.q.replace('{q}',encodeURIComponent(query)):x.url;return `<a class="btn ${L.indexOf(x)?'':'pri'}" href="${awin(x,u)}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="${cat}">🛒 ${x.q&&query?'Ver para tu moto en ':'Ver en '}${esc(x.n)}</a>`}).join('')}</div><p class="mute" style="margin:0;font-size:13px">${affNote(L.some(x=>x.amz))}</p></div>`}
@@ -2994,7 +3014,7 @@ function anoData(){
 }
 /* Aviso de temporada: «Regalos de Reyes para moteros». Del 1/12 al 5/1; desaparece solo el 6/1. Se puede cerrar (una vez por temporada). */
 let reyesSeen=0;function reyesSeason(d){d=d||new Date();const mo=d.getMonth(),dy=d.getDate();if(mo===11)return d.getFullYear();if(mo===0&&dy<6)return d.getFullYear()-1;return 0}
-function reyesHTML(){const y=reyesSeason();if(!y||S.reyesX===y)return '';if(!reyesSeen){reyesSeen=1;trk('reyes_visto')}return `<div class="reyes" role="note"><a class="reyesa" href="https://motoaldia.es/guias/regalos-para-moteros/" target="_blank" rel="noopener" data-reyes="1"><span class="reyesi" aria-hidden="true">🎁</span><span class="reyest"><b>Regalos de Reyes para moteros</b><small>Ideas útiles para regalar o pedir</small></span><span class="reyesar" aria-hidden="true">›</span></a><button class="reyesx" type="button" data-a="reyesx" aria-label="Cerrar el aviso de regalos de Reyes">×</button></div>`}
+function reyesHTML(){const y=reyesSeason();if(!y||S.reyesX===y)return '';if(!reyesSeen){reyesSeen=1;trk('reyes_visto')}return `<div class="reyes" role="note"><a class="reyesa" href="https://motoaldia.es/lista-reyes/" target="_blank" rel="noopener" data-reyes="1"><span class="reyesi" aria-hidden="true">🎁</span><span class="reyest"><b>Haz tu lista de Reyes motera</b><small>Elige y mándala por WhatsApp</small></span><span class="reyesar" aria-hidden="true">›</span></a><button class="reyesx" type="button" data-a="reyesx" aria-label="Cerrar el aviso de regalos de Reyes">×</button></div>`}
 function anoBtnHTML(){const y=new Date().getFullYear();return `<button class="anob" id="anoBtn" type="button" data-a="ano"><span class="anoi" aria-hidden="true"><small>AÑO</small>${y}</span><span><b>Tu año motero<span class="anobv"> ${y}</span></b><small>Tus cifras del año en una imagen, lista para tus historias</small></span><span class="anoar" aria-hidden="true">›</span></button>`}
 function anoTiles(d){const T=[[nf(d.n),d.n===1?'arreglo apuntado':'arreglos apuntados']];
  if(d.gasto>0)T.push([nf(d.gasto)+' €','gastados en tu moto']);if(d.km>0)T.push([nf(d.km),'km este año (aprox.)']);T.push([nf(d.pts),'puntos de motero']);return T}
@@ -3140,7 +3160,7 @@ function renderCore(){
   h+=own?chips:`<div class="ejn"><span>Moto de ejemplo</span><button class="btn sm pri" data-a="srchopen" type="button">Poner la mía</button></div>`;
   const sb=SECS.find(x=>x[0]===sec)[2];
   if(S.tab==='f')h+='<button class="btn volv" data-a="tab" data-id="i" type="button">‹ Volver a mi moto</button>';
-  else h+=sb.length?`<div class="tabs" role="group" aria-label="${SECS.find(x=>x[0]===sec)[1]}">`+sb.map(t=>`<button class="tab" type="button" data-a="tab" data-id="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')+'</div>':'<h2 class="hq">Tienda</h2>';
+  else h+=sb.length?`<div class="tabs" role="group" aria-label="${SECS.find(x=>x[0]===sec)[1]}">`+sb.map(t=>`<button class="tab" type="button" data-a="tab" data-id="${t[0]}" aria-pressed="${S.tab===t[0]}">${t[1]}</button>`).join('')+'</div>':'<h2 class="hq tq">Tienda</h2>';
  }
  if(S.tab==='v'){
   const urg=DL.map(([k,n])=>({k,n,d:days(m.dates[k])})).filter(x=>x.d!==null&&x.d<=30).sort((a,b)=>a.d-b.d);
@@ -3171,13 +3191,13 @@ function renderCore(){
   const md=modelById(m.model),cats=m.type==='scooter'?CATS.filter(c=>c[0]!=='cadena'):CATS;
   if(!cats.some(c=>c[0]===cat))cat='aceite';
   const nd=shopNeed(m);
-  h+='<div class="chips">'+cats.map(c=>`<button class="chip${nd[c[0]]?' need':''}" data-a="cat" data-id="${c[0]}" aria-pressed="${cat===c[0]}">${c[1]}${nd[c[0]]?`<span class="cdot ${nd[c[0]]}" aria-hidden="true"></span><span class="hvh">: tu moto lo necesita</span>`:''}</button>`).join('')+'</div>';
+  h+='<div class="chips tcat">'+cats.map(c=>`<button class="chip${nd[c[0]]?' need':''}" data-a="cat" data-id="${c[0]}" aria-pressed="${cat===c[0]}">${{cadena:'Cadena',equipo:'Equipo'}[c[0]]||c[1]}${nd[c[0]]?`<span class="cdot ${nd[c[0]]}" aria-hidden="true"></span><span class="hvh">: tu moto lo necesita</span>`:''}</button>`).join('')+'</div>';
   if(nd[cat])h+=`<p class="tneed ${nd[cat]}">${nd[cat]==='bad'?'🔴 Según lo que has apuntado, a tu moto ya le toca.':'🟡 Según lo que has apuntado, a tu moto le tocará pronto.'}</p>`;
   const aq=cat==='equipo'?'equipación moto':md?(cat==='neum'?(md.tf||''):md.b+' '+md.n+' '+({aceite:'aceite',frenos:'pastillas de freno',cadena:'kit de transmisión',bateria:'batería',equipo:''}[cat]||'')).trim():'';
   const ah=prodHTML(cat,md)||affHTML(cat,aq);if(ah)h+=ah;else h+=`<div class="card soon"><h3>Muy pronto: productos para tu ${md?esc(md.b+' '+md.n):esc(m.name)}</h3><p>Aquí aparecerán productos de tiendas asociadas compatibles con tu moto, ordenados por recomendación o por precio, con un botón para comprarlos directamente.</p>${md?'':'<p class="mute">Para que sean exactos, busca tu modelo en «Inicio» y pulsa «Es mi moto».</p>'}</div>`;
   if(P[cat]){const g=P[cat],tips=[...g.base,...(g[m.type]||[]),...(g[m.use]||[])];
    const ex=md&&md.generic?'':md&&cat==='neum'?`<li><b>Medidas de tu moto:</b> ${md.tf} delante y ${md.tr} detrás</li>`:md&&cat==='aceite'?`<li><b>Para tu moto:</b> ${md.oil}</li>`:md&&cat==='frenos'?`<li><b>Pastillas para tu moto:</b> ${PADS[md.t]}</li>`:'';
-   h+=`<div class="card prod"><h3>Qué buscar: ${g.cat.toLowerCase()}</h3><div class="why">${g.why}</div><ul>${ex}${tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`}
+   h+=`<details class="card prod"><summary>Qué buscar: ${g.cat.toLowerCase()}</summary><div class="why">${g.why}</div><ul>${ex}${tips.map(t=>`<li>${t}</li>`).join('')}</ul></details>`}
  }
  if(S.tab==='f'){
   const md=modelById(m.model);

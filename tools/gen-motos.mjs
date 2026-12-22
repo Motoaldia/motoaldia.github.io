@@ -66,10 +66,25 @@ const MODELS = literal('const MODELS=[');
 const TASKS = literal('const TASKS=[');
 // Intervalo de aceite comprobado en el manual, por modelo: { id: [km, 'manual'] }. El resto usa el orientativo de TASKS.
 const OIL_MAN = literal('OIL_MAN={', '{');
+// Litros de aceite leídos en el manual oficial (22-12-2026), con año y página impresa. Solo motos con manual leído:
+// la NMAX 125 y la SH125i no están porque hoy no se pudo abrir un manual oficial suyo.
+const OIL_CAP = {
+  'honda-pcx125': { man: 'manual del propietario PCX125 (WW125/A) de 2024, Honda España', pag: 'p. 94 y 161', u: 'https://motos.honda.es/wp-content/uploads/manuales/WW125A_OM_35K1YC20_spa_WEB.pdf',
+    sin: '0,8 L', con: '0,85 L si además se limpia el filtro tamiz', conQ: 'con limpieza del filtro tamiz' },
+  'yamaha-mt07': { man: 'manual del propietario MT-07 de septiembre de 2014, Yamaha Europa (en inglés)', pag: 'p. 8-1', u: 'https://cdn.yamaha-motor.eu/owner-manuals/Motorcycles/P1WS28199E2E.PDF',
+    sin: '2,3 L', con: '2,6 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro' },
+  'kawasaki-z900': { man: 'manual del propietario Z900 de 2016, Kawasaki (edición en español publicada por Auteco)', pag: 'p. 27 y 119', u: 'https://blog.auteco.com.co/wp-content/uploads/2020/06/Manual-de-propietario_z900.pdf',
+    sin: '3,2 L', con: '3,6 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro' },
+};
 // Tiendas afiliadas (solo lectura). Se usan las activas (on) de neumáticos, como en la app.
 const AFF = literal('const AFF={', '{');
 const awin = (st, u) => st.amz ? u : 'https://www.awin1.com/cread.php?awinmid=' + st.mid + '&awinaffid=' + AFF.id + '&ued=' + encodeURIComponent(u);
 const TIRE_STORES = (AFF.stores || []).filter(x => x.on && (x.cats || []).includes('neum') && x.mid !== 10499); // 10499: no sale en las fichas
+// Amazon activo para una categoría (aceite, cadena…), o null. Para los botones de las fichas.
+const amzFor = cat => (AFF.stores || []).find(x => x.amz && x.on && x.q && (x.cats || []).includes(cat)) || null;
+const AMZ_NOTE = ' En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.';
+// Atributos de Umami de cada botón de tienda de las fichas (sin datos personales).
+const umAff = (tienda, cat) => `data-umami-event="afiliado-clic" data-umami-event-tienda="${esc(tienda)}" data-umami-event-cat="${esc(cat)}" data-umami-event-origen="ficha"`;
 // Texto de la ITV tal como lo dice la app
 const ITV_TXT = (src.match(/Las motos pasan la primera ITV a los 4 años y después cada 2\./) || [])[0];
 const ITV_CIC = (src.match(/Los ciclomotores pasan la primera ITV a los 3 años y después cada 2\./) || [])[0];
@@ -187,7 +202,7 @@ h3{font-size:18px;line-height:1.3;margin:14px 0 4px}.lead{font-size:18px}
 .tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px;overflow-wrap:normal;hyphens:auto}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--line)}th{color:var(--mute);font-weight:600}
 footer{color:var(--mute);font-size:14px;padding:18px 0 36px;text-align:center}footer a{color:inherit}`;
 
-function page({ title: t, desc, canon, crumbs, body, extraLd = [] }) {
+function page({ title: t, desc, canon, crumbs, body, extraLd = [], ogImage = '', css = '' }) {
   const ld = [
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -212,14 +227,14 @@ function page({ title: t, desc, canon, crumbs, body, extraLd = [] }) {
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${canon}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="${SITE}/icon-512.png">
+<meta property="og:image" content="${ogImage || SITE + '/icon-512.png'}">
 <meta property="og:locale" content="es_ES">
 <meta name="theme-color" content="#1B2023">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${UMAMI}
-<style>${CSS}</style>
+<style>${CSS}${css}</style>
 ${ld.map(o => `<script type="application/ld+json">${jsonLd(o)}</script>`).join('\n')}
 </head>
 <body>
@@ -238,10 +253,30 @@ function affTires(m) {
   if (!TIRE_STORES.length) return '';
   const links = TIRE_STORES.map((x, i) => {
     const u = x.q ? x.q.replace('{q}', encodeURIComponent(x.amz ? 'neumatico moto ' + m.tr : m.tr)) : x.url;
-    return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum">Buscar neumáticos para tu moto (detrás: ${esc(m.tr)}) en ${esc(x.n)}</a>`;
+    return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum" ${umAff(x.n, 'neum')}>Buscar neumáticos para tu moto (detrás: ${esc(m.tr)}) en ${esc(x.n)}</a>`;
   }).join('');
   return `<p class="aff">${links}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${TIRE_STORES.some(x => x.amz) ? ' En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.' : ''}</p>`;
+}
+
+// Botón de aceite: viscosidad y norma JASO de la ficha; nada si el aceite está pendiente de verificar.
+function affOil(m) {
+  const st = amzFor('aceite');
+  const vis = (String(m.oil).match(/\b\d{1,2}W-\d{2}\b/) || [])[0];
+  if (!st || !vis || /pendiente/i.test(m.oil)) return '';
+  const jaso = (String(m.oil).match(/JASO (MA2|MA|MB)\b/) || [])[0];
+  const what = vis + (jaso ? ' ' + jaso : '');
+  const u = st.q.replace('{q}', encodeURIComponent('aceite moto ' + what));
+  return `<p class="aff"><a class="btn o2" href="${esc(u)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="aceite" ${umAff('Amazon', 'aceite')}>Buscar aceite ${esc(what)} en Amazon</a></p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${AMZ_NOTE}</p>`;
+}
+// Botón de kit de limpieza de cadena, solo en motos con cadena.
+function affChain(m) {
+  const st = amzFor('cadena');
+  if (!st || !conCadena(m)) return '';
+  const u = st.q.replace('{q}', encodeURIComponent('kit limpieza cadena moto'));
+  return `<p class="aff"><a class="btn o2" href="${esc(u)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="cadena" ${umAff('Amazon', 'cadena')}>Buscar kit de limpieza de cadena en Amazon</a></p>
+<p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${AMZ_NOTE}</p>`;
 }
 
 // Grupo de carné para agrupar «Otras motos».
@@ -264,21 +299,23 @@ function fichaHTML(m) {
 <dl><dt>Tipo</dt><dd>${esc(m.k)}</dd><dt>Cilindrada</dt><dd>${m.cc} cc</dd><dt>Carné</dt><dd>${esc(m.lic)}</dd><dt>Años en venta</dt><dd>${esc(m.y)}</dd></dl>
 <p class="n">¿Dudas con el carné? <a href="/guias/carne-a2-que-moto/">Qué moto puedes llevar con el A2, el A1 o el B</a>.</p></section>
 <section aria-labelledby="s-oil"><h2 id="s-oil">Aceite recomendado</h2>
-<p class="v">${esc(m.oil)}</p>
+<p class="v">${esc(m.oil)}</p>${hasOil(m) ? `
+<p class="n"><a href="/motos/${m.slug}/aceite/">Qué aceite lleva la ${esc(m.full)} y cada cuánto se cambia</a>.</p>` : ''}
 ${m.oilOk ? `<ul>${m.oilOk.items.map(x => `<li>${x}</li>`).join('')}</ul>
 <p class="n">${esc(m.oilOk.note)}</p>
-<p class="n">Fuentes: ${m.oilOk.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join(' · ')}. Comprobado el ${esc(m.oilOk.checked)}.</p></section>` : `<p class="n">Viscosidad y norma recomendadas para el motor. La cantidad y el intervalo exactos, en el libro de mantenimiento de tu moto.</p></section>`}
+<p class="n">Fuentes: ${m.oilOk.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join(' · ')}. Comprobado el ${esc(m.oilOk.checked)}.</p>${affOil(m)}</section>` : `<p class="n">Viscosidad y norma recomendadas para el motor. La cantidad y el intervalo exactos, en el libro de mantenimiento de tu moto.</p>${affOil(m)}</section>`}
 <section aria-labelledby="s-neu"><h2 id="s-neu">Neumáticos</h2>
 <dl><dt>Delantero</dt><dd>${esc(m.tf)}</dd><dt>Trasero</dt><dd>${esc(m.tr)}</dd></dl>
-<p class="n">Medidas de serie. Comprueba siempre la que figura en la ficha técnica de tu unidad y la presión en el manual.</p>
+<p class="n">Medidas de serie. Comprueba siempre la que figura en la ficha técnica de tu unidad y la presión en el manual. <a href="/motos/${m.slug}/neumaticos/">Qué significa cada número de la medida</a>.</p>
 ${affTires(m)}</section>
 <section aria-labelledby="s-tx"><h2 id="s-tx">Transmisión</h2>
 <p class="v">${esc(m.tx)}</p>
-<p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}${conCadena(m) ? ' <a href="/guias/engrasar-cadena-moto/">Cada cuánto engrasar la cadena y cómo hacerlo</a>.' : ''}</p></section>
+<p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}${conCadena(m) ? ' <a href="/guias/engrasar-cadena-moto/">Cada cuánto engrasar la cadena y cómo hacerlo</a>.' : ''}</p>
+${affChain(m)}</section>
 <section aria-labelledby="s-mant"><h2 id="s-mant">Mantenimiento orientativo</h2>
 <ul>${maintenance(m)}</ul>
 <p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}${OIL_MAN[m.id] ? ' (salvo el del aceite)' : ''}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p>
-<p class="n">¿Le cuesta arrancar por las mañanas? <a href="/guias/moto-no-arranca-en-frio/">Qué hacer si la moto no arranca en frío</a>. ¿Hay helada? <a href="/guias/moto-frio-hielo/">Cómo conducir con frío o hielo</a>.</p></section>
+<p class="n">¿Le cuesta arrancar por las mañanas? <a href="/guias/moto-no-arranca-en-frio/">Qué hacer si la moto no arranca en frío</a>. ¿Hay helada? <a href="/guias/moto-frio-hielo/">Cómo conducir con frío o hielo</a>. ¿Vas a comprar cargador? <a href="/guias/cargador-bateria-moto/">Cuál elegir para la batería</a>.</p></section>
 <section aria-labelledby="s-itv"><h2 id="s-itv">Cuándo pasa la ITV una moto</h2>
 <p>${esc(ITV_TXT)}${ITV_CIC ? ' ' + esc(ITV_CIC) : ''}</p>
 <p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>. ¿Te ha salido desfavorable? <a href="/guias/itv-desfavorable-moto/">Qué hacer y qué plazo tienes</a>.</p></section>
@@ -306,6 +343,128 @@ function indexHTML() {
   return { html: page({ title: t, desc: d, canon, crumbs: [['Inicio', SITE + '/'], ['Motos', canon]], body }), t, d };
 }
 
+// ---------- Página «Qué aceite lleva la …» (una por moto con aceite verificado, 22-12-2026) ----------
+// Responde a la búsqueda «aceite <moto>». Solo con los datos de la ficha (MODELS/OIL_OK/OIL_MAN); nada nuevo sin fuente.
+const ACEITE_LASTMOD = '2026-12-22';
+const hasOil = m => !/pendiente/i.test(m.oil) && /\b\d{1,2}W-\d{2}\b/.test(m.oil);
+const oilUrl = m => `${SITE}/motos/${m.slug}/aceite/`;
+function oilTitle(m) {
+  if (OIL_CAP[m.id]) { const c = [`Qué aceite lleva la ${m.full} y cuántos litros`, `Aceite de la ${m.full}: cuál y cuántos litros`]; return c.find(t => t.length <= 60) || c[c.length - 1]; }
+  const o = [`Qué aceite lleva la ${m.full} | MotoAlDía`, `Qué aceite lleva la ${m.full}`, `Aceite de la ${m.full}`];
+  return o.find(t => t.length <= 60) || o[o.length - 1];
+}
+function oilDesc(m) {
+  const man = OIL_MAN[m.id] || (m.oilOk && m.oilOk.km ? [m.oilOk.km, 'manual europeo de 2021'] : null);
+  const short = String(m.oil).split(/ \(|;/)[0];
+  const j = /JASO/.test(m.oil);
+  const cp = OIL_CAP[m.id];
+  if (cp) return `La ${m.full} lleva ${short}: ${cp.sin} al cambiarlo y ${cp.con.split(' si ')[0]} ${cp.conQ}, según su manual. Cada cuánto y qué comprar.`;
+  return `La ${m.full} lleva aceite ${short}. Qué significa ${j ? 'la norma JASO' : 'lo que pone en el envase'}${man ? ', cada cuántos km se cambia según el manual' : ''} y qué mirar al comprarlo.`;
+}
+function aceiteHTML(m) {
+  const t = oilTitle(m), d = oilDesc(m), canon = oilUrl(m);
+  const man = OIL_MAN[m.id] || (m.oilOk && m.oilOk.km ? [m.oilOk.km, 'manual europeo de 2021'] : null);
+  const vis = (String(m.oil).match(/\b\d{1,2}W-\d{2}\b/) || [])[0];
+  const jaso = (String(m.oil).match(/JASO (MA2|MA|MB)\b/) || [])[1];
+  const st = amzFor('aceite');
+  const cap = OIL_CAP[m.id];
+  const what = vis + (jaso ? ' JASO ' + jaso : '');
+  const btn = st ? `<p class="aff"><a class="btn" href="${esc(st.q.replace('{q}', encodeURIComponent('aceite moto ' + what)))}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="aceite" data-umami-event="afiliado-clic" data-umami-event-tienda="Amazon" data-umami-event-cat="aceite" data-umami-event-origen="pagina-aceite">Buscar aceite ${esc(what)} en Amazon</a></p>
+<p class="n">Enlace de afiliado: el botón abre una búsqueda, no un aceite concreto. Mira en el envase que ponga ${esc(what)}. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${AMZ_NOTE}</p>` : '';
+  const cuando = man
+    ? `<p>Según el manual (${esc(man[1])}), el aceite se cambia <b>cada ${fmtKm(man[0])} km</b>${OIL_MAN[m.id] ? ' o cada año, lo que llegue antes' : ''}. Si tu moto es de otro año, mira su manual: manda lo que diga.</p>`
+    : `<p>El intervalo exacto está en el libro de mantenimiento de tu moto y cambia según el año. Si no lo tienes, MotoAlDía usa por defecto un aviso orientativo de cada 8.000 km o cada año; muchas motos piden menos km, así que apunta el de tu manual en cuanto lo tengas.</p>`;
+  const jasoTxt = jaso
+    ? `<li><b>JASO ${esc(jaso)}:</b> ${jaso === 'MB' ? 'aceite de baja fricción, el que usan algunos scooters de variador.' : 'aceite de alta fricción, que no hace patinar el embrague.'} MA y MA2 son de alta fricción y MB de baja: no los cambies por tu cuenta.</li>` : '';
+  const capSec = cap ? `<section aria-labelledby="s-lit"><h2 id="s-lit">Cuántos litros lleva</h2>
+<div class="tw"><table><thead><tr><th scope="col">Al cambiar el aceite</th><th scope="col">Cantidad</th></tr></thead><tbody>
+<tr><td>Solo el aceite</td><td><b>${esc(cap.sin)}</b></td></tr>
+<tr><td>${esc(cap.conQ[0].toUpperCase() + cap.conQ.slice(1))}</td><td><b>${esc(cap.con.split(' si ')[0])}</b></td></tr>
+</tbody></table></div>
+<p>Dato del <a href="${esc(cap.u)}" rel="noopener" target="_blank">${esc(cap.man)}</a>, ${esc(cap.pag)}. Echa un poco menos, espera y mira el nivel en la mirilla o la varilla: tiene que quedar entre las marcas. Si tu moto es de otro año, manda su manual.</p></section>` : '';
+  const faq = [
+    ...(cap ? [[`¿Cuántos litros de aceite lleva la ${m.full}?`, `${cap.sin} al cambiar solo el aceite y ${cap.con.split(' si ')[0]} ${cap.conQ}, según el ${cap.man} (${cap.pag}). Comprueba el nivel al terminar.`]] : []),
+    [`¿Qué aceite lleva la ${m.full}?`, `${m.oil}. Es la viscosidad y la norma recomendadas para su motor; la cantidad exacta está en el manual de tu unidad.`],
+    [`¿Cada cuánto se cambia el aceite de la ${m.full}?`, man ? `Según el manual (${man[1]}), cada ${fmtKm(man[0])} km. Si la tuya es de otro año, mira su manual.` : 'Lo dice el libro de mantenimiento de tu moto, y cambia según el año. Sin él, un aviso orientativo es cada 8.000 km o cada año, pero muchas motos piden menos.'],
+    ['¿Puedo poner otro aceite?', 'Usa la viscosidad y la norma JASO que pide el fabricante. MA y MA2 son de alta fricción y MB de baja: cambiarlos por tu cuenta puede hacer patinar el embrague.'],
+  ];
+  const extraLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  const body = `<h1>Qué aceite lleva la ${esc(m.full)}${cap ? ' y cuántos litros' : ''}</h1>
+<p class="lead"><b>Respuesta corta:</b> la ${esc(m.full)} lleva aceite <b>${esc(m.oil)}</b>. ${cap ? `Al cambiarlo, <b>${esc(cap.sin)}</b>; <b>${esc(cap.con.split(' si ')[0])}</b> ${esc(cap.conQ)} (${esc(cap.man)}, ${esc(cap.pag)}). Si es de otro año, mira su manual.` : 'La cantidad exacta y el intervalo, en el manual de tu unidad: si es de otro año, puede cambiar.'}</p>
+<section aria-labelledby="s-com"><h2 id="s-com">Qué comprar</h2>
+<p class="v">${esc(m.oil)}</p>
+${m.oilOk ? `<ul>${m.oilOk.items.map(x => `<li>${x}</li>`).join('')}</ul>
+<p class="n">Fuentes: ${m.oilOk.src.map(([n, u]) => `<a href="${esc(u)}" rel="noopener" target="_blank">${esc(n)}</a>`).join(' · ')}. Comprobado el ${esc(m.oilOk.checked)}.</p>` : ''}
+${btn}</section>${capSec ? '\n' + capSec : ''}
+<section aria-labelledby="s-que"><h2 id="s-que">Qué significa lo que pone en el envase</h2>
+<ul><li><b>${esc(vis)}:</b> la viscosidad. Busca exactamente esa cifra en el envase.</li>
+${jasoTxt}</ul>
+<p class="n">Todo explicado sin agobios en la <a href="/guias/aceite-moto/">guía del aceite de la moto</a>.</p></section>
+<section aria-labelledby="s-cad"><h2 id="s-cad">Cada cuánto se cambia</h2>
+${cuando}
+<p class="n">Con el motor apagado y la moto recta, mira el nivel como diga el manual. Si baja entre cambios, añade del mismo aceite.</p></section>
+<section aria-labelledby="s-faq"><h2 id="s-faq">Preguntas frecuentes</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
+<section class="cta" aria-labelledby="s-cta"><h2 id="s-cta">Que no se te pase el cambio de aceite de tu ${esc(m.n)} — gratis, sin registro</h2>
+<p>Apunta los km en MotoAlDía y la app te avisa antes de que toque.</p>
+<a class="btn" href="${SITE}/?utm_source=aceite">Abrir MotoAlDía</a></section>
+<section aria-labelledby="s-mas"><h2 id="s-mas">Más de la ${esc(m.full)}</h2>
+<p>Neumáticos, transmisión, ITV y qué mirar de segunda mano en la <a href="/motos/${m.slug}/">ficha de la ${esc(m.full)}</a>.</p>
+${list(otras(m).filter(hasOil).slice(0, 6).map(o => ({ ...o, slug: o.slug + '/aceite', full: 'Aceite de la ' + o.full })))}</section>`;
+  return page({ title: t, desc: d, canon, crumbs: [['Inicio', SITE + '/'], ['Motos', SITE + '/motos/'], [m.full, url(m)], ['Aceite', canon]], body, extraLd });
+}
+
+// ---------- Página «Medida de neumáticos de la …» (una por moto, 22-12-2026) ----------
+// Responde a la búsqueda «neumáticos <moto>». Medidas de serie de MODELS; cómo leerlas, según Michelin Reino Unido.
+const MICH_SIZE = ['Michelin Reino Unido: cómo leer la medida de un neumático de moto (en inglés)', 'https://www.michelin.co.uk/motorbike/advice-motorbike/tyre-basics/motorcycle-tyre-size'];
+const neuUrl = m => `${SITE}/motos/${m.slug}/neumaticos/`;
+function neuTitle(m) {
+  const o = [`Medida de neumáticos de la ${m.full} | MotoAlDía`, `Medida de neumáticos de la ${m.full}`, `Neumáticos de la ${m.full}`];
+  return o.find(t => t.length <= 60) || o[o.length - 1];
+}
+const neuDesc = m => `La ${m.full} monta de serie ${m.tf} delante y ${m.tr} detrás. Qué significa cada número y dónde mirar la presión correcta.`;
+function readSize(sz) {
+  const x = String(sz).match(/^(\d{2,3})\/(\d{2,3})\s*(-|Z?R|B)\s*(\d{2})/);
+  if (!x) return '';
+  const tipo = x[3] === '-' ? 'el guion indica que es de construcción diagonal' : x[3] === 'B' ? 'la B indica construcción diagonal cinturada' : x[3] === 'ZR' ? 'la Z indica categoría de muy alta velocidad y la R, que es radial' : 'la R indica que es radial';
+  return `<b>${esc(sz)}</b>: ${x[1]} mm de ancho; el ${x[2]} es la altura del flanco en porcentaje del ancho; ${tipo}; y la llanta es de ${x[4]} pulgadas.`;
+}
+function neumaticosHTML(m) {
+  const t = neuTitle(m), d = neuDesc(m), canon = neuUrl(m);
+  const btns = TIRE_STORES.map((x, i) => {
+    const u = x.q ? x.q.replace('{q}', encodeURIComponent(x.amz ? 'neumatico moto ' + m.tr : m.tr)) : x.url;
+    return `<a class="btn${i ? ' o2' : ''}" href="${esc(awin(x, u))}" target="_blank" rel="sponsored noopener" data-aff="${esc(x.n)}" data-cat="neum" data-umami-event="afiliado-clic" data-umami-event-tienda="${esc(x.n)}" data-umami-event-cat="neum" data-umami-event-origen="pagina-neumaticos">Buscar neumático trasero ${esc(m.tr)} en ${esc(x.n)}</a>`;
+  }).join('');
+  const aff = btns ? `<p class="aff">${btns}</p>
+<p class="n">Enlace de afiliado: el botón abre una búsqueda por medida, no un neumático concreto. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${TIRE_STORES.some(x => x.amz) ? AMZ_NOTE : ''}</p>` : '';
+  const faq = [
+    [`¿Qué neumáticos lleva la ${m.full}?`, `De serie, ${m.tf} delante y ${m.tr} detrás. Comprueba la medida en la ficha técnica de tu unidad: puede cambiar según el año o la versión.`],
+    [`¿Qué presión llevan los neumáticos de la ${m.full}?`, 'La que dice el manual de tu moto o su pegatina, medida en frío; no la máxima del flanco. En muchas motos cambia si llevas pasajero.'],
+    ['¿Puedo montar otra medida?', 'Lo seguro es montar la que figura en la ficha técnica de tu moto. Si dudas, pregunta en el taller antes de comprar.'],
+  ];
+  const extraLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
+  const lee = [readSize(m.tf), readSize(m.tr)].filter(Boolean);
+  const body = `<h1>Medida de neumáticos de la ${esc(m.full)}</h1>
+<p class="lead"><b>Respuesta corta:</b> la ${esc(m.full)} monta de serie <b>${esc(m.tf)} delante</b> y <b>${esc(m.tr)} detrás</b>. Antes de comprar, mira la medida en la ficha técnica de tu unidad.</p>
+<section aria-labelledby="s-med"><h2 id="s-med">Medidas de serie</h2>
+<dl><dt>Delantero</dt><dd>${esc(m.tf)}</dd><dt>Trasero</dt><dd>${esc(m.tr)}</dd></dl>
+${aff}</section>
+${lee.length ? `<section aria-labelledby="s-lee"><h2 id="s-lee">Qué significa cada número</h2>
+<ul>${lee.map(x => `<li>${x}</li>`).join('')}</ul>
+<p class="n">Cómo se lee, según <a href="${esc(MICH_SIZE[1])}" rel="noopener" target="_blank">${esc(MICH_SIZE[0])}</a>. En el flanco verás además el índice de carga y de velocidad: que el nuevo no los tenga más bajos que los de tu ficha técnica.</p></section>` : ''}
+<section aria-labelledby="s-pre"><h2 id="s-pre">La presión</h2>
+<p>La correcta es la del <b>manual de tu moto o su pegatina</b>, medida <b>en frío</b>; no la máxima que pone en el flanco. Cómo medirla y cada cuánto, en la guía de la <a href="/guias/presion-neumaticos-moto/">presión de los neumáticos</a>.</p></section>
+<section aria-labelledby="s-faq"><h2 id="s-faq">Preguntas frecuentes</h2>
+${faq.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join('\n')}</section>
+<section class="cta" aria-labelledby="s-cta"><h2 id="s-cta">Lleva al día tu ${esc(m.n)} — gratis, sin registro</h2>
+<p>MotoAlDía te avisa de la ITV, el seguro y el mantenimiento.</p>
+<a class="btn" href="${SITE}/?utm_source=neumaticos">Abrir MotoAlDía</a></section>
+<section aria-labelledby="s-mas"><h2 id="s-mas">Más de la ${esc(m.full)}</h2>
+<p>${hasOil(m) ? `<a href="/motos/${m.slug}/aceite/">Qué aceite lleva</a> · ` : ''}<a href="/motos/${m.slug}/">Ficha completa de la ${esc(m.full)}</a></p>
+${list(otras(m).slice(0, 6).map(o => ({ ...o, slug: o.slug + '/neumaticos', full: 'Neumáticos de la ' + o.full })))}</section>`;
+  return page({ title: t, desc: d, canon, crumbs: [['Inicio', SITE + '/'], ['Motos', SITE + '/motos/'], [m.full, url(m)], ['Neumáticos', canon]], body, extraLd });
+}
+
 // ---------- Escritura ----------
 const write = (rel, txt) => { const p = path.join(ROOT, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, txt); return rel; };
 const out = [];
@@ -313,6 +472,14 @@ const report = [];
 for (const m of motos) {
   out.push(write(`motos/${m.slug}/index.html`, fichaHTML(m)));
   report.push(`${m.slug}  title=${title(m).length}  desc=${description(m).length}`);
+}
+for (const m of motos.filter(hasOil)) {
+  out.push(write(`motos/${m.slug}/aceite/index.html`, aceiteHTML(m)));
+  report.push(`${m.slug}/aceite  title=${oilTitle(m).length}  desc=${oilDesc(m).length}`);
+}
+for (const m of motos) {
+  out.push(write(`motos/${m.slug}/neumaticos/index.html`, neumaticosHTML(m)));
+  report.push(`${m.slug}/neumaticos  title=${neuTitle(m).length}  desc=${neuDesc(m).length}`);
 }
 const idx = indexHTML();
 out.push(write('motos/index.html', idx.html));
@@ -324,7 +491,7 @@ const urlset = items => `<?xml version="1.0" encoding="UTF-8"?>
 ${items.map(([u, d]) => `<url><loc>${u}</loc><lastmod>${d || LASTMOD}</lastmod></url>`).join('\n')}
 </urlset>
 `;
-const motosUrls = [[SITE + '/motos/', LASTMOD], ...motos.map(m => [url(m), m.lastmod])];
+const motosUrls = [[SITE + '/motos/', LASTMOD], ...motos.map(m => [url(m), m.lastmod]), ...motos.filter(hasOil).map(m => [oilUrl(m), ACEITE_LASTMOD]), ...motos.map(m => [neuUrl(m), ACEITE_LASTMOD])];
 out.push(write('sitemap-motos.xml', urlset(motosUrls)));
 // Amazon (solo lectura de AFF): búsqueda de aceite para el bloque de afiliados de las guías.
 const AMZ = (AFF.stores || []).find(x => x.amz && x.on && x.q && (x.cats || []).includes('aceite'));
@@ -337,7 +504,9 @@ for (const g of guias) {
 const guiasUrls = guias.map(g => [g.url, g.lastmod]);
 out.push(write('sitemap-guias.xml', urlset(guiasUrls)));
 // legal.html no va en el sitemap: lleva noindex y Google avisa de la contradicción.
-out.push(write('sitemap-main.xml', urlset([[SITE + '/', APP_LASTMOD]])));
+// /lista-reyes/ es una página hecha a mano (no la genera este script): se conserva en el sitemap.
+const LISTA_LASTMOD = '2026-12-22';
+out.push(write('sitemap-main.xml', urlset([[SITE + '/', APP_LASTMOD], [SITE + '/lista-reyes/', LISTA_LASTMOD]])));
 out.push(write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${APP_LASTMOD}</lastmod></sitemap>
