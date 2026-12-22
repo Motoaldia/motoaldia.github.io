@@ -15,8 +15,13 @@ import { buildGuias } from './gen-guias.mjs';
 const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPath(import.meta.url)), '..'));
 const SITE = 'https://motoaldia.es';
 const LASTMOD = '2026-12-20';
+// Fecha del último cambio de la app (index.html), para sitemap-main.xml.
+const APP_LASTMOD = '2026-12-21';
 // Fecha de las guías que aún no llevan `modified` propio: no cambia al regenerar las fichas.
 const GUIAS_LASTMOD = '2026-12-13';
+// Las fichas de motos con cadena cambiaron este día (enlace a la guía de la cadena).
+const CADENA_LASTMOD = '2026-12-21';
+const conCadena = m => /cadena/i.test(m.tx);
 
 // Los más matriculados según ANESDOR (orden de aparición en las páginas).
 const IDS = [
@@ -100,7 +105,7 @@ const motos = IDS.map(id => {
   if (!m) throw new Error('No existe en MODELS: ' + id);
   REQ.forEach(f => { if (m[f] == null || m[f] === '' || (Array.isArray(m[f]) && !m[f].length)) missing.push(id + ': falta ' + f); });
   const ok = OIL_OK[id];
-  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: ok && ok.lastmod > LASTMOD ? ok.lastmod : LASTMOD, slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
+  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: [LASTMOD, ok ? ok.lastmod : '', conCadena(m) ? CADENA_LASTMOD : ''].sort().pop(), slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
 });
 const maxDate = ds => ds.reduce((a, b) => (b > a ? b : a), LASTMOD);
 
@@ -267,7 +272,7 @@ ${m.oilOk ? `<ul>${m.oilOk.items.map(x => `<li>${x}</li>`).join('')}</ul>
 ${affTires(m)}</section>
 <section aria-labelledby="s-tx"><h2 id="s-tx">Transmisión</h2>
 <p class="v">${esc(m.tx)}</p>
-<p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}</p></section>
+<p class="n">${isScooter ? 'En los scooter, la correa y el variador se revisan por kilómetros; no lleva cadena que engrasar.' : 'La cadena pide engrase y tensión frecuentes; el kit (cadena, piñón y corona) se cambia completo.'}${conCadena(m) ? ' <a href="/guias/engrasar-cadena-moto/">Cada cuánto engrasar la cadena y cómo hacerlo</a>.' : ''}</p></section>
 <section aria-labelledby="s-mant"><h2 id="s-mant">Mantenimiento orientativo</h2>
 <ul>${maintenance(m)}</ul>
 <p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}${OIL_MAN[m.id] ? ' (salvo el del aceite)' : ''}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p>
@@ -328,10 +333,11 @@ for (const g of guias) {
 }
 const guiasUrls = guias.map(g => [g.url, g.lastmod]);
 out.push(write('sitemap-guias.xml', urlset(guiasUrls)));
-out.push(write('sitemap-main.xml', urlset([[SITE + '/'], [SITE + '/legal.html', '2026-12-15']])));
+// legal.html no va en el sitemap: lleva noindex y Google avisa de la contradicción.
+out.push(write('sitemap-main.xml', urlset([[SITE + '/', APP_LASTMOD]])));
 out.push(write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${LASTMOD}</lastmod></sitemap>
+<sitemap><loc>${SITE}/sitemap-main.xml</loc><lastmod>${APP_LASTMOD}</lastmod></sitemap>
 <sitemap><loc>${SITE}/sitemap-motos.xml</loc><lastmod>${maxDate(motosUrls.map(x => x[1]))}</lastmod></sitemap>
 <sitemap><loc>${SITE}/sitemap-guias.xml</loc><lastmod>${guiasUrls.map(x => x[1]).reduce((a, b) => (b > a ? b : a))}</lastmod></sitemap>
 </sitemapindex>
