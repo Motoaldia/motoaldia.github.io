@@ -458,6 +458,7 @@ body:has(#gover:not([hidden])) #notif{top:auto;bottom:calc(env(safe-area-inset-b
 .onb .acts{display:flex;justify-content:space-between;align-items:center;gap:12px}
 .onb .skip{background:none;border:0;color:#C9CFCB;text-decoration:underline;min-height:44px;cursor:pointer}
 .onb .next{background:var(--sign);color:#1B2023;border:0;border-radius:999px;min-height:48px;padding:0 26px;font-weight:600;cursor:pointer}
+.onb .reyesb{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 14px;border:2px solid var(--sign);border-radius:12px;color:#F7F8F6;text-decoration:none;font-weight:600;font-size:16px;line-height:1.25}.onb .reyesb[hidden]{display:none}.onb .reyesb span:first-child{font-size:22px;flex:none}.onb .reyesb b{flex:1;min-width:0;font-weight:600}.onb .reyesb:focus-visible{outline:3px solid var(--sign);outline-offset:3px}
 </style>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Bienvenida a MotoAlDía">
  <div class="splash">
@@ -471,6 +472,7 @@ body:has(#gover:not([hidden])) #notif{top:auto;bottom:calc(env(safe-area-inset-b
    <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="52" cy="52" r="30" fill="none" stroke="#F2C200" stroke-width="9"></circle><path d="M74 74l26 26" stroke="#F2C200" stroke-width="11" stroke-linecap="round"></path></svg><h2>Busca cualquier moto</h2><p>Miles de modelos con los datos de la DGT. Mira qué neumáticos, aceite y pastillas lleva y qué revisar si la compras usada.</p></div>
    <div class="slide"><svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16a44 44 0 1 0 0.1 0" fill="none" stroke="#2E363B" stroke-width="10"></path><path d="M60 16a44 44 0 0 1 38 66" fill="none" stroke="#F2C200" stroke-width="10" stroke-linecap="round"></path><path d="M60 60l18-16" stroke="#F7F8F6" stroke-width="7" stroke-linecap="round"></path></svg><h2>Mantenimiento sin olvidos</h2><p>Aceite, cadena, frenos y neumáticos según tus kilómetros, y el historial de cada arreglo.</p></div>
   </div>
+  <a class="reyesb" id="reyesb" href="https://motoaldia.es/guias/regalos-para-moteros/" target="_blank" rel="noopener" hidden><span aria-hidden="true">🎁</span><b>Vengo por los regalos de Reyes</b><span aria-hidden="true">›</span></a>
   <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
   <div class="acts"><button class="skip" id="skip" type="button">Saltar</button><button class="next" id="next" type="button">Siguiente</button></div>
  </div>
@@ -3379,6 +3381,10 @@ if(document.documentElement.classList.contains('jugar')){
  gDirect(()=>{if(seen)el.remove();else first()})
 }else setTimeout(first,quick?300:3000);
 el.querySelector('.splash').addEventListener('click',()=>{if(seen)close()});
+/* Hasta el 5/1: atajo a la guía de regalos de Reyes sin pasar las pantallas */
+{const rb=document.getElementById('reyesb'),d=new Date(),m=d.getMonth(),dd=d.getDate();
+ if(rb&&!seen&&(m===11||(m===0&&dd<6))){rb.hidden=false;let vis=0;const mo=new MutationObserver(()=>{if(!vis&&el.classList.contains('step')){vis=1;mo.disconnect();trk('reyes_bienvenida_visto')}});mo.observe(el,{attributes:true,attributeFilter:['class']});
+  rb.addEventListener('click',()=>{trk('reyes_bienvenida_clic');close()})}}
 }
 
 /* Guía de uso: la primera vez tras la bienvenida, y desde «¿Cómo funciona?» */

@@ -213,7 +213,7 @@ ${list(a1)}
   const oilAmz = amazonSearch ? amazonSearch('aceite moto 4 tiempos') : '';
   const affOil = /[?&]tag=motoaldia-21(&|$)/.test(oilAmz) ? `<h3>Aceite para el primer cambio</h3>
 <p>Si te lo cambias tú o quieres tenerlo a mano para rellenar, compra el que pide tu manual: misma viscosidad (por ejemplo, 10W-30) y misma norma (por ejemplo, JASO MB). No vale cualquiera.</p>
-<p class="aff"><a class="btn o2" href="${esc(oilAmz)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="aceite">Buscar aceite de moto 4 tiempos en Amazon</a></p>
+<p class="aff"><a class="btn o2" href="${esc(oilAmz)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="aceite" data-umami-event="afiliado-clic" data-umami-event-tienda="Amazon" data-umami-event-cat="aceite">Buscar aceite de moto 4 tiempos en Amazon</a></p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const rodaje = guia({
     slug: 'rodaje-moto-nueva', published: '2026-12-14', modified: '2026-12-14', checked: '14 de diciembre de 2026',
@@ -274,7 +274,7 @@ ${list(pick(['honda-pcx125', 'honda-forza350', 'kymco-agilitys125', 'yamaha-xmax
   // Sin mínimo legal de dibujo para motos: el anexo VII del RGV solo da cifras para categorías M, N y O.
   const amzBtn = (q, txt, o2, cat = 'neum') => {
     const u = amazonSearch ? amazonSearch(q) : '';
-    return /[?&]tag=motoaldia-21(&|$)/.test(u) ? `<a class="btn${o2 ? ' o2' : ''}" href="${esc(u)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="${cat}">${esc(txt)}</a>` : '';
+    return /[?&]tag=motoaldia-21(&|$)/.test(u) ? `<a class="btn${o2 ? ' o2' : ''}" href="${esc(u)}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="${cat}" data-umami-event="afiliado-clic" data-umami-event-tienda="Amazon" data-umami-event-cat="${cat}">${esc(txt)}</a>` : '';
   };
   const gaugeBtns = amzBtn('manometro digital presion neumaticos moto', 'Buscar manómetro en Amazon', true) + amzBtn('inflador portatil neumaticos moto', 'Buscar inflador portátil en Amazon', true);
   const affGauge = gaugeBtns ? `<h3>Para medirla en casa</h3>
@@ -745,7 +745,8 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-nmax125', 'yamaha-xmax
 <li><b>Mira qué tipo es.</b> La de la XMAX 250/300 es sellada (VRLA) y un cargador convencional la daña.${src('yx300', 'XMAX 250/300, p. 8-28')}</li>
 <li><b>Cárgala en un sitio ventilado,</b> sin chispas ni cigarrillos cerca. Desprende hidrógeno, que es explosivo.${src('hpcx', 'PCX125, p. 93')}</li></ol>
 <p>Si está hinchada, rajada o pierde líquido, no la cargues: llévala al taller.</p>
-${affFrio}</section>
+${affFrio}
+<p class="n">🎁 ¿Lo quieres regalar o pedir a los Reyes? Mira los <a href="/guias/regalos-para-moteros/">regalos para moteros que empiezan</a>.</p></section>
 <section aria-labelledby="s-no"><h2 id="s-no">Lo que no debes hacer</h2>
 <ul><li><b>Arrancarla con pinzas desde un coche.</b> Honda no lo recomienda: puede dañar el sistema eléctrico de la moto.${src('hpcx', 'PCX125, p. 141')}${src('hcb650', 'CB650R y CBR650R, p. 159')}</li>
 <li><b>Probar una y otra vez en un garaje cerrado.</b> Cuando arranque, soltará monóxido de carbono: no se ve, no huele y puede matar. Sácala fuera.${src('hpcx', 'PCX125, p. 4 y 5')}</li>
@@ -842,8 +843,9 @@ ${list(motos.slice(0, 6))}
   // Sin precios ni modelos concretos a propósito: los botones son búsquedas, no recomendaciones de un producto.
   const regBtn = (q, txt) => { const b = amzBtn(q, txt, true, 'equipo'); return b ? `\n<p class="aff">${b}</p>` : ''; };
   const regAviso = amzBtn('guantes moto homologados', 'x', true, 'equipo') ? `<p class="n"><b>Enlaces de afiliado:</b> los botones de Amazon abren una búsqueda. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
+  const regTb = (q) => { const b = amzBtn(q, 'Ver en Amazon', true, 'equipo'); return b ? '<br>' + b.replace('class="btn o2"', 'class="btn o2" style="padding:5px 8px;margin:6px 0 0;font-size:13px;line-height:1.25"') : ''; };
   const regalos = guia({
-    slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-21', checked: '21 de diciembre de 2026',
+    slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-22', checked: '21 de diciembre de 2026',
     fuentesNota: 'Datos comprobados el 21 de diciembre de 2026. La selección de ideas es nuestra; las obligaciones, las normas y los plazos salen de estas fuentes. Si la norma cambia, manda la fuente oficial.',
     h1: 'Regalos para moteros que empiezan: qué acierta y qué no',
     title: 'Regalos para moteros que empiezan | MotoAlDía',
@@ -851,17 +853,16 @@ ${list(motos.slice(0, 6))}
     intro: 'Ideas que sí se usan, qué etiqueta mirar, cómo acertar la talla y qué evitar.',
     lead: '<b>Respuesta corta:</b> el regalo más seguro para un motero que empieza son unos <b>guantes de moto con etiqueta EN 13594</b>: desde el 1 de octubre de 2026, los guantes de protección son obligatorios fuera de ciudad. Si no sabes su talla, regala algo que no la necesite: un <b>manómetro</b>, un <b>candado</b> o un <b>mantenedor de batería</b>. El casco, mejor que se lo pruebe.',
     body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Qué regalar, de un vistazo</h2>
-<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scope="col">¿Necesitas su talla?</th><th scope="col">Qué comprobar</th></tr></thead><tbody>
-<tr><td><b>Guantes</b></td><td>Sí</td><td>Etiqueta EN 13594</td></tr>
-<tr><td><b>Manómetro</b></td><td>No</td><td>Que sirva para válvula de moto</td></tr>
-<tr><td><b>Candado</b></td><td>No</td><td>Que encaje en su moto</td></tr>
-<tr><td><b>Mantenedor de batería</b></td><td>No</td><td>Que sea para su tipo de batería</td></tr>
-<tr><td><b>Kit para la cadena</b></td><td>No</td><td>Que su moto lleve cadena</td></tr>
-<tr><td><b>Braga para el cuello</b></td><td>No</td><td>Que quepa bajo el casco</td></tr>
+${regAviso}<div class="tw"><table><thead><tr><th scope="col">Regalo</th><th scope="col">¿Necesitas su talla?</th><th scope="col">Qué comprobar</th></tr></thead><tbody>
+<tr><td><b>Guantes</b>${regTb('guantes moto invierno EN 13594')}</td><td>Sí</td><td>Etiqueta EN 13594</td></tr>
+<tr><td><b>Manómetro</b>${regTb('manometro digital presion neumaticos moto')}</td><td>No</td><td>Que sirva para válvula de moto</td></tr>
+<tr><td><b>Candado</b>${regTb('candado moto antirrobo')}</td><td>No</td><td>Que encaje en su moto</td></tr>
+<tr><td><b>Mantenedor de batería</b>${regTb('cargador mantenedor bateria moto')}</td><td>No</td><td>Que sea para su tipo de batería</td></tr>
+<tr><td><b>Kit para la cadena</b>${regTb('kit limpieza cadena moto')}</td><td>No</td><td>Que su moto lleve cadena</td></tr>
+<tr><td><b>Braga para el cuello</b>${regTb('braga cuello moto invierno')}</td><td>No</td><td>Que quepa bajo el casco</td></tr>
 <tr><td><b>Chaqueta</b></td><td>Sí</td><td>Clase EN 17092</td></tr>
 <tr><td><b>Casco</b></td><td>Sí, y probárselo</td><td>Homologación R22</td></tr>
-</tbody></table></div>
-${regAviso}</section>
+</tbody></table></div></section>
 <section aria-labelledby="s-gua"><h2 id="s-gua">Guantes: el regalo que además es obligatorio</h2>
 <p>Desde el 1 de octubre de 2026, conductor y pasajero de moto o ciclomotor tienen que llevar <b>guantes de protección en vías interurbanas</b>. En ciudad no son obligatorios, pero las manos se agradecen igual.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
 <ul><li><b>La etiqueta.</b> Busca por dentro la norma <b>EN 13594</b>. Hay nivel 1 y nivel 2; el 2 protege más y lleva el puño más largo.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
@@ -921,7 +922,7 @@ ${regAviso}</section>
   const affCad = cadBtn ? `<p class="aff">${cadBtn}</p>
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const cadena = guia({
-    slug: 'engrasar-cadena-moto', published: '2026-12-21', modified: '2026-12-21', checked: '21 de diciembre de 2026',
+    slug: 'engrasar-cadena-moto', published: '2026-12-21', modified: '2026-12-22', checked: '21 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales y en la web de D.I.D el 21 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'Cada cuánto engrasar la cadena de la moto (y cómo se hace)',
     title: 'Cada cuánto engrasar la cadena de la moto | MotoAlDía',
@@ -955,7 +956,8 @@ ${regAviso}</section>
 <h3>¿Y el queroseno?</h3>
 <p>Aquí no se ponen de acuerdo. Yamaha dice que limpies la cadena con queroseno y un cepillo blando.${src('yr125', 'YZF-R125, p. 6-27')}</p>
 <p>D.I.D, que fabrica cadenas, no lo recomienda para ninguna. Si dudas, un limpiador apto para juntas tóricas te evita el problema.${web('didf', 'D.I.D, preguntas frecuentes')}</p>
-${affCad}</section>
+${affCad}
+<p class="n">🎁 ¿Lo quieres regalar o pedir a los Reyes? Mira los <a href="/guias/regalos-para-moteros/">regalos para moteros que empiezan</a>.</p></section>
 <section aria-labelledby="s-hol"><h2 id="s-hol">Cómo saber si está floja o tensa</h2>
 <p>La holgura es lo que sube y baja la cadena cuando la empujas con el dedo. Así se mide en la CB125R y la CB650R:${src('hcb125', 'CB125R, p. 90')}${src('hcb650', 'CB650R y CBR650R, p. 138')}</p>
 <ol><li>Moto en el caballete lateral, en suelo firme y llano, en punto muerto y con el motor apagado.</li>
@@ -1024,7 +1026,8 @@ ${list(pick(['yamaha-mt07', 'honda-cb500', 'kawasaki-z900', 'yamaha-mt03', 'kawa
 <li><b>Botas</b> que cubran pie y tobillo, mejor de cuero.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
 <li><b>Braga o cuello polar</b>, para el cuello y el aire. La máscara de neopreno, solo si hace muchísimo frío.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
 <li><b>Chaqueta y pantalón</b> de manga y pernera larga, que también protegen de la hipotermia.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
-<li><b>Que te vean.</b> En invierno anochece antes: colores claros o reflectantes y las luces de cruce siempre encendidas.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li></ul></section>
+<li><b>Que te vean.</b> En invierno anochece antes: colores claros o reflectantes y las luces de cruce siempre encendidas.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li></ul>
+<p class="n">🎁 ¿Lo quieres regalar o pedir a los Reyes? Mira los <a href="/guias/regalos-para-moteros/">regalos para moteros que empiezan</a>.</p></section>
 <section aria-labelledby="s-sco"><h2 id="s-sco">Si vas en scooter al trabajo</h2>
 <p>Lo de arriba vale igual: la carretera helada no distingue entre una moto grande y un scooter de 125. Tres costumbres que ayudan en los trayectos de cada día:</p>
 <ul><li><b>Mira la previsión la noche antes</b> y ten pensado otro transporte para los días de helada.</li>
