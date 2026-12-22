@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026; frío y hielo y transferencia: 22-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -61,6 +61,11 @@ const F = {
   dgtair: ['DGT: guía y catálogo de airbags para motoristas de ANESDOR (19 de diciembre de 2025)', 'https://www.dgt.es/comunicacion/notas-de-prensa/20251219-impulso-airbag-para-motoristas/index.html'],
   ocug: ['OCU: cómo elegir guantes de moto', 'https://www.ocu.org/coches/coches/consejos/guantes-moto-como-elegir'],
   eurof: ['Eurofins (laboratorio de ensayos): normas europeas de la ropa de moto (en inglés)', 'https://www.eurofins.com/textile-leather/articles/safeguarding-bikers-navigating-eu-regulations-for-motorcyclist-protective-garments/'],
+  // Frío y hielo
+  dgtadv: ['DGT: guía de conducción en condiciones meteorológicas adversas (NIPO 128-26-101-9)', 'https://www.dgt.es/.galleries/enlaces/estaticos/Manual-conduccion-condiciones-meteorologicas-adversas.html'],
+  dgtnav: ['DGT: Operación Navidad 2023-2024, consejos y normas de seguridad vial (apartado 4.7, hielo y nieve)', 'https://www.dgt.es/export/sites/web-DGT/.galleries/downloads/conoce-el-estado-del-trafico/operaciones-especiales/4_Operacion-de-Trafico-Navidad-2023-2024_Consejos-y-normas-de-Seguridad-Vial_V-I.pdf'],
+  dgt268: ['Revista Tráfico y Seguridad Vial (DGT), n.º 268: suplemento de invierno, nieve y hielo (2024)', 'https://revista.dgt.es/Galerias/hemeroteca/revista/N268-SUP-INVIERNO.pdf'],
+  tasas: ['Ministerio del Interior: tasas de Tráfico (grupo 1, permisos de circulación: códigos 1.2 y 1.5)', 'https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/tasas/trafico/'],
   devol: ['Compraventa de productos: devoluciones, administracion.gob.es', 'https://administracion.gob.es/tu-espacio-europeo/derechos-obligaciones/ciudadanos/consumidores/compraventa/devolucion'],
 };
 
@@ -635,6 +640,7 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-mt07', 'yamaha-nmax125
 <p><b>Qué necesitas:</b> el contrato o la factura, el justificante del impuesto, la tasa pagada y tu identificación. Se hace por internet o en Tráfico, con cita. En la oficina, la solicitud va firmada por los dos.</p>
 <p><b>¿ITV caducada?</b> La DGT cambia el titular, pero no te renueva el permiso hasta que la moto la pase. Mejor que la pase el vendedor antes.</p>
 <p><b>Si vendes tú,</b> notifícalo enseguida. Si no, sigues siendo el titular para Tráfico hasta que la moto se ponga a nombre de otra persona, y pueden seguir llegándote multas.</p>
+<p>Todo el trámite, paso a paso, en la guía de la <a href="/guias/transferencia-moto/">transferencia de una moto</a>.</p>
 <p class="n">Fuentes: ${ext('dgttra')}, ${ext('dgtnot')} y ${ext('rgv32')}. Tasas comprobadas el 16 de diciembre de 2026.</p></section>
 <section aria-labelledby="s-itp"><h2 id="s-itp">El impuesto de transmisiones</h2>
 <ul><li><b>Si compras a un particular,</b> pagas tú el Impuesto de Transmisiones Patrimoniales en la <b>comunidad autónoma donde vives</b>. Se usa el modelo 620 o el 621 y casi siempre se puede hacer por internet.</li>
@@ -694,7 +700,7 @@ ${list(pick(['honda-pcx125', 'kymco-agilitys125', 'yamaha-nmax125', 'yamaha-xmax
 <p class="n">Enlace de afiliado: si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>` : '';
   const web = (k, txt) => `<br><a class="n" href="${esc(F[k][1])}" rel="noopener" target="_blank">${esc(txt)}</a>`;
   const frio = guia({
-    slug: 'moto-no-arranca-en-frio', published: '2026-12-16', modified: '2026-12-16', checked: '16 de diciembre de 2026',
+    slug: 'moto-no-arranca-en-frio', published: '2026-12-16', modified: '2026-12-22', checked: '16 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en los manuales oficiales y en las webs de los fabricantes de baterías el 16 de diciembre de 2026. Las páginas son las impresas en cada manual. Si el manual de tu moto dice otra cosa, manda tu manual.',
     h1: 'La moto no arranca en frío: qué hacer, paso a paso',
     title: 'La moto no arranca en frío: qué hacer | MotoAlDía',
@@ -754,7 +760,8 @@ ${affFrio}</section>
 <ul><li><b>Mantenla cargada.</b> Yuasa aconseja recargarla si la moto lleva más de dos semanas parada.${web('yuasag', 'Yuasa, mantenimiento de la batería')}</li>
 <li><b>Que no se quede vacía con helada.</b> Una batería descargada se congela a unos −3 °C y puede rajarse; cargada del todo, aguanta mucho más frío.${web('yuasaw', 'Yuasa, la batería en invierno')}</li>
 <li><b>Usa el aceite de tu manual.</b> El primer número (el 10 de 10W-30) indica cómo se comporta en frío. Te lo contamos en la <a href="/guias/aceite-moto/">guía del aceite</a>.</li>
-<li><b>¿Va a estar parada semanas?</b> Sigue la guía para <a href="/guias/invernaje-moto/">guardar la moto en invierno</a>.</li></ul></section>
+<li><b>¿Va a estar parada semanas?</b> Sigue la guía para <a href="/guias/invernaje-moto/">guardar la moto en invierno</a>.</li>
+<li><b>¿Vas a rodar con helada?</b> Lee antes <a href="/guias/moto-frio-hielo/">cómo conducir la moto con frío o hielo</a>.</li></ul></section>
 <section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
 <p>Aceite y mantenimiento de algunas de las más matriculadas:</p>
 ${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-sh125i', 'yamaha-mt07']))}
@@ -980,7 +987,132 @@ ${list(pick(['yamaha-mt07', 'honda-cb500', 'kawasaki-z900', 'yamaha-mt03', 'kawa
     cta: cta('¿Cuándo la engrasaste por última vez? MotoAlDía te lo recuerda — gratis, sin registro', 'Apunta el engrase y tus kilómetros y la app te dice cuándo toca otra vez, junto con el aceite, la ITV y el seguro.'),
   });
 
-  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena];
+  // ---------- Guía: conducir con frío o hielo ----------
+  const hielo = guia({
+    slug: 'moto-frio-hielo', published: '2026-12-22', modified: '2026-12-22', checked: '22 de diciembre de 2026',
+    fuentesNota: 'Datos comprobados en la DGT, el BOE y Michelin el 22 de diciembre de 2026. Muchos consejos de la DGT sobre hielo y nieve son para todos los vehículos; donde habla solo de motos, lo decimos.',
+    h1: 'Conducir la moto con frío o hielo: cómo hacerlo sin sustos',
+    title: 'Conducir la moto con frío o hielo: consejos de la DGT | MotoAlDía',
+    desc: 'Con hielo, frenar puede costar hasta 10 veces más distancia. Cuándo dejar la moto en casa, dónde aparece el hielo, cómo frenar y cómo abrigarte, según la DGT.',
+    intro: 'Cuándo no salir, dónde aparece el hielo, cómo frenar y cómo abrigarte.',
+    lead: '<b>Respuesta corta:</b> si hay hielo en la carretera, lo más seguro es <b>dejar la moto en casa</b>: la DGT avisa de que sobre hielo la distancia de frenado puede ser <b>hasta 10 veces mayor</b>. Si no te queda otra, ve <b>muy despacio</b>, deja <b>5 o 6 segundos</b> con el de delante, <b>sin frenazos ni giros bruscos</b>, y abrígate bien <b>manos y pies</b>, que son lo primero que se enfría.',
+    body: `<section aria-labelledby="s-ant"><h2 id="s-ant">Antes de salir: ¿cojo la moto hoy?</h2>
+<p>Con temperaturas en torno a 0 °C puede haber <b>placas de hielo</b>, y la nieve que lleva tiempo en el suelo puede estar helada.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</p>
+<ul><li><b>Mira el estado de las carreteras</b> antes de salir, como pide la DGT.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</li>
+<li><b>Si hay hielo o nieve, mejor otro transporte.</b> La DGT da sus consejos de nieve para el motorista al que «le sorprende una nevada o no tiene más remedio».${web('dgt268', 'Revista DGT n.º 268, nieve y hielo')}</li>
+<li><b>Presión de los neumáticos, en frío.</b> La cifra del fabricante es con la rueda fría; no saques aire con la rueda caliente para que cuadre.${web('michUK', 'Michelin, preguntas frecuentes')} Tienes los pasos en la guía de la <a href="/guias/presion-neumaticos-moto/">presión de los neumáticos</a>.</li>
+<li><b>Batería.</b> Con frío pierde fuerza. Si por la mañana le cuesta, mira <a href="/guias/moto-no-arranca-en-frio/">qué hacer si la moto no arranca en frío</a>.</li>
+<li><b>Sal con tiempo.</b> Con prisa se frena tarde y se tumba más en las curvas: justo lo que no quieres con el suelo frío.</li></ul></section>
+<section aria-labelledby="s-don"><h2 id="s-don">Dónde aparece el hielo</h2>
+<p>La DGT pide reconocer los tramos helados con antelación, para no tener que frenar encima. Estas son sus pistas:${web('dgtnav', 'DGT, Operación Navidad, apartado 4.7')}</p>
+<ul><li><b>Zonas blanquecinas de escarcha</b> junto a la calzada.</li>
+<li><b>Mucha humedad con sol brillante.</b></li>
+<li><b>Hielo en los cristales</b> de los coches aparcados: si lo hay ahí, puede haberlo en el asfalto.</li></ul>
+<p>Además, en moto, ojo con las <b>pinturas del suelo</b> (pasos de peatones, flechas, líneas): algunas son muy resbaladizas. Y con la gravilla, la arena o el aceite.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p></section>
+<section aria-labelledby="s-con"><h2 id="s-con">Cómo conducir si el suelo está frío o helado</h2>
+<ol><li><b>Despacio y con margen.</b> Con nieve o hielo, deja al menos <b>5 o 6 segundos</b> con el vehículo de delante.${web('dgtadv', 'DGT, conducción en condiciones adversas')} Cuenta desde que pasa por un punto fijo hasta que pasas tú.</li>
+<li><b>Todo suave.</b> Nada de acelerones, frenazos, cambios de dirección bruscos ni adelantamientos.${web('dgtnav', 'DGT, Operación Navidad, apartado 4.7')}</li>
+<li><b>Frena antes de la curva,</b> con la moto recta. Inclinada, la rueda se bloquea antes. Usa los dos frenos, de forma progresiva y con tiempo.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
+<li><b>Si pisas una placa de hielo:</b> no frenes de golpe, suelta el gas poco a poco y deja que la moto pierda velocidad sola. Si tienes que corregir la dirección, con movimientos cortos y suaves.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</li>
+<li><b>En bajada,</b> mete una marcha más corta antes de la pendiente y no vayas con el freno pisado todo el rato.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</li></ol>
+<h3>Si te pilla la nieve</h3>
+<p>Para las motos, la DGT pide ir a <b>muy poca velocidad</b>, dejar <b>mucha distancia delante, detrás y a los lados</b>, usar <b>sobre todo el freno trasero</b> y seguir las <b>rodadas</b> de los coches de delante. Y refugiarte del frío en cuanto puedas.${web('dgt268', 'Revista DGT n.º 268, nieve y hielo')}</p>
+<p class="n">Con nieve que dificulte la circulación no se puede adelantar, y no te acerques a las quitanieves.${web('dgtadv', 'DGT, conducción en condiciones adversas')}</p></section>
+<section aria-labelledby="s-rop"><h2 id="s-rop">Cómo abrigarte</h2>
+<p>El cuerpo se enfría primero por <b>manos y pies</b>: ahí es donde más merece la pena gastar. Y con las manos heladas cuesta más frenar y embragar.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p>
+<ul><li><b>Guantes de invierno</b> que te dejen mover bien los dedos. Desde el 1 de octubre de 2026, los guantes de protección son <b>obligatorios en vías interurbanas</b>.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Qué etiqueta mirar, en la guía de <a href="/guias/regalos-para-moteros/">regalos para moteros</a>.</li>
+<li><b>Botas</b> que cubran pie y tobillo, mejor de cuero.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
+<li><b>Braga o cuello polar</b>, para el cuello y el aire. La máscara de neopreno, solo si hace muchísimo frío.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
+<li><b>Chaqueta y pantalón</b> de manga y pernera larga, que también protegen de la hipotermia.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li>
+<li><b>Que te vean.</b> En invierno anochece antes: colores claros o reflectantes y las luces de cruce siempre encendidas.${web('dgtmoto', 'DGT, viaja seguro en moto')}</li></ul></section>
+<section aria-labelledby="s-sco"><h2 id="s-sco">Si vas en scooter al trabajo</h2>
+<p>Lo de arriba vale igual: la carretera helada no distingue entre una moto grande y un scooter de 125. Tres costumbres que ayudan en los trayectos de cada día:</p>
+<ul><li><b>Mira la previsión la noche antes</b> y ten pensado otro transporte para los días de helada.</li>
+<li><b>Los primeros minutos, más suave.</b> Aún no sabes cómo está el suelo ese día: tantea la frenada con calma, en recto y sin nadie detrás.</li>
+<li><b>Apunta el mantenimiento.</b> Con frío, unos neumáticos gastados o una batería floja se notan más. MotoAlDía te avisa de cuándo toca cada cosa.</li></ul></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Neumáticos y mantenimiento de algunas de las más matriculadas:</p>
+${list(pick(['honda-pcx125', 'yamaha-nmax125', 'honda-sh125i', 'yamaha-xmax125', 'yamaha-mt07', 'honda-cb500']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Es peligroso ir en moto con hielo?', 'Sí. Según la DGT, sobre hielo la distancia de frenado puede ser hasta 10 veces mayor. Si hay hielo en tu ruta, lo más seguro es usar otro transporte.'],
+      ['¿Qué hago si piso una placa de hielo con la moto?', 'No frenes de golpe. Suelta el gas poco a poco, deja que la moto pierda velocidad sola y, si tienes que corregir la dirección, hazlo con movimientos cortos y suaves.'],
+      ['¿Qué distancia de seguridad dejo con hielo o nieve?', 'La DGT recomienda al menos 5 o 6 segundos con el vehículo de delante cuando hay nieve o hielo.'],
+      ['¿Qué freno uso en moto sobre nieve?', 'La DGT recomienda a los motoristas usar sobre todo el freno trasero, con suavidad, ir muy despacio y seguir las rodadas de los coches de delante.'],
+      ['¿Cómo sé si hay hielo en la carretera?', 'Fíjate en la escarcha blanca junto a la calzada, en el hielo de los cristales de los coches y en los días húmedos con sol brillante. Con temperaturas cerca de 0 °C, cuenta con que puede haber placas.'],
+      ['¿Son obligatorios los guantes de moto en invierno?', 'Los guantes de protección son obligatorios en vías interurbanas desde el 1 de octubre de 2026, en invierno y en verano, para el conductor y el pasajero.'],
+    ],
+    fuentes: ['dgtadv', 'dgtnav', 'dgt268', 'dgtmoto', 'rd518', 'michUK'],
+    cta: cta('Que el frío no te pille con la moto a medias — MotoAlDía, gratis y sin registro', 'Apunta tus kilómetros y la app te avisa de neumáticos, batería, aceite, ITV y seguro antes de que toque.'),
+  });
+
+  // ---------- Guía 13: transferencia de una moto ----------
+  // Plazos y obligaciones: Reglamento General de Vehículos, arts. 32 y 33. Tasas: Ministerio del Interior (22-12-2026).
+  // Sin porcentajes del impuesto de transmisiones a propósito: depende de cada comunidad autónoma.
+  const transf = guia({
+    slug: 'transferencia-moto', published: '2026-12-22', modified: '2026-12-22', checked: '22 de diciembre de 2026',
+    fuentesNota: 'Plazos comprobados en el Reglamento General de Vehículos (artículos 32 y 33) y tasas en la web del Ministerio del Interior el 22 de diciembre de 2026. El impuesto de transmisiones depende de tu comunidad autónoma. Si la norma cambia, manda la fuente oficial.',
+    h1: 'Transferencia de una moto: pasos, plazos y cuánto cuesta',
+    title: 'Transferencia de una moto: pasos, plazos y tasa | MotoAlDía',
+    desc: 'Transferir una moto: quien vende avisa a Tráfico en 10 días y quien compra pide el cambio en 30. Tasa DGT: 55,70 € (ciclomotor, 27,85 €). Paso a paso.',
+    intro: 'Quién hace qué, plazos de 10 y 30 días, la tasa, el impuesto y qué puede frenarla.',
+    lead: '<b>Respuesta corta:</b> en la transferencia de una moto entre particulares, <b>quien vende</b> notifica la venta a Tráfico en <b>10 días</b> y <b>quien compra</b> paga el impuesto de su comunidad y pide el cambio de titularidad en <b>30 días</b>. También podéis hacerlo <b>los dos juntos</b>, en un solo trámite. La tasa de la DGT es de <b>55,70&nbsp;€</b> por una moto y de <b>27,85&nbsp;€</b> por un ciclomotor.',
+    body: `<section aria-labelledby="s-qui"><h2 id="s-qui">Quién hace qué</h2>
+<div class="tw"><table><thead><tr><th scope="col">Quién</th><th scope="col">Qué hace</th><th scope="col">Plazo</th></tr></thead><tbody>
+<tr><td><b>Quien vende</b></td><td>Notifica la venta a la Jefatura de Tráfico</td><td>10 días</td></tr>
+<tr><td><b>Quien compra</b></td><td>Paga el impuesto y pide el cambio de titularidad y el permiso de circulación a su nombre</td><td>30 días</td></tr>
+<tr><td><b>Los dos juntos</b></td><td>Presentan una sola solicitud y el cambio se hace de una vez</td><td>—</td></tr>
+</tbody></table></div>
+<p class="n">Reglamento General de Vehículos, artículo 32.${web('rgv32', 'BOE, texto consolidado')}</p></section>
+<section aria-labelledby="s-cue"><h2 id="s-cue">Cuánto cuesta</h2>
+<div class="tw"><table><thead><tr><th scope="col">Concepto</th><th scope="col">Moto</th><th scope="col">Ciclomotor</th></tr></thead><tbody>
+<tr><td>Tasa de la DGT por el cambio de titularidad</td><td>55,70&nbsp;€ (código 1.5)</td><td>27,85&nbsp;€ (código 1.2)</td></tr>
+<tr><td>Impuesto de transmisiones (si compras a un particular)</td><td colspan="2">Depende de tu comunidad autónoma</td></tr>
+</tbody></table></div>
+<p>La tasa la publica el Ministerio del Interior y puede cambiar de un año a otro: el importe exacto te sale al pagarla.${web('tasas', 'Interior, tasas de Tráfico')}</p>
+<p><b>El impuesto</b> lo paga quien compra, en la comunidad donde vive, con el modelo 620 o el 621. No te damos un porcentaje porque cambia según la comunidad: míralo en su web de tributos. Si compras a una tienda, la venta va con IVA y no pagas este impuesto.${web('compv', 'administracion.gob.es, compraventa de vehículos')}</p></section>
+<section aria-labelledby="s-com"><h2 id="s-com">Si compras: paso a paso</h2>
+<ol><li><b>Antes de pagar, pide el informe de la DGT</b> con la matrícula. Te dice si hay algo que impida la transferencia. Lo explicamos en la <a href="/guias/moto-segunda-mano/">guía para comprar una moto de segunda mano</a>.</li>
+<li><b>Firmad un contrato de compraventa</b> con los datos de los dos, la matrícula, el bastidor, el precio, la fecha y la hora. Los 30 días cuentan desde la compra.</li>
+<li><b>Contrata el seguro</b> antes de mover la moto. Es obligatorio y no des por hecho que te cubre el del vendedor.${web('lrc', 'Ley del seguro del automóvil, artículo 2')}</li>
+<li><b>Paga el impuesto de transmisiones</b> en tu comunidad y guarda el justificante.</li>
+<li><b>Paga la tasa de la DGT</b> y pide el cambio de titularidad, por internet o en Tráfico con cita.${web('dgttra', 'DGT, transferencia de un vehículo')}</li>
+<li><b>Recibe el permiso de circulación a tu nombre.</b> Hasta tenerlo, el reglamento dice que la moto no puede circular.${web('rgv32', 'Reglamento General de Vehículos, artículo 32')}</li></ol>
+<p><b>Si se te pasan los 30 días,</b> la norma prevé inmovilizar la moto y abrir un expediente sancionador. No lo apures.</p></section>
+<section aria-labelledby="s-ven"><h2 id="s-ven">Si vendes: protégete</h2>
+<ul><li><b>Notifica la venta en 10 días.</b> Si no lo haces, sigues siendo el titular para Tráfico, y te pueden llegar las multas del nuevo dueño.${web('dgtnot', 'DGT, notificación de venta')}</li>
+<li><b>Guarda una copia del contrato</b> con la fecha y la hora de la entrega.</li>
+<li><b>Da de baja tu seguro</b> cuando la moto ya no sea tuya, según diga tu póliza.</li>
+<li><b>Si la vendes a una tienda de compraventa,</b> lo que se pide es la <b>baja temporal por transmisión</b>, también en 10 días desde la entrega.${web('rgv32', 'Reglamento General de Vehículos, artículo 33')}</li></ul></section>
+<section aria-labelledby="s-fre"><h2 id="s-fre">Qué puede frenar la transferencia</h2>
+<div class="tw"><table><thead><tr><th scope="col">Situación</th><th scope="col">Qué pasa</th></tr></thead><tbody>
+<tr><td><b>Reserva de dominio</b> (moto financiada sin terminar de pagar) o hipoteca</td><td>No se cambia el titular hasta que se cancela o hay consentimiento de quien la tiene a su favor</td></tr>
+<tr><td><b>Embargo</b></td><td>No impide el cambio, pero la DGT se lo comunica a quien compra</td></tr>
+<tr><td><b>ITV caducada</b></td><td>Se cambia el titular, pero no te dan el permiso de circulación hasta pasar la ITV</td></tr>
+<tr><td><b>Siniestro total</b> con daños en elementos de seguridad</td><td>Hace falta una ITV favorable posterior al siniestro</td></tr>
+</tbody></table></div>
+<p class="n">Reglamento General de Vehículos, artículo 32, apartados 7 y 8.${web('rgv32', 'BOE, texto consolidado')} Cómo va la ITV, en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>.</p></section>
+<section aria-labelledby="s-esp"><h2 id="s-esp">Otros casos</h2>
+<ul><li><b>Compras a una tienda:</b> tienes igualmente <b>30 días</b> desde la compra para poner la moto a tu nombre. Muchas tiendas hacen el trámite por ti: pregúntalo y pide que conste.${web('rgv32', 'Reglamento General de Vehículos, artículo 33')}</li>
+<li><b>Herencia:</b> si fallece el titular, quien tenga la moto lo notifica en <b>90 días</b>, y quien la herede tiene otros <b>90 días</b> para pedir el permiso a su nombre.${web('rgv32', 'Reglamento General de Vehículos, artículo 32')}</li>
+<li><b>Ciclomotor:</b> los pasos son los mismos; cambia la tasa, que es más baja.</li></ul></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Qué revisar de segunda mano en algunas de las más matriculadas:</p>
+${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'yamaha-mt07', 'honda-cb500']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Cuánto cuesta la transferencia de una moto?', 'La tasa de la DGT es de 55,70 € para una moto y de 27,85 € para un ciclomotor (Ministerio del Interior, comprobado el 22 de diciembre de 2026). Si compras a un particular, suma el impuesto de transmisiones de tu comunidad autónoma.'],
+      ['¿Quién tiene que hacer la transferencia, el comprador o el vendedor?', 'Los dos tienen algo que hacer: quien vende notifica la venta en 10 días y quien compra pide el cambio de titularidad en 30 días. También podéis presentar una solicitud conjunta.'],
+      ['¿Cuántos días hay para hacer la transferencia de una moto?', '30 días desde la compra para quien compra. Quien vende tiene 10 días para notificar la venta.'],
+      ['¿Puedo circular con la moto mientras se hace la transferencia?', 'El Reglamento General de Vehículos dice que la moto no puede circular sin el permiso de circulación a nombre del nuevo titular. Pide el cambio cuanto antes.'],
+      ['¿Se puede transferir una moto con la ITV caducada?', 'Sí: la DGT cambia el titular, pero no expide el permiso de circulación hasta que la moto pase la ITV.'],
+      ['¿Qué pasa si el vendedor no notifica la venta?', 'Sigue figurando como titular para Tráfico hasta que la moto se ponga a nombre de otra persona, y le pueden llegar multas que no son suyas.'],
+    ],
+    fuentes: ['rgv32', 'tasas', 'dgttra', 'dgtnot', 'compv', 'lrc'],
+    cta: cta('Estrena tu moto en MotoAlDía — gratis, sin registro', 'Apunta la ITV, el seguro y los kilómetros de compra, y la app te avisa de cada cosa antes de que toque.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena, hielo, transf];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';

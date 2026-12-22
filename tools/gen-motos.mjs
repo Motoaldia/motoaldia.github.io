@@ -16,12 +16,14 @@ const ROOT = path.resolve(process.argv[2] || path.join(path.dirname(fileURLToPat
 const SITE = 'https://motoaldia.es';
 const LASTMOD = '2026-12-20';
 // Fecha del último cambio de la app (index.html), para sitemap-main.xml.
-const APP_LASTMOD = '2026-12-21';
+const APP_LASTMOD = '2026-12-22';
 // Fecha de las guías que aún no llevan `modified` propio: no cambia al regenerar las fichas.
 const GUIAS_LASTMOD = '2026-12-13';
 // Las fichas de motos con cadena cambiaron este día (enlace a la guía de la cadena).
 const CADENA_LASTMOD = '2026-12-21';
 const conCadena = m => /cadena/i.test(m.tx);
+// Todas las fichas cambiaron este día (enlace a la guía de frío y hielo).
+const HIELO_LASTMOD = '2026-12-22';
 
 // Los más matriculados según ANESDOR (orden de aparición en las páginas).
 const IDS = [
@@ -105,7 +107,7 @@ const motos = IDS.map(id => {
   if (!m) throw new Error('No existe en MODELS: ' + id);
   REQ.forEach(f => { if (m[f] == null || m[f] === '' || (Array.isArray(m[f]) && !m[f].length)) missing.push(id + ': falta ' + f); });
   const ok = OIL_OK[id];
-  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: [LASTMOD, ok ? ok.lastmod : '', conCadena(m) ? CADENA_LASTMOD : ''].sort().pop(), slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
+  return { ...m, ...(ok ? { oil: ok.oil, oilOk: ok } : {}), lastmod: [LASTMOD, ok ? ok.lastmod : '', conCadena(m) ? CADENA_LASTMOD : '', HIELO_LASTMOD].sort().pop(), slug: slugify(m.b + ' ' + m.n), full: m.b + ' ' + m.n };
 });
 const maxDate = ds => ds.reduce((a, b) => (b > a ? b : a), LASTMOD);
 
@@ -276,12 +278,13 @@ ${affTires(m)}</section>
 <section aria-labelledby="s-mant"><h2 id="s-mant">Mantenimiento orientativo</h2>
 <ul>${maintenance(m)}</ul>
 <p class="n">Intervalos generales que usa MotoAlDía para avisarte, no datos específicos de la ${esc(m.full)}${OIL_MAN[m.id] ? ' (salvo el del aceite)' : ''}. Consulta el libro de mantenimiento de tu moto: manda lo que diga el fabricante.</p>
-<p class="n">¿Le cuesta arrancar por las mañanas? <a href="/guias/moto-no-arranca-en-frio/">Qué hacer si la moto no arranca en frío</a>.</p></section>
+<p class="n">¿Le cuesta arrancar por las mañanas? <a href="/guias/moto-no-arranca-en-frio/">Qué hacer si la moto no arranca en frío</a>. ¿Hay helada? <a href="/guias/moto-frio-hielo/">Cómo conducir con frío o hielo</a>.</p></section>
 <section aria-labelledby="s-itv"><h2 id="s-itv">Cuándo pasa la ITV una moto</h2>
 <p>${esc(ITV_TXT)}${ITV_CIC ? ' ' + esc(ITV_CIC) : ''}</p>
 <p class="n">Regla general: cuenta desde la fecha de primera matriculación. Apunta la fecha en MotoAlDía y te avisa a tiempo. Más detalles en la <a href="/guias/itv-moto/">guía de la ITV de la moto</a>. ¿Te ha salido desfavorable? <a href="/guias/itv-desfavorable-moto/">Qué hacer y qué plazo tienes</a>.</p></section>
 <section aria-labelledby="s-used"><h2 id="s-used">Qué revisar si la compras de segunda mano</h2>
-<ul>${m.used.map(u => `<li>${esc(u)}</li>`).join('')}</ul></section>
+<ul>${m.used.map(u => `<li>${esc(u)}</li>`).join('')}</ul>
+<p class="n">Antes de pagar, lee la <a href="/guias/moto-segunda-mano/">guía para comprar una moto de segunda mano</a>. Para ponerla a tu nombre: <a href="/guias/transferencia-moto/">transferencia de una moto, paso a paso</a>.</p></section>
 <section class="cta" aria-labelledby="s-cta"><h2 id="s-cta">Lleva el mantenimiento de tu ${esc(m.n)} en MotoAlDía — gratis, sin registro</h2>
 <p>Avisos de ITV, seguro y revisiones, y el historial de tu moto en el móvil.</p>
 <a class="btn" href="${SITE}/">Abrir MotoAlDía</a><a class="btn o" href="${SITE}/">Tienda dentro de la app</a></section>
