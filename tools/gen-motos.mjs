@@ -67,7 +67,8 @@ const TASKS = literal('const TASKS=[');
 // Intervalo de aceite comprobado en el manual, por modelo: { id: [km, 'manual'] }. El resto usa el orientativo de TASKS.
 const OIL_MAN = literal('OIL_MAN={', '{');
 // Litros de aceite leídos en el manual oficial (22-12-2026), con año y página impresa. Solo motos con manual leído:
-// la NMAX 125 y la SH125i no están porque hoy no se pudo abrir un manual oficial suyo.
+// SH125i y NMAX 125 añadidas el 23-12-2026 (manuales de Honda UK y Yamaha Europa). La NMAX solo tiene una cifra (sin «con»).
+// XMAX 125 añadida el 23-12-2026 (manual 2DM de 2016, Yamaha Europa, en portugués). Forza 125: sin manual oficial descargable, no se añade.
 const OIL_CAP = {
   'honda-pcx125': { man: 'manual del propietario PCX125 (WW125/A) de 2024, Honda España', pag: 'p. 94 y 161', u: 'https://motos.honda.es/wp-content/uploads/manuales/WW125A_OM_35K1YC20_spa_WEB.pdf',
     sin: '0,8 L', con: '0,85 L si además se limpia el filtro tamiz', conQ: 'con limpieza del filtro tamiz' },
@@ -75,7 +76,14 @@ const OIL_CAP = {
     sin: '2,3 L', con: '2,6 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro' },
   'kawasaki-z900': { man: 'manual del propietario Z900 de 2016, Kawasaki (edición en español publicada por Auteco)', pag: 'p. 27 y 119', u: 'https://blog.auteco.com.co/wp-content/uploads/2020/06/Manual-de-propietario_z900.pdf',
     sin: '3,2 L', con: '3,6 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro' },
+  'honda-sh125i': { man: 'manual del propietario SH125i/SH150i de 2021, Honda Reino Unido (en inglés)', pag: 'p. 101 y 153', u: 'https://www.honda.co.uk/motorcycles/my-bike/honda-motorcycles-owners-manuals/_jcr_content/par1/textcolumnwithimagem/textColumn/richtextdownload_90f/file.res/SH125_SH150%2021YM%20Owners%20Manual.pdf',
+    sin: '0,8 L', con: '0,9 L si además se limpia el filtro tamiz', conQ: 'con limpieza del filtro tamiz' },
+  'yamaha-nmax125': { man: 'manual del propietario NMAX 125 (GPD125-A) de diciembre de 2016, Yamaha Europa (en inglés)', pag: 'p. 8-1', u: 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/Scooters/PBV3F8199E1E.PDF',
+    sin: '0,90 L', nota: 'Es el manual de la primera NMAX 125; si la tuya es de 2021 o posterior, comprueba la cifra en su manual.' },
+  'yamaha-xmax125': { man: 'manual del propietario XMAX 125 (YP125RA, 2DM) de abril de 2016, Yamaha Europa (en portugués)', pag: 'p. 6-12 y 8-1', u: 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/Scooters/P2DMF819DP3P_1.pdf',
+    sin: '1,40 L', con: '1,50 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro', nota: 'Es el manual de la XMAX 125 de 2014 a 2017, que pide aceite API SG o superior con norma JASO MA; si la tuya es de 2018 o posterior, comprueba cifra y norma en su manual.' },
 };
+const capCon = c => c.con ? c.con.split(' si ')[0] : '';
 // Tiendas afiliadas (solo lectura). Se usan las activas (on) de neumáticos, como en la app.
 const AFF = literal('const AFF={', '{');
 const awin = (st, u) => st.amz ? u : 'https://www.awin1.com/cread.php?awinmid=' + st.mid + '&awinaffid=' + AFF.id + '&ued=' + encodeURIComponent(u);
@@ -358,7 +366,7 @@ function oilDesc(m) {
   const short = String(m.oil).split(/ \(|;/)[0];
   const j = /JASO/.test(m.oil);
   const cp = OIL_CAP[m.id];
-  if (cp) return `La ${m.full} lleva ${short}: ${cp.sin} al cambiarlo y ${cp.con.split(' si ')[0]} ${cp.conQ}, según su manual. Cada cuánto y qué comprar.`;
+  if (cp) return cp.con ? `La ${m.full} lleva ${short}: ${cp.sin} al cambiarlo y ${capCon(cp)} ${cp.conQ}, según su manual. Cada cuánto y qué comprar.` : `La ${m.full} lleva ${short}: ${cp.sin} al cambiarlo, según su manual. Qué significa la norma JASO y qué comprar.`;
   return `La ${m.full} lleva aceite ${short}. Qué significa ${j ? 'la norma JASO' : 'lo que pone en el envase'}${man ? ', cada cuántos km se cambia según el manual' : ''} y qué mirar al comprarlo.`;
 }
 function aceiteHTML(m) {
@@ -379,18 +387,17 @@ function aceiteHTML(m) {
   const capSec = cap ? `<section aria-labelledby="s-lit"><h2 id="s-lit">Cuántos litros lleva</h2>
 <div class="tw"><table><thead><tr><th scope="col">Al cambiar el aceite</th><th scope="col">Cantidad</th></tr></thead><tbody>
 <tr><td>Solo el aceite</td><td><b>${esc(cap.sin)}</b></td></tr>
-<tr><td>${esc(cap.conQ[0].toUpperCase() + cap.conQ.slice(1))}</td><td><b>${esc(cap.con.split(' si ')[0])}</b></td></tr>
-</tbody></table></div>
-<p>Dato del <a href="${esc(cap.u)}" rel="noopener" target="_blank">${esc(cap.man)}</a>, ${esc(cap.pag)}. Echa un poco menos, espera y mira el nivel en la mirilla o la varilla: tiene que quedar entre las marcas. Si tu moto es de otro año, manda su manual.</p></section>` : '';
+${cap.con ? `<tr><td>${esc(cap.conQ[0].toUpperCase() + cap.conQ.slice(1))}</td><td><b>${esc(capCon(cap))}</b></td></tr>\n` : ''}</tbody></table></div>
+<p>Dato del <a href="${esc(cap.u)}" rel="noopener" target="_blank">${esc(cap.man)}</a>, ${esc(cap.pag)}.${cap.nota ? ' ' + esc(cap.nota) : ''} Echa un poco menos, espera y mira el nivel en la mirilla o la varilla: tiene que quedar entre las marcas. Si tu moto es de otro año, manda su manual.</p></section>` : '';
   const faq = [
-    ...(cap ? [[`¿Cuántos litros de aceite lleva la ${m.full}?`, `${cap.sin} al cambiar solo el aceite y ${cap.con.split(' si ')[0]} ${cap.conQ}, según el ${cap.man} (${cap.pag}). Comprueba el nivel al terminar.`]] : []),
+    ...(cap ? [[`¿Cuántos litros de aceite lleva la ${m.full}?`, cap.con ? `${cap.sin} al cambiar solo el aceite y ${capCon(cap)} ${cap.conQ}, según el ${cap.man} (${cap.pag}). Comprueba el nivel al terminar.` : `${cap.sin} al cambiar el aceite, según el ${cap.man} (${cap.pag}). ${cap.nota || ''} Comprueba el nivel al terminar.`.replace('  ', ' ')]] : []),
     [`¿Qué aceite lleva la ${m.full}?`, `${m.oil}. Es la viscosidad y la norma recomendadas para su motor; la cantidad exacta está en el manual de tu unidad.`],
     [`¿Cada cuánto se cambia el aceite de la ${m.full}?`, man ? `Según el manual (${man[1]}), cada ${fmtKm(man[0])} km. Si la tuya es de otro año, mira su manual.` : 'Lo dice el libro de mantenimiento de tu moto, y cambia según el año. Sin él, un aviso orientativo es cada 8.000 km o cada año, pero muchas motos piden menos.'],
     ['¿Puedo poner otro aceite?', 'Usa la viscosidad y la norma JASO que pide el fabricante. MA y MA2 son de alta fricción y MB de baja: cambiarlos por tu cuenta puede hacer patinar el embrague.'],
   ];
   const extraLd = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) }];
   const body = `<h1>Qué aceite lleva la ${esc(m.full)}${cap ? ' y cuántos litros' : ''}</h1>
-<p class="lead"><b>Respuesta corta:</b> la ${esc(m.full)} lleva aceite <b>${esc(m.oil)}</b>. ${cap ? `Al cambiarlo, <b>${esc(cap.sin)}</b>; <b>${esc(cap.con.split(' si ')[0])}</b> ${esc(cap.conQ)} (${esc(cap.man)}, ${esc(cap.pag)}). Si es de otro año, mira su manual.` : 'La cantidad exacta y el intervalo, en el manual de tu unidad: si es de otro año, puede cambiar.'}</p>
+<p class="lead"><b>Respuesta corta:</b> la ${esc(m.full)} lleva aceite <b>${esc(m.oil)}</b>. ${cap ? `Al cambiarlo, <b>${esc(cap.sin)}</b>${cap.con ? `; <b>${esc(capCon(cap))}</b> ${esc(cap.conQ)}` : ''} (${esc(cap.man)}, ${esc(cap.pag)}). Si es de otro año, mira su manual.` : 'La cantidad exacta y el intervalo, en el manual de tu unidad: si es de otro año, puede cambiar.'}</p>
 <section aria-labelledby="s-com"><h2 id="s-com">Qué comprar</h2>
 <p class="v">${esc(m.oil)}</p>
 ${m.oilOk ? `<ul>${m.oilOk.items.map(x => `<li>${x}</li>`).join('')}</ul>

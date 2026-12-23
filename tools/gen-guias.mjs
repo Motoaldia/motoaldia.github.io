@@ -173,7 +173,7 @@ ${list(motos.slice(0, 6))}
   const a2limitada = motos.filter(m => m.lic !== 'A2' && g(m.lic) === 'A2');
   const a1 = motos.filter(m => g(m.lic) === 'A1');
   const a2 = guia({
-    slug: 'carne-a2-que-moto', published: '2026-12-13', modified: '2026-12-21', checked: '13 de diciembre de 2026',
+    slug: 'carne-a2-que-moto', published: '2026-12-13', modified: '2026-12-23', checked: '13 de diciembre de 2026',
     h1: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     title: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     desc: 'Con el A2 llevas motos de hasta 35 kW y 0,2 kW/kg, también limitadas. Qué permiten el AM y el A1, la 125 con el B de más de 3 años y cómo pasar del A2 al A.',
@@ -199,6 +199,12 @@ ${list(motos.slice(0, 6))}
 <p>Desde el 1 de julio de 2025, esa formación es un curso de acceso con:</p>
 <ul><li>3 horas de teoría (pueden ser en línea).</li><li>2 horas en circuito cerrado.</li><li>4 horas en vías abiertas, 2 de ellas en carretera convencional.</li></ul>
 <p>Durante el curso el airbag es obligatorio. Cuando lo superas, el centro lo acredita y pides el A a la DGT.</p></section>
+<section aria-labelledby="s-eq"><h2 id="s-eq">Tu primera equipación</h2>
+<p>Con el carné recién sacado, lo primero es el <b>casco</b>. La DGT aconseja probártelo antes de comprarlo, quedarte con la talla más ajustada si dudas entre dos y no comprarlo nunca de segunda mano.</p>
+<p>Después, sin gastar de más, empieza por lo que vas a usar a diario:</p>
+<ul><li><a href="/guias/guantes-moto-invierno/">Guantes de moto de invierno</a>: qué mirar en la etiqueta para que protejan de verdad.</li>
+<li><a href="/guias/ropa-lluvia-moto/">Ropa de lluvia para moto</a>: para no llegar calado al trabajo ni a clase.</li>
+<li><a href="/guias/candado-moto/">Candado para moto</a>: para que tu primera moto siga donde la dejaste.</li></ul></section>
 <section aria-labelledby="s-fa2"><h2 id="s-fa2">Fichas de motos para el A2</h2>
 <p>Motos que, según su ficha en MotoAlDía, se llevan con el A2 tal cual:</p>
 ${list(a2directo)}
@@ -216,7 +222,7 @@ ${list(a1)}
       ['¿Puedo conducir una 125 con el carné de coche?', 'Sí, si tienes el permiso B desde hace más de 3 años. Vale para motos de la clase A1 (hasta 125 cm³, 11 kW y 0,1 kW/kg) y no tienes que hacer ningún examen.'],
       ['¿Puedo ir de viaje al extranjero en mi 125 con el carné B?', 'No. Esa habilitación solo vale dentro de España. Fuera necesitas el A1 o un permiso superior.'],
     ],
-    fuentes: ['rd818', 'dgt', 'nota', 'b3'],
+    fuentes: ['rd818', 'dgt', 'nota', 'b3', 'dgtmoto'],
     cta: cta('Lleva el mantenimiento de tu primera moto en MotoAlDía — gratis, sin registro', 'Avisos de ITV, seguro y revisiones, y el historial de tu moto en el móvil.'),
   });
 
