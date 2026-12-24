@@ -190,6 +190,41 @@
       ]
     },
     {
+      "fecha": "2026-12-31",
+      "url": "https://motoaldia.es/lista-reyes/",
+      "titular": "¿Otra vez calcetines por Reyes?",
+      "subtitulo": "Marca lo que quieres para la moto y mándasela a tu familia",
+      "texto": "Mándale esto a quien siempre te regala calcetines 🧦\n\nMarcas lo que quieres para la moto, le pasas el enlace a tu familia y acierta. No guardamos nada: la lista viaja en el enlace.\n\nHaz la tuya 👇",
+      "etiquetas": [
+        "moto",
+        "regalos",
+        "Reyes"
+      ]
+    },
+    {
+      "fecha": "2027-01-01",
+      "url": "https://motoaldia.es/guias/carne-a2-que-moto/",
+      "titular": "¿2027 es el año del carné de moto?",
+      "subtitulo": "A2 desde los 18 años: hasta 35 kW, también limitadas",
+      "texto": "¿Propósito de 2027: sacarte el carné de moto? 🏍️\n\nCon el A2, desde los 18, llevas motos de hasta 35 kW. Y a los 2 años pasas al A con un curso, sin examen.\n\n¿Cuál sería tu primera moto? 👇",
+      "etiquetas": [
+        "carnéA2",
+        "moto"
+      ]
+    },
+    {
+      "fecha": "2027-01-02",
+      "url": "https://motoaldia.es/guias/cargador-bateria-moto/",
+      "titular": "¿Tu moto pasa el invierno en el garaje?",
+      "subtitulo": "El regalo es un mantenedor de batería. Uno de coche no vale",
+      "texto": "¿Tu moto pasa el invierno en el garaje? Pide a los Reyes un mantenedor de batería 🔋\n\nQue sea de moto: uno de coche puede sobrecalentarla. Y si es de litio, compatible con litio.\n\nCuál elegir 👇",
+      "etiquetas": [
+        "moto",
+        "batería",
+        "Reyes"
+      ]
+    },
+    {
       "fecha": "2027-01-03",
       "url": "https://motoaldia.es/guias/regalos-para-moteros/",
       "titular": "¿Un casco por sorpresa? Mejor no",
@@ -199,6 +234,29 @@
         "moto",
         "casco",
         "Reyes"
+      ]
+    },
+    {
+      "fecha": "2027-01-04",
+      "url": "https://motoaldia.es/guias/candado-moto/",
+      "titular": "El candado de disco no ata tu moto",
+      "subtitulo": "Para la calle: cadena o U a un punto fijo, y además el disco",
+      "texto": "El candado de disco bloquea la rueda, pero no ata la moto a nada: se puede levantar 🔒\n\n¿Duerme en la calle? Cadena o U por el chasis a un punto fijo, y además el de disco.\n\nCuál elegir 👇",
+      "etiquetas": [
+        "moto",
+        "candado",
+        "Reyes"
+      ]
+    },
+    {
+      "fecha": "2027-01-05",
+      "url": "https://motoaldia.es/guias/moto-frio-hielo/",
+      "titular": "¿Hielo en los cristales de los coches?",
+      "subtitulo": "Puede haberlo en el asfalto: frenar cuesta hasta 10 veces más",
+      "texto": "Truco antes de coger la moto estos días: mira los coches aparcados 🥶\n\nSi hay hielo en los cristales, puede haberlo en el asfalto. Y ahí frenar cuesta hasta 10 veces más distancia (DGT).\n\nGuía 👇",
+      "etiquetas": [
+        "moto",
+        "invierno"
       ]
     }
   ]
