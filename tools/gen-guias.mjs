@@ -1,5 +1,5 @@
 // Guías de MotoAlDía (SEO). Lo usa tools/gen-motos.mjs: no se ejecuta solo.
-// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026; frío y hielo, transferencia, cargador, candado y guantes de invierno: 22-12-2026).
+// Datos: solo los verificados en fuente oficial (ITV y carnés: 13-12-2026; rodaje: 14-12-2026; presión, invernaje y aceite: 15-12-2026; segunda mano y arranque en frío: 16-12-2026; ITV desfavorable: 20-12-2026; regalos y cadena: 21-12-2026; frío y hielo, transferencia, cargador, candado y guantes de invierno: 22-12-2026; equipación obligatoria: 24-12-2026).
 // Nada marcado «SIN VERIFICAR» y ningún importe de multa. Si cambias un dato, cita la fuente oficial en F.
 // Cada guía lleva su fecha de comprobación (`checked`) y su fecha de cambio (`modified`, para el sitemap).
 
@@ -173,7 +173,7 @@ ${list(motos.slice(0, 6))}
   const a2limitada = motos.filter(m => m.lic !== 'A2' && g(m.lic) === 'A2');
   const a1 = motos.filter(m => g(m.lic) === 'A1');
   const a2 = guia({
-    slug: 'carne-a2-que-moto', published: '2026-12-13', modified: '2026-12-23', checked: '13 de diciembre de 2026',
+    slug: 'carne-a2-que-moto', published: '2026-12-13', modified: '2026-12-24', checked: '13 de diciembre de 2026',
     h1: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     title: 'Qué moto puedo llevar con el carné A2 (y con A1 o el B)',
     desc: 'Con el A2 llevas motos de hasta 35 kW y 0,2 kW/kg, también limitadas. Qué permiten el AM y el A1, la 125 con el B de más de 3 años y cómo pasar del A2 al A.',
@@ -202,7 +202,8 @@ ${list(motos.slice(0, 6))}
 <section aria-labelledby="s-eq"><h2 id="s-eq">Tu primera equipación</h2>
 <p>Con el carné recién sacado, lo primero es el <b>casco</b>. La DGT aconseja probártelo antes de comprarlo, quedarte con la talla más ajustada si dudas entre dos y no comprarlo nunca de segunda mano.</p>
 <p>Después, sin gastar de más, empieza por lo que vas a usar a diario:</p>
-<ul><li><a href="/guias/guantes-moto-invierno/">Guantes de moto de invierno</a>: qué mirar en la etiqueta para que protejan de verdad.</li>
+<ul><li><a href="/guias/equipacion-obligatoria-moto/">Equipación obligatoria para ir en moto</a>: casco, guantes y calzado, lo que pide la ley desde octubre de 2026.</li>
+<li><a href="/guias/guantes-moto-invierno/">Guantes de moto de invierno</a>: qué mirar en la etiqueta para que protejan de verdad.</li>
 <li><a href="/guias/ropa-lluvia-moto/">Ropa de lluvia para moto</a>: para no llegar calado al trabajo ni a clase.</li>
 <li><a href="/guias/candado-moto/">Candado para moto</a>: para que tu primera moto siga donde la dejaste.</li></ul></section>
 <section aria-labelledby="s-fa2"><h2 id="s-fa2">Fichas de motos para el A2</h2>
@@ -866,7 +867,7 @@ ${list(motos.slice(0, 6))}
   // Estilo solo de esta página: en el móvil, cada regalo en una fila con el botón a la derecha (Diseño y vídeo 2, 22-12-2026).
   const REG_CSS = '@media(max-width:600px){nav.bc [aria-current]{display:none}h1{font-size:28px}.lead{font-size:17px}.tr thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tr table,.tr tbody{display:block}.tr tr{display:grid;grid-template-columns:1fr auto;column-gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.tr tr:last-child{border:0;padding-bottom:0}.tr td{padding:0;border:0;color:var(--mute);font-size:14px}.tr td:first-child{display:contents}.tr td:first-child br{display:none}.tr td b{grid-column:1;color:var(--ink);font-size:17px}.tr td:nth-child(2),.tr td:nth-child(3){grid-column:1}.tr td:nth-child(2)::before{content:"¿Necesitas su talla? "}.tr .btn{grid-column:2;grid-row:1/4;margin:0!important;padding:12px!important;font-size:14px!important;background:var(--y);color:#1B2023}}';
   const regalos = guia({
-    slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-22', checked: '21 de diciembre de 2026',
+    slug: 'regalos-para-moteros', published: '2026-12-21', modified: '2026-12-24', checked: '21 de diciembre de 2026',
     fuentesNota: 'Datos comprobados el 21 de diciembre de 2026. La selección de ideas es nuestra; las obligaciones, las normas y los plazos salen de estas fuentes. Si la norma cambia, manda la fuente oficial.',
     h1: 'Regalos para moteros: ideas para Reyes que aciertan',
     title: 'Regalos para moteros: ideas para Reyes que aciertan | MotoAlDía',
@@ -888,7 +889,7 @@ ${regAviso}<div class="tw tr"><table><thead><tr><th scope="col">Regalo</th><th s
 <tr><td><b>Casco</b></td><td>Sí, y probárselo</td><td>Homologación R22</td></tr>
 </tbody></table></div></section>
 <section aria-labelledby="s-gua"><h2 id="s-gua">Guantes: el regalo que además es obligatorio</h2>
-<p>Desde el 1 de octubre de 2026, conductor y pasajero de moto o ciclomotor tienen que llevar <b>guantes de protección en vías interurbanas</b>. En ciudad no son obligatorios, pero las manos se agradecen igual.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
+<p>Desde el 1 de octubre de 2026, conductor y pasajero de moto o ciclomotor tienen que llevar <b>guantes de protección en vías interurbanas</b>. En ciudad no son obligatorios, pero las manos se agradecen igual.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Todo lo obligatorio, en la <a href="/guias/equipacion-obligatoria-moto/">equipación obligatoria para ir en moto</a>.</p>
 <ul><li><b>La etiqueta.</b> Busca por dentro la norma <b>EN 13594</b>. Hay nivel 1 y nivel 2; el 2 protege más y lleva el puño más largo.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
 <li><b>La talla.</b> Mide el contorno de la mano por debajo de los nudillos. De 20 a 22 cm suele ser una talla 8 o M. Cada marca tiene su tabla: mírala.${web('ocug', 'OCU, cómo elegir guantes de moto')}</li>
 <li><b>La época.</b> Los hay de invierno y de verano. En Reyes, los de invierno se estrenan al día siguiente. Todo lo que hay que mirar, en la guía de <a href="/guias/guantes-moto-invierno/">guantes de moto de invierno</a>.</li></ul>
@@ -1284,7 +1285,7 @@ ${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys12
   const affGua = guaBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Antes de comprar, mira en la ficha que pongan EN 13594 y su tabla de tallas. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
 <p class="aff">${guaBtns}</p>` : '';
   const guantes = guia({
-    slug: 'guantes-moto-invierno', published: '2026-12-22', modified: '2026-12-22', aff: affGua, checked: '22 de diciembre de 2026',
+    slug: 'guantes-moto-invierno', published: '2026-12-22', modified: '2026-12-24', aff: affGua, checked: '22 de diciembre de 2026',
     fuentesNota: 'Datos comprobados en el BOE, la DGT y la OCU el 22 de diciembre de 2026. Las cifras de la norma EN 13594 son las que publica la OCU. Si sale la orden del Ministerio del Interior con los requisitos de los guantes, manda ella.',
     h1: 'Guantes de moto de invierno: cómo elegirlos (etiqueta EN 13594)',
     title: 'Guantes de moto de invierno: cómo elegirlos | MotoAlDía',
@@ -1323,7 +1324,7 @@ ${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys12
 <p class="n">🎁 ¿Son para regalar? Mira la talla en unos guantes que ya use: más ideas en los <a href="/guias/regalos-para-moteros/">regalos para moteros</a>.</p></section>
 <section aria-labelledby="s-obl"><h2 id="s-obl">¿Son obligatorios?</h2>
 <p>Sí, en <b>vías interurbanas</b>, desde el 1 de octubre de 2026, para quien conduce y para el pasajero de moto o ciclomotor. El Reglamento General de Circulación dice «guantes de protección» y deja que el Ministerio del Interior fije sus requisitos técnicos por orden. Hasta entonces, valen guantes de protección como los que se usan ahora.${web('rd518', 'Real Decreto 518/2026, artículo 118 y disposición transitoria segunda')}</p>
-<p>En ciudad no los exige ese artículo, pero el frío y el asfalto son los mismos.</p></section>
+<p>En ciudad no los exige ese artículo, pero el frío y el asfalto son los mismos. Qué más es obligatorio llevar, en la <a href="/guias/equipacion-obligatoria-moto/">equipación obligatoria para ir en moto</a>.</p></section>
 <section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
 <p>Mantenimiento de algunas de las que más se usan para ir a trabajar:</p>
 ${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-xmax125', 'honda-forza125']))}
@@ -1406,7 +1407,66 @@ ${list(pick(['honda-pcx125', 'honda-sh125i', 'yamaha-nmax125', 'kymco-agilitys12
     cta: cta('Que la lluvia no te pille sin la moto al día — gratis, sin registro', 'Apunta en MotoAlDía la ITV, el seguro y el mantenimiento, y la app te avisa antes de que toque.'),
   });
 
-  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena, hielo, transf, cargador, candado, guantes, lluvia];
+
+  // ---------- Guía 18: equipación obligatoria ----------
+  // Leído el 24-12-2026: Real Decreto 518/2026 (BOE 26-6-2026), artículos 118 y 12 y disposiciones transitorias primera y segunda;
+  // DGT «Viaja seguro en moto» (recomendaciones) y catálogo de airbags; OCU (EN 13594) y Eurofins (EN 17092). Sin marcas, modelos, precios ni multas.
+  const eqBtns = amzBtn('guantes moto homologados EN 13594', 'Buscar guantes EN 13594 en Amazon', true, 'equipo') + amzBtn('botas moto homologadas tobillo', 'Buscar botas de moto en Amazon', true, 'equipo') + amzBtn('chaleco reflectante moto', 'Buscar chaleco reflectante en Amazon', true, 'equipo');
+  const affEq = eqBtns ? `<p class="n"><b>Enlaces de afiliado:</b> los botones abren una búsqueda en Amazon, no un modelo concreto. Antes de comprar, mira en la ficha la norma (EN 13594 en guantes) y la tabla de tallas. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti. En calidad de Afiliado de Amazon, obtengo ingresos por las compras adscritas que cumplen los requisitos aplicables.</p>
+<p class="aff">${eqBtns}</p>` : '';
+  const equipo = guia({
+    slug: 'equipacion-obligatoria-moto', published: '2026-12-24', modified: '2026-12-24', aff: affEq, checked: '24 de diciembre de 2026',
+    fuentesNota: 'Normas comprobadas en el BOE y recomendaciones en la DGT, la OCU y Eurofins el 24 de diciembre de 2026. Si sale la orden del Ministerio del Interior con los requisitos de los guantes, manda ella.',
+    h1: 'Equipación obligatoria para ir en moto en 2026 (y la recomendada)',
+    title: 'Equipación obligatoria en moto 2026: qué llevar | MotoAlDía',
+    desc: 'Qué es obligatorio llevar en moto desde octubre de 2026: casco homologado, guantes en vías interurbanas y calzado cerrado. Y lo que recomienda la DGT.',
+    intro: 'Casco, guantes y calzado: qué pide la ley desde octubre de 2026 y qué conviene llevar además.',
+    lead: '<b>Respuesta corta:</b> desde el 1 de octubre de 2026, en moto o ciclomotor es obligatorio llevar <b>casco homologado</b> y <b>calzado cerrado que cubra todo el pie</b> en todas las vías, y <b>guantes de protección en vías interurbanas</b>. Vale para quien conduce y para el pasajero. La chaqueta, el pantalón de moto o el airbag no son obligatorios, pero la DGT los recomienda.',
+    body: `<section aria-labelledby="s-tab"><h2 id="s-tab">Lo obligatorio, de un vistazo</h2>
+${affEq}
+<div class="tw"><table><thead><tr><th scope="col">Qué</th><th scope="col">Dónde</th><th scope="col">Cómo tiene que ser</th></tr></thead><tbody>
+<tr><td><b>Casco</b></td><td>En todas las vías</td><td>Homologado según el Reglamento R22 de Naciones Unidas</td></tr>
+<tr><td><b>Calzado</b></td><td>En todas las vías</td><td>Cerrado y que cubra todo el pie</td></tr>
+<tr><td><b>Guantes</b></td><td>En vías interurbanas</td><td>Guantes de protección</td></tr>
+<tr><td><b>Chaleco o prenda reflectante</b></td><td>Al bajarte en la calzada o el arcén de una vía interurbana</td><td>De alta visibilidad</td></tr>
+</tbody></table></div>
+<p class="n">Según el artículo 118 del Reglamento General de Circulación, en su redacción desde el 1 de octubre de 2026.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p></section>
+<section aria-labelledby="s-cas"><h2 id="s-cas">El casco</h2>
+<p>Obligatorio en <b>todo tipo de vías</b>, también en ciudad y en trayectos cortos, para quien conduce y para el pasajero. Tiene que estar <b>homologado según el Reglamento R22</b> de Naciones Unidas: lo sabes por la etiqueta con una «E» y un número.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
+<p>Si vas en <b>ciclomotor</b>, el decreto da un año desde el 1 de octubre de 2026 para seguir usando cascos certificados en lugar de homologados.${web('rd518', 'Real Decreto 518/2026, disposición transitoria primera')}</p>
+<p>La DGT aconseja probárselo antes de comprarlo y no pintarlo ni ponerle adhesivos.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p></section>
+<section aria-labelledby="s-gua"><h2 id="s-gua">Los guantes</h2>
+<p>Obligatorios en <b>vías interurbanas</b> (carreteras y autovías fuera de la ciudad). El reglamento dice «guantes de protección» y deja que el Ministerio del Interior fije sus requisitos técnicos por orden. Hasta entonces, valen guantes de protección como los que se usan ahora.${web('rd518', 'Real Decreto 518/2026, artículo 118 y disposición transitoria segunda')}</p>
+<p>Para acertar, busca en la etiqueta la norma <b>EN 13594</b>, de nivel 1 o 2.${web('ocug', 'OCU, cómo elegir guantes de moto')} Lo tienes explicado en la guía de <a href="/guias/guantes-moto-invierno/">guantes de moto de invierno</a>.</p></section>
+<section aria-labelledby="s-cal"><h2 id="s-cal">El calzado</h2>
+<p>En <b>todas las vías</b>, calzado <b>cerrado que cubra todo el pie</b>.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Las chanclas y las sandalias quedan fuera, también para ir al trabajo en scooter.</p>
+<p>La ley no pide botas de moto, pero la DGT recomienda botas que cubran el pie y el tobillo, mejor de cuero.${web('dgtmoto', 'DGT, viaja seguro en moto')}</p></section>
+<section aria-labelledby="s-cha"><h2 id="s-cha">El chaleco reflectante</h2>
+<p>Quien conduce una moto tiene que ponerse una prenda reflectante <b>cuando se baja y ocupa la calzada o el arcén de una vía interurbana</b>, por ejemplo por una avería. Si conduces por trabajo, en todo tipo de vías.${web('rd518', 'Real Decreto 518/2026, artículo 118')}</p>
+<p>Mientras circulas no es obligatorio, pero la DGT recuerda que el chaleco reflectante hace que te vean mejor.${web('dgtmoto', 'DGT, viaja seguro en moto')} Doblado, cabe bajo el asiento.</p></section>
+<section aria-labelledby="s-rec"><h2 id="s-rec">Lo recomendado</h2>
+<ul><li><b>Chaqueta y pantalón</b> de manga y pernera larga. La DGT aconseja colores claros o reflectantes.${web('dgtmoto', 'DGT, viaja seguro en moto')} La ropa de moto que protege en una caída lleva la norma <b>EN 17092</b>, con clases como AAA, AA, A o B.${web('eurof', 'Eurofins, normas europeas de la ropa de moto')}</li>
+<li><b>Airbag.</b> No es obligatorio para circular. La DGT apoya una guía con un catálogo de modelos que cumplen los requisitos legales.${web('dgtair', 'DGT, airbag para motoristas')} Si vas a sacarte el A, en el curso sí lo es: lo explicamos en <a href="/guias/carne-a2-que-moto/">qué moto puedo llevar con cada carné</a>.</li>
+<li><b>Si llueve,</b> un traje de agua encima. Mira la <a href="/guias/ropa-lluvia-moto/">ropa de lluvia para moto</a>.</li></ul></section>
+<section aria-labelledby="s-pas"><h2 id="s-pas">Si llevas pasajero</h2>
+<p>Lo obligatorio vale igual para el pasajero: casco, calzado y, en vías interurbanas, guantes.${web('rd518', 'Real Decreto 518/2026, artículo 118')} Tiene que ir en el asiento de detrás y ser mayor de doce años, o mayor de siete si conduce su padre, su madre, su tutor o una persona mayor de edad autorizada por ellos.${web('rd518', 'Real Decreto 518/2026, artículo 12')}</p></section>
+<section aria-labelledby="s-fichas"><h2 id="s-fichas">Fichas de motos</h2>
+<p>Mantenimiento de algunas de las primeras motos más habituales:</p>
+${list(pick(['honda-pcx125', 'yamaha-nmax125', 'kymco-agilitys125', 'yamaha-mt07', 'kawasaki-z650', 'honda-cb500']))}
+<p class="n"><a href="/motos/">Ver todas las fichas de motos</a></p></section>`,
+    faq: [
+      ['¿Qué es obligatorio llevar en moto en 2026?', 'Desde el 1 de octubre de 2026: casco homologado y calzado cerrado que cubra todo el pie en todas las vías, y guantes de protección en vías interurbanas. Para el conductor y el pasajero.'],
+      ['¿Son obligatorios los guantes en ciudad?', 'No. El reglamento los exige en vías interurbanas. En ciudad solo son obligatorios el casco y el calzado cerrado, aunque los guantes protegen igual.'],
+      ['¿Puedo ir en moto con zapatillas?', 'Sí, si son cerradas y cubren todo el pie. Chanclas y sandalias no valen. La DGT recomienda, además, botas que cubran el tobillo.'],
+      ['¿Es obligatorio el chaleco reflectante en moto?', 'Solo cuando te bajas y ocupas la calzada o el arcén de una vía interurbana, y en todas las vías si conduces por trabajo. Mientras circulas no, aunque ayuda a que te vean.'],
+      ['¿Es obligatorio el airbag para ir en moto?', 'No para circular. Sí durante el curso para el permiso A. La DGT apoya un catálogo de airbags que cumplen los requisitos legales.'],
+      ['¿Qué edad tiene que tener el pasajero de una moto?', 'Más de doce años, o más de siete si conduce su padre, madre, tutor o un adulto autorizado por ellos. Siempre con casco y en el asiento de detrás.'],
+    ],
+    fuentes: ['rd518', 'dgtmoto', 'ocug', 'eurof', 'dgtair'],
+    cta: cta('Ya vas equipado: ahora, la moto al día — gratis, sin registro', 'Apunta en MotoAlDía la ITV, el seguro y el mantenimiento, y la app te avisa antes de que toque.'),
+  });
+
+  const guias = [itv, a2, rodaje, presion, invernaje, aceite, usada, frio, desfav, regalos, cadena, hielo, transf, cargador, candado, guantes, lluvia, equipo];
 
   // ---------- Índice ----------
   const t = 'Guías para moteros: ITV, carnés y más | MotoAlDía';

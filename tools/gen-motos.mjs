@@ -68,6 +68,7 @@ const TASKS = literal('const TASKS=[');
 const OIL_MAN = literal('OIL_MAN={', '{');
 // Litros de aceite leídos en el manual oficial (22-12-2026), con año y página impresa. Solo motos con manual leído:
 // SH125i y NMAX 125 añadidas el 23-12-2026 (manuales de Honda UK y Yamaha Europa). La NMAX solo tiene una cifra (sin «con»).
+// NMAX 125: norma corregida el 24-12-2026 a «JASO MA o MB», como dice su manual (p. 8-1).
 // XMAX 125 añadida el 23-12-2026 (manual 2DM de 2016, Yamaha Europa, en portugués). Forza 125: sin manual oficial descargable, no se añade.
 const OIL_CAP = {
   'honda-pcx125': { man: 'manual del propietario PCX125 (WW125/A) de 2024, Honda España', pag: 'p. 94 y 161', u: 'https://motos.honda.es/wp-content/uploads/manuales/WW125A_OM_35K1YC20_spa_WEB.pdf',
@@ -79,7 +80,7 @@ const OIL_CAP = {
   'honda-sh125i': { man: 'manual del propietario SH125i/SH150i de 2021, Honda Reino Unido (en inglés)', pag: 'p. 101 y 153', u: 'https://www.honda.co.uk/motorcycles/my-bike/honda-motorcycles-owners-manuals/_jcr_content/par1/textcolumnwithimagem/textColumn/richtextdownload_90f/file.res/SH125_SH150%2021YM%20Owners%20Manual.pdf',
     sin: '0,8 L', con: '0,9 L si además se limpia el filtro tamiz', conQ: 'con limpieza del filtro tamiz' },
   'yamaha-nmax125': { man: 'manual del propietario NMAX 125 (GPD125-A) de diciembre de 2016, Yamaha Europa (en inglés)', pag: 'p. 8-1', u: 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/Scooters/PBV3F8199E1E.PDF',
-    sin: '0,90 L', nota: 'Es el manual de la primera NMAX 125; si la tuya es de 2021 o posterior, comprueba la cifra en su manual.' },
+    sin: '0,90 L', nota: 'Es el manual de la primera NMAX 125, que pide aceite API SG o superior con norma JASO MA o MB; si la tuya es de 2021 o posterior, comprueba cifra y norma en su manual.' },
   'yamaha-xmax125': { man: 'manual del propietario XMAX 125 (YP125RA, 2DM) de abril de 2016, Yamaha Europa (en portugués)', pag: 'p. 6-12 y 8-1', u: 'https://cdn2.yamaha-motor.eu/prod/owner-manuals/Scooters/P2DMF819DP3P_1.pdf',
     sin: '1,40 L', con: '1,50 L si también cambias el filtro de aceite', conQ: 'con cambio de filtro', nota: 'Es el manual de la XMAX 125 de 2014 a 2017, que pide aceite API SG o superior con norma JASO MA; si la tuya es de 2018 o posterior, comprueba cifra y norma en su manual.' },
 };
@@ -377,12 +378,17 @@ function aceiteHTML(m) {
   const st = amzFor('aceite');
   const cap = OIL_CAP[m.id];
   const what = vis + (jaso ? ' JASO ' + jaso : '');
+  // Si el manual admite las dos normas («JASO MA o MB»), se busca MA y se dice que vale cualquiera.
+  const ambas = /JASO MA o MB\b/.test(String(m.oil));
+  const whatTxt = ambas ? vis + ' JASO MA o JASO MB' : what;
   const btn = st ? `<p class="aff"><a class="btn" href="${esc(st.q.replace('{q}', encodeURIComponent('aceite moto ' + what)))}" target="_blank" rel="sponsored noopener" data-aff="Amazon" data-cat="aceite" data-umami-event="afiliado-clic" data-umami-event-tienda="Amazon" data-umami-event-cat="aceite" data-umami-event-origen="pagina-aceite">Buscar aceite ${esc(what)} en Amazon</a></p>
-<p class="n">Enlace de afiliado: el botón abre una búsqueda, no un aceite concreto. Mira en el envase que ponga ${esc(what)}. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${AMZ_NOTE}</p>` : '';
+<p class="n">Enlace de afiliado: el botón abre una búsqueda, no un aceite concreto. Mira en el envase que ponga ${esc(whatTxt)}. Si compras, MotoAlDía puede llevarse una comisión sin coste para ti.${AMZ_NOTE}</p>` : '';
   const cuando = man
     ? `<p>Según el manual (${esc(man[1])}), el aceite se cambia <b>cada ${fmtKm(man[0])} km</b>${OIL_MAN[m.id] ? ' o cada año, lo que llegue antes' : ''}. Si tu moto es de otro año, mira su manual: manda lo que diga.</p>`
     : `<p>El intervalo exacto está en el libro de mantenimiento de tu moto y cambia según el año. Si no lo tienes, MotoAlDía usa por defecto un aviso orientativo de cada 8.000 km o cada año; muchas motos piden menos km, así que apunta el de tu manual en cuanto lo tengas.</p>`;
-  const jasoTxt = jaso
+  const jasoTxt = ambas
+    ? `<li><b>JASO MA o MB:</b> su manual admite las dos: MA es de alta fricción y MB de baja. Otra norma distinta, no; y si tu manual es de otro año, mira cuál pide.</li>`
+    : jaso
     ? `<li><b>JASO ${esc(jaso)}:</b> ${jaso === 'MB' ? 'aceite de baja fricción, el que usan algunos scooters de variador.' : 'aceite de alta fricción, que no hace patinar el embrague.'} MA y MA2 son de alta fricción y MB de baja: no los cambies por tu cuenta.</li>` : '';
   const capSec = cap ? `<section aria-labelledby="s-lit"><h2 id="s-lit">Cuántos litros lleva</h2>
 <div class="tw"><table><thead><tr><th scope="col">Al cambiar el aceite</th><th scope="col">Cantidad</th></tr></thead><tbody>
